@@ -166,9 +166,11 @@ public class ChatView extends BorderPane {
         this.dbStatusText = (dbStatusText != null && !dbStatusText.isBlank()) ? dbStatusText : "DB: Ready";
         this.showDbFallbackBanner = showDbFallbackBanner;
 
-        // Назначаем CSS-класс корневого узла и базовый тёмный фон (inline fallback до подключения styles.css Роли 4).
-        getStyleClass().add("chat-root");
-        setStyle("-fx-background-color: #111622; -fx-font-family: 'Segoe UI', 'Inter', 'Ubuntu', sans-serif;");
+        // Назначаем CSS-классы из таблицы стилей Роли 4 (resources/css/styles.css):
+        // "app-root" задаёт фон через токен -app-bg, "dark-theme" включает палитру Apple Dark Mode
+        // (а также автоматически наследуется модальным окном SettingsDialog через isOwnerDarkTheme),
+        // а "chat-root" оставляем как семантический маркер главного экрана Роли 2.
+        getStyleClass().addAll("app-root", "chat-root", "dark-theme");
 
         // Настраиваем обработчики по умолчанию для кнопок Роли 4 (Export, Stats, Settings).
         // Когда Роль 4 подключит свои классы, она заменит их через setOnExport/setOnStats/setOnSettings.
@@ -218,35 +220,25 @@ public class ChatView extends BorderPane {
     private HBox buildTopBar() {
         HBox topBar = new HBox(10);
         topBar.setAlignment(Pos.CENTER_LEFT);
-        topBar.setPadding(new Insets(12, 16, 12, 16));
-        topBar.getStyleClass().add("top-bar");
-        topBar.setStyle(
-                "-fx-background-color: #161b26; "
-                        + "-fx-border-color: #263042; "
-                        + "-fx-border-width: 0 0 1 0;"
-        );
+        // Подключаем класс "top-toolbar" из styles.css (Роль 4), который задаёт фон -app-surface,
+        // нижнюю границу -app-border и отступы без конфликтующих inline-стилей.
+        topBar.getStyleClass().addAll("top-toolbar", "top-bar");
 
-        // Название приложения в левой части верхней панели.
+        // Название приложения в левой части верхней панели; наследует цвет текста -app-text-primary из CSS.
         Label brandLabel = new Label("DonatikovAI");
-        brandLabel.getStyleClass().add("brand-title");
-        brandLabel.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 16px; -fx-font-weight: bold;");
+        brandLabel.getStyleClass().addAll("brand-title", "field-label");
+        brandLabel.setStyle("-fx-font-size: 16px;");
 
-        // Подпись перед выпадающим списком моделей.
+        // Подпись перед выпадающим списком моделей; класс "field-hint" из styles.css задаёт вторичный цвет текста.
         Label modelLabel = new Label("Model:");
-        modelLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px;");
+        modelLabel.getStyleClass().add("field-hint");
 
-        // Выпадающий список моделей (ComboBox<ModelInfo>), заполняемый из LlmProvider.fetchModels().
+        // Выпадающий список моделей (ComboBox<ModelInfo>), заполняемый из LlmProvider.fetchModels() (Роль 1).
+        // Внешний вид (.combo-box, .combo-box-popup) полностью управляется styles.css (Роль 4).
         modelComboBox = new ComboBox<>();
         modelComboBox.setPrefWidth(260);
         modelComboBox.setPromptText("Loading models...");
         modelComboBox.getStyleClass().add("model-selector");
-        modelComboBox.setStyle(
-                "-fx-background-color: #1e2636; "
-                        + "-fx-text-fill: #f1f5f9; "
-                        + "-fx-border-color: #334155; "
-                        + "-fx-border-radius: 6; "
-                        + "-fx-background-radius: 6;"
-        );
         // StringConverter отвечает за текстовое представление ModelInfo в ComboBox.
         modelComboBox.setConverter(new StringConverter<>() {
             @Override
@@ -273,9 +265,9 @@ public class ChatView extends BorderPane {
         });
 
         // Чекбокс фильтрации бесплатных моделей: при переключении применяет предикат ModelInfo::isFree.
+        // Стилизация (.check-box) берётся из styles.css (Роль 4) без inline-переопределения.
         freeOnlyCheckBox = new CheckBox("Free only (:free)");
         freeOnlyCheckBox.getStyleClass().add("free-filter-checkbox");
-        freeOnlyCheckBox.setStyle("-fx-text-fill: #cbd5e1; -fx-font-size: 12px;");
         // Лямбда-обработчик мгновенно перефильтровывает уже загруженный список моделей без лишнего HTTP-запроса.
         freeOnlyCheckBox.setOnAction(event -> applyModelFilter());
 
@@ -339,58 +331,39 @@ public class ChatView extends BorderPane {
     private VBox buildLeftSidebar() {
         VBox sidebar = new VBox(10);
         sidebar.setPrefWidth(265);
-        sidebar.setPadding(new Insets(14, 12, 14, 12));
+        // Класс "sidebar" из styles.css (Роль 4) задаёт фон -app-sidebar-bg, правую границу и внутренние отступы.
         sidebar.getStyleClass().add("sidebar");
-        sidebar.setStyle(
-                "-fx-background-color: #161b26; "
-                        + "-fx-border-color: #263042; "
-                        + "-fx-border-width: 0 1 0 0;"
-        );
 
-        // Заголовок боковой панели.
+        // Заголовок боковой панели; класс "sidebar-title" из styles.css оформляет заголовок секции сайдбара.
         Label chatsHeader = new Label("Conversations");
-        chatsHeader.getStyleClass().add("sidebar-header");
-        chatsHeader.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: bold;");
+        chatsHeader.getStyleClass().add("sidebar-title");
 
-        // Кнопка создания нового чата на всю ширину сайдбара.
+        // Кнопка создания нового чата на всю ширину сайдбара; класс "new-chat-button" из styles.css
+        // применяет акцентный синий стиль Apple (-app-accent) с состояниями :hover, :pressed и :focused.
         newChatButton = new Button("+ New Chat");
         newChatButton.setMaxWidth(Double.MAX_VALUE);
         newChatButton.getStyleClass().add("new-chat-button");
-        newChatButton.setStyle(
-                "-fx-background-color: #2563eb; "
-                        + "-fx-text-fill: white; "
-                        + "-fx-font-weight: bold; "
-                        + "-fx-padding: 9 12 9 12; "
-                        + "-fx-background-radius: 8; "
-                        + "-fx-cursor: hand;"
-        );
         newChatButton.setOnAction(event -> handleNewChat());
 
         // Список сессий ListView<ChatSession>, связанный с ObservableList sessionItems.
+        // Класс "sidebar-list" из styles.css задаёт прозрачный фон и закруглённое выделение ячеек.
         sessionListView = new ListView<>(sessionItems);
-        sessionListView.getStyleClass().add("session-list");
-        sessionListView.setStyle(
-                "-fx-background-color: #111622; "
-                        + "-fx-control-inner-background: #111622; "
-                        + "-fx-border-color: #263042; "
-                        + "-fx-border-radius: 8; "
-                        + "-fx-background-radius: 8;"
-        );
+        sessionListView.getStyleClass().addAll("sidebar-list", "session-list");
         sessionListView.setPlaceholder(createMutedLabel("No chats yet.\nClick '+ New Chat' to start."));
         // Растягиваем список сессий по всей доступной высоте сайдбара.
         VBox.setVgrow(sessionListView, Priority.ALWAYS);
 
         // Кастомная фабрика ячеек (CellFactory): в каждой строке отображаем заголовок чата
-        // жирным шрифтом и название модели чуть мельче под ним.
+        // жирным шрифтом и название модели чуть мельче под ним, опираясь на CSS-классы styles.css.
         sessionListView.setCellFactory(listView -> new ListCell<>() {
             private final Label titleLabel = new Label();
             private final Label modelSubLabel = new Label();
             private final VBox cellBox = new VBox(2, titleLabel, modelSubLabel);
 
             {
-                cellBox.setPadding(new Insets(6, 8, 6, 8));
-                titleLabel.setStyle("-fx-text-fill: #f1f5f9; -fx-font-size: 13px; -fx-font-weight: bold;");
-                modelSubLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px;");
+                cellBox.setPadding(new Insets(4, 6, 4, 6));
+                titleLabel.getStyleClass().add("field-label");
+                modelSubLabel.getStyleClass().add("field-hint");
             }
 
             @Override
@@ -449,7 +422,8 @@ public class ChatView extends BorderPane {
      */
     private VBox buildCenterChatArea() {
         VBox centerWrapper = new VBox();
-        centerWrapper.getStyleClass().add("chat-center");
+        // Класс "chat-area" из styles.css (Роль 4) связывает фон центральной области с токеном -app-bg.
+        centerWrapper.getStyleClass().addAll("chat-area", "chat-center");
 
         // Если MySQL при старте был недоступен (MainApp выбрал InMemoryFallbackRepository),
         // показываем ненавязчивый предупреждающий баннер в верхней части области чата.
@@ -473,20 +447,18 @@ public class ChatView extends BorderPane {
             centerWrapper.getChildren().add(warningBanner);
         }
 
-        // Контейнер для вертикального списка пузырей сообщений.
+        // Контейнер для вертикального списка пузырей сообщений; отступы и шаг задаёт .messages-container в styles.css.
         messagesContainer = new VBox(12);
-        messagesContainer.setPadding(new Insets(18, 20, 18, 20));
         messagesContainer.getStyleClass().add("messages-container");
-        messagesContainer.setStyle("-fx-background-color: #111622;");
 
         // ScrollPane обеспечивает вертикальную прокрутку истории чата; setFitToWidth(true)
         // заставляет messagesContainer занимать всю ширину окна, чтобы текст корректно переносился.
+        // Класс "chat-scroll" из styles.css убирает стандартную рамку и включает тонкий скроллбар в стиле macOS.
         chatScrollPane = new ScrollPane(messagesContainer);
         chatScrollPane.setFitToWidth(true);
         chatScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         chatScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        chatScrollPane.getStyleClass().add("chat-scroll-pane");
-        chatScrollPane.setStyle("-fx-background: #111622; -fx-background-color: #111622; -fx-border-color: transparent;");
+        chatScrollPane.getStyleClass().addAll("chat-scroll", "chat-scroll-pane");
         VBox.setVgrow(chatScrollPane, Priority.ALWAYS);
 
         // Показываем приветственное состояние, пока не выбран чат или в нём нет сообщений.
@@ -505,29 +477,16 @@ public class ChatView extends BorderPane {
      */
     private VBox buildBottomInputArea() {
         VBox bottomContainer = new VBox(8);
-        bottomContainer.setPadding(new Insets(12, 16, 10, 16));
-        bottomContainer.getStyleClass().add("input-area");
-        bottomContainer.setStyle(
-                "-fx-background-color: #161b26; "
-                        + "-fx-border-color: #263042; "
-                        + "-fx-border-width: 1 0 0 0;"
-        );
+        // Класс "input-bar" из styles.css (Роль 4) задаёт фон -app-surface, верхнюю границу и отступы панели ввода.
+        bottomContainer.getStyleClass().addAll("input-bar", "input-area");
 
-        // Поле ввода сообщения пользователя.
+        // Поле ввода сообщения пользователя; стиль (.text-area, :focused) полностью управляется styles.css.
         messageInput = new TextArea();
         messageInput.setPromptText("Type your message... (Enter to send, Shift+Enter for new line)");
         messageInput.setWrapText(true);
         messageInput.setPrefRowCount(3);
         messageInput.setMaxHeight(110);
         messageInput.getStyleClass().add("message-input");
-        messageInput.setStyle(
-                "-fx-control-inner-background: #1e2636; "
-                        + "-fx-text-fill: #f8fafc; "
-                        + "-fx-prompt-text-fill: #64748b; "
-                        + "-fx-border-color: #334155; "
-                        + "-fx-border-radius: 8; "
-                        + "-fx-background-radius: 8;"
-        );
         HBox.setHgrow(messageInput, Priority.ALWAYS);
 
         // Обработчик клавиатуры: Enter без Shift отправляет сообщение и поглощает событие (consume),
@@ -540,18 +499,11 @@ public class ChatView extends BorderPane {
         });
 
         // Кнопка отправки сообщения (отключается на время активного стриминга).
+        // Класс "send-button" из styles.css применяет акцентный стиль с hover/pressed/focused эффектами.
         sendButton = new Button("Send");
         sendButton.setPrefWidth(96);
         sendButton.setPrefHeight(54);
         sendButton.getStyleClass().add("send-button");
-        sendButton.setStyle(
-                "-fx-background-color: #2563eb; "
-                        + "-fx-text-fill: white; "
-                        + "-fx-font-size: 14px; "
-                        + "-fx-font-weight: bold; "
-                        + "-fx-background-radius: 8; "
-                        + "-fx-cursor: hand;"
-        );
         sendButton.setOnAction(event -> handleSendMessage());
 
         HBox inputRow = new HBox(10, messageInput, sendButton);
@@ -559,8 +511,7 @@ public class ChatView extends BorderPane {
 
         // Строка статуса под полем ввода: показывает текущий режим (Mock/Live), статус стриминга и БД.
         statusLabel = new Label();
-        statusLabel.getStyleClass().add("status-label");
-        statusLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px;");
+        statusLabel.getStyleClass().addAll("status-label", "field-hint");
 
         HBox statusBar = new HBox(statusLabel);
         statusBar.setAlignment(Pos.CENTER_LEFT);
@@ -983,27 +934,21 @@ public class ChatView extends BorderPane {
     private HBox createMessageBubbleRow(ChatMessage message) {
         boolean isUser = "user".equalsIgnoreCase(message.getRole());
 
+        // Создаём подпись метаданных (автор, время, токены); стиль .message-meta задаётся в styles.css (Роль 4).
         Label metaLabel = new Label(formatMessageMeta(message));
         metaLabel.getStyleClass().add("message-meta");
-        metaLabel.setStyle(isUser
-                ? "-fx-text-fill: #dbeafe; -fx-font-size: 11px; -fx-font-weight: bold;"
-                : "-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;");
 
+        // Основной текст сообщения; класс .message-content из styles.css задаёт кегль и межстрочный интервал,
+        // а цвет текста автоматически подбирается селекторами .user-bubble .label / .assistant-bubble .label.
         Label bodyLabel = new Label(message.getContent() != null ? message.getContent() : "");
         bodyLabel.setWrapText(true);
-        bodyLabel.getStyleClass().add("message-text");
-        bodyLabel.setStyle(isUser
-                ? "-fx-text-fill: #ffffff; -fx-font-size: 13.5px;"
-                : "-fx-text-fill: #e2e8f0; -fx-font-size: 13.5px;");
+        bodyLabel.getStyleClass().addAll("message-content", "message-text");
 
+        // Визуальный пузырь iMessage-стиля: классы .message-bubble + .user-bubble / .assistant-bubble из styles.css
+        // задают фон (-app-bubble-user-bg / -app-bubble-assistant-bg), скруглённые углы и мягкую тень.
         VBox bubble = new VBox(5, metaLabel, bodyLabel);
-        bubble.setPadding(new Insets(10, 14, 10, 14));
         bubble.setMaxWidth(640);
         bubble.getStyleClass().addAll("message-bubble", isUser ? "user-bubble" : "assistant-bubble");
-        bubble.setStyle(isUser
-                ? "-fx-background-color: #2563eb; -fx-background-radius: 14 14 4 14;"
-                : "-fx-background-color: #1e2636; -fx-background-radius: 14 14 14 4; "
-                + "-fx-border-color: #2e3a4e; -fx-border-radius: 14 14 14 4;");
 
         HBox row = new HBox(bubble);
         row.setAlignment(isUser ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT);
@@ -1016,25 +961,19 @@ public class ChatView extends BorderPane {
      * токенов дописывается потоковый ответ LLM.
      */
     private void createActiveStreamingBubble() {
+        // Заголовок потокового пузыря; оформляется классом .message-meta из styles.css (Роль 4).
         activeStreamingMetaLabel = new Label("DonatikovAI · streaming...");
         activeStreamingMetaLabel.getStyleClass().add("message-meta");
-        activeStreamingMetaLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;");
 
+        // Текст ответа, в который колбэк onToken дописывает токены; оформляется классом .message-content из styles.css.
         activeStreamingBodyLabel = new Label("...");
         activeStreamingBodyLabel.setWrapText(true);
-        activeStreamingBodyLabel.getStyleClass().add("message-text");
-        activeStreamingBodyLabel.setStyle("-fx-text-fill: #e2e8f0; -fx-font-size: 13.5px;");
+        activeStreamingBodyLabel.getStyleClass().addAll("message-content", "message-text");
 
+        // Контейнер пузыря ассистента: стилизация полностью делегируется .message-bubble и .assistant-bubble из styles.css.
         VBox bubble = new VBox(5, activeStreamingMetaLabel, activeStreamingBodyLabel);
-        bubble.setPadding(new Insets(10, 14, 10, 14));
         bubble.setMaxWidth(640);
         bubble.getStyleClass().addAll("message-bubble", "assistant-bubble");
-        bubble.setStyle(
-                "-fx-background-color: #1e2636; "
-                        + "-fx-background-radius: 14 14 14 4; "
-                        + "-fx-border-color: #2e3a4e; "
-                        + "-fx-border-radius: 14 14 14 4;"
-        );
 
         activeStreamingRow = new HBox(bubble);
         activeStreamingRow.setAlignment(Pos.CENTER_LEFT);
@@ -1059,12 +998,14 @@ public class ChatView extends BorderPane {
      */
     private void showEmptyMessagesPlaceholder() {
         messagesContainer.getChildren().clear();
+        // Заголовок заглушки использует класс .settings-title из styles.css (цвет -app-text-primary).
         Label welcome = new Label("Start a conversation with DonatikovAI");
-        welcome.setStyle("-fx-text-fill: #e2e8f0; -fx-font-size: 18px; -fx-font-weight: bold;");
+        welcome.getStyleClass().add("settings-title");
 
+        // Подсказка использует класс .settings-subtitle из styles.css (цвет -app-text-secondary).
         Label hint = new Label("Choose a model above, type your prompt below, and press Enter to send.");
         hint.setWrapText(true);
-        hint.setStyle("-fx-text-fill: #64748b; -fx-font-size: 13px;");
+        hint.getStyleClass().add("settings-subtitle");
 
         VBox placeholder = new VBox(8, welcome, hint);
         placeholder.setAlignment(Pos.CENTER);
@@ -1218,6 +1159,31 @@ public class ChatView extends BorderPane {
         return Collections.unmodifiableList(new ArrayList<>(currentMessages));
     }
 
+    /**
+     * Возвращает неизменяемый снимок всех моделей, загруженных от активного {@link uz.inha.donatikovai.api.LlmProvider}.
+     *
+     * <p>Используется в {@link uz.inha.donatikovai.MainApp} при открытии окна аналитики (Stats),
+     * чтобы передать модели в {@link uz.inha.donatikovai.service.ChatAnalyticsService#filterFreeModels(List)}
+     * (Роль 4) и отобразить количество доступных бесплатных моделей.</p>
+     *
+     * @return неизменяемый список загруженных моделей {@link ModelInfo}
+     */
+    public List<ModelInfo> getLoadedModels() {
+        return Collections.unmodifiableList(new ArrayList<>(allLoadedModels));
+    }
+
+    /**
+     * Сообщает, активен ли тёмный режим ({@code dark-theme}) на корневом узле {@link ChatView}.
+     *
+     * <p>Используется в {@link uz.inha.donatikovai.MainApp}, чтобы дочерние окна (например, окно Stats)
+     * наследовали ту же цветовую схему из {@code /css/styles.css}, что и главное окно и {@link SettingsDialog}.</p>
+     *
+     * @return {@code true}, если на корневом контейнере включён CSS-класс {@code dark-theme}
+     */
+    public boolean isDarkTheme() {
+        return getStyleClass().contains("dark-theme");
+    }
+
     // =========================================================================
     // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ UI И СОСТОЯНИЯ
     // =========================================================================
@@ -1248,29 +1214,15 @@ public class ChatView extends BorderPane {
     }
 
     /**
-     * Обновляет текст и визуальный стиль кнопки переключения режима {@code Mock / Live}.
+     * Обновляет текст кнопки переключения режима {@code Mock / Live}.
+     * Визуальное оформление состояний {@code .toggle-button} и {@code .toggle-button:selected}
+     * делегируется таблице стилей {@code /css/styles.css} (Роль 4) без конфликтующих inline-стилей.
      */
     private void updateModeToggleAppearance() {
         if (modeToggleButton.isSelected()) {
             modeToggleButton.setText("Mode: Mock (Offline)");
-            modeToggleButton.setStyle(
-                    "-fx-background-color: #334155; "
-                            + "-fx-text-fill: #f8fafc; "
-                            + "-fx-font-size: 12px; "
-                            + "-fx-font-weight: bold; "
-                            + "-fx-background-radius: 6; "
-                            + "-fx-cursor: hand;"
-            );
         } else {
             modeToggleButton.setText("Mode: Live (OpenRouter)");
-            modeToggleButton.setStyle(
-                    "-fx-background-color: #15803d; "
-                            + "-fx-text-fill: #ffffff; "
-                            + "-fx-font-size: 12px; "
-                            + "-fx-font-weight: bold; "
-                            + "-fx-background-radius: 6; "
-                            + "-fx-cursor: hand;"
-            );
         }
     }
 
@@ -1278,9 +1230,12 @@ public class ChatView extends BorderPane {
      * Формирует и выводит актуальную строку статуса в нижней панели
      * (режим провайдера | текущая операция | статус БД).
      *
-     * @param activityText описание текущего действия (например, {@code "Ready"} или {@code "Streaming response..."})
+     * <p>Сделан {@code public}, чтобы {@link uz.inha.donatikovai.MainApp} мог обновлять статус-бар
+     * после действий модулей Роли 4 (сохранение настроек, экспорт в Markdown, просмотр аналитики).</p>
+     *
+     * @param activityText описание текущего действия (например, {@code "Ready"}, {@code "Settings saved"})
      */
-    private void updateStatusBar(String activityText) {
+    public void updateStatusBar(String activityText) {
         String modeLabel = chatService.isOfflineMode() ? "Mock (Offline)" : "Live (OpenRouter)";
         statusLabel.setText("Mode: " + modeLabel + "  |  " + activityText + "  |  " + dbStatusText);
     }
@@ -1366,58 +1321,45 @@ public class ChatView extends BorderPane {
         return (msg != null && !msg.isBlank()) ? msg : error.getClass().getSimpleName();
     }
 
-    /** Создаёт стилизованную кнопку для верхней панели инструментов. */
+    /**
+     * Создаёт стилизованную кнопку для верхней панели инструментов (Export, Stats, Settings).
+     * Использует класс {@code secondary-button} из {@code /css/styles.css} (Роль 4) без inline-переопределений.
+     */
     private static Button createToolbarButton(String text) {
         Button button = new Button(text);
-        button.getStyleClass().add("toolbar-button");
-        button.setStyle(
-                "-fx-background-color: #1e2636; "
-                        + "-fx-text-fill: #e2e8f0; "
-                        + "-fx-font-size: 12px; "
-                        + "-fx-padding: 6 12 6 12; "
-                        + "-fx-border-color: #334155; "
-                        + "-fx-border-radius: 6; "
-                        + "-fx-background-radius: 6; "
-                        + "-fx-cursor: hand;"
-        );
+        button.getStyleClass().addAll("secondary-button", "toolbar-button");
         return button;
     }
 
-    /** Создаёт второстепенную кнопку (Rename) в сайдбаре. */
+    /**
+     * Создаёт второстепенную кнопку (Rename) в сайдбаре.
+     * Стилизуется правилами {@code .secondary-button} из {@code /css/styles.css} (Роль 4).
+     */
     private static Button createSecondaryButton(String text) {
         Button button = new Button(text);
         button.getStyleClass().add("secondary-button");
-        button.setStyle(
-                "-fx-background-color: #1e2636; "
-                        + "-fx-text-fill: #e2e8f0; "
-                        + "-fx-border-color: #334155; "
-                        + "-fx-border-radius: 6; "
-                        + "-fx-background-radius: 6; "
-                        + "-fx-cursor: hand;"
-        );
         return button;
     }
 
-    /** Создаёт кнопку опасного действия (Delete) в сайдбаре. */
+    /**
+     * Создаёт кнопку опасного действия (Delete) в сайдбаре.
+     * Стилизуется правилами {@code .danger-button} из {@code /css/styles.css} (Роль 4).
+     */
     private static Button createDangerButton(String text) {
         Button button = new Button(text);
         button.getStyleClass().add("danger-button");
-        button.setStyle(
-                "-fx-background-color: #7f1d1d; "
-                        + "-fx-text-fill: #fecaca; "
-                        + "-fx-border-color: #991b1b; "
-                        + "-fx-border-radius: 6; "
-                        + "-fx-background-radius: 6; "
-                        + "-fx-cursor: hand;"
-        );
         return button;
     }
 
-    /** Создаёт приглушённую подпись-заглушку для пустого списка сессий. */
+    /**
+     * Создаёт приглушённую подпись-заглушку для пустого списка сессий.
+     * Использует класс {@code field-hint} из {@code /css/styles.css} для адаптации к светлой и тёмной темам.
+     */
     private static Label createMutedLabel(String text) {
         Label label = new Label(text);
         label.setWrapText(true);
-        label.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-text-alignment: center;");
+        label.getStyleClass().add("field-hint");
+        label.setStyle("-fx-text-alignment: center;");
         return label;
     }
 }
