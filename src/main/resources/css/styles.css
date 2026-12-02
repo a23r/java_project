@@ -1,0 +1,686 @@
+/* ============================================================================
+ * DonatikovAI — Apple Human Interface Guidelines (macOS Sonoma / iOS) Theme
+ * Dual Light & Dark Mode via JavaFX looked-up color tokens on .root
+ * ============================================================================ */
+
+.root {
+    -fx-font-family: "-apple-system", "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+
+    /* Light Mode Tokens */
+    -app-bg: #F5F5F7;
+    -app-surface: #FFFFFF;
+    -app-surface-muted: #EFEFF2;
+    -app-sidebar-bg: #EBEBEF;
+    -app-sidebar-hover: rgba(0, 0, 0, 0.05);
+    -app-sidebar-selected: rgba(0, 122, 255, 0.14);
+
+    -app-accent: #007AFF;
+    -app-accent-hover: #0066D6;
+    -app-accent-pressed: #0051B3;
+    -app-accent-soft: rgba(0, 122, 255, 0.12);
+
+    -app-text-primary: #1D1D1F;
+    -app-text-secondary: #86868B;
+    -app-text-on-accent: #FFFFFF;
+
+    -app-border: rgba(0, 0, 0, 0.08);
+    -app-border-strong: rgba(0, 0, 0, 0.16);
+    -app-shadow: rgba(0, 0, 0, 0.08);
+
+    -app-bubble-user-bg: #007AFF;
+    -app-bubble-user-text: #FFFFFF;
+    -app-bubble-assistant-bg: #E9E9EB;
+    -app-bubble-assistant-text: #1D1D1F;
+    -app-code-bg: rgba(0, 0, 0, 0.05);
+
+    -app-success: #34C759;
+    -app-success-bg: rgba(52, 199, 89, 0.14);
+    -app-danger: #FF3B30;
+    -app-danger-bg: rgba(255, 59, 48, 0.14);
+    -app-neutral-pill-bg: rgba(134, 134, 139, 0.14);
+
+    -app-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+    -app-scrollbar-thumb-hover: rgba(0, 0, 0, 0.36);
+
+    -fx-background-color: -app-bg;
+    -fx-text-fill: -app-text-primary;
+}
+
+.root.dark-theme {
+    /* Dark Mode Tokens */
+    -app-bg: #1C1C1E;
+    -app-surface: #2C2C2E;
+    -app-surface-muted: #242426;
+    -app-sidebar-bg: #232325;
+    -app-sidebar-hover: rgba(255, 255, 255, 0.06);
+    -app-sidebar-selected: rgba(10, 132, 255, 0.22);
+
+    -app-accent: #0A84FF;
+    -app-accent-hover: #3399FF;
+    -app-accent-pressed: #0071E3;
+    -app-accent-soft: rgba(10, 132, 255, 0.18);
+
+    -app-text-primary: #F5F5F7;
+    -app-text-secondary: #98989D;
+    -app-text-on-accent: #FFFFFF;
+
+    -app-border: rgba(255, 255, 255, 0.10);
+    -app-border-strong: rgba(255, 255, 255, 0.20);
+    -app-shadow: rgba(0, 0, 0, 0.36);
+
+    -app-bubble-user-bg: #0A84FF;
+    -app-bubble-user-text: #FFFFFF;
+    -app-bubble-assistant-bg: #2C2C2E;
+    -app-bubble-assistant-text: #F5F5F7;
+    -app-code-bg: rgba(255, 255, 255, 0.08);
+
+    -app-success: #34C759;
+    -app-success-bg: rgba(52, 199, 89, 0.20);
+    -app-danger: #FF3B30;
+    -app-danger-bg: rgba(255, 59, 48, 0.20);
+    -app-neutral-pill-bg: rgba(152, 152, 157, 0.18);
+
+    -app-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    -app-scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
+}
+
+/* ============================================================================
+ * Main Window Containers (Toolbar, Sidebar, Chat Area, Input Bar)
+ * ============================================================================ */
+
+.app-root {
+    -fx-background-color: -app-bg;
+}
+
+.toolbar,
+.top-toolbar {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent transparent -app-border transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 10px 16px;
+    -fx-spacing: 10px;
+    -fx-alignment: center-left;
+}
+
+.sidebar {
+    -fx-background-color: -app-sidebar-bg;
+    -fx-border-color: transparent -app-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 14px 10px;
+    -fx-spacing: 10px;
+}
+
+.sidebar-header {
+    -fx-padding: 2px 6px 6px 6px;
+    -fx-spacing: 8px;
+}
+
+.sidebar-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.sidebar-list,
+.sidebar .list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 2px 0;
+}
+
+.sidebar-list .list-cell,
+.sidebar .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text-primary;
+    -fx-padding: 9px 12px;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 2px 0;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.sidebar-list .list-cell:filled:hover,
+.sidebar .list-view .list-cell:filled:hover {
+    -fx-background-color: -app-sidebar-hover;
+}
+
+.sidebar-list .list-cell:filled:selected,
+.sidebar .list-view .list-cell:filled:selected {
+    -fx-background-color: -app-sidebar-selected;
+    -fx-text-fill: -app-accent;
+    -fx-font-weight: 600;
+}
+
+.chat-area {
+    -fx-background-color: -app-bg;
+}
+
+.chat-scroll,
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.chat-scroll > .viewport,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.messages-container {
+    -fx-background-color: transparent;
+    -fx-padding: 20px 24px;
+    -fx-spacing: 12px;
+}
+
+.input-bar,
+.composer-box {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 12px 18px 16px 18px;
+    -fx-spacing: 10px;
+}
+
+/* ============================================================================
+ * iMessage-Style Chat Bubbles & Code Formatting
+ * ============================================================================ */
+
+.message-row {
+    -fx-padding: 2px 0;
+}
+
+.message-bubble {
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0.08, 0, 2);
+}
+
+.user-bubble,
+.message-bubble-user {
+    -fx-background-color: -app-bubble-user-bg;
+    -fx-text-fill: -app-bubble-user-text;
+    -fx-background-radius: 18px 18px 4px 18px;
+    -fx-border-radius: 18px 18px 4px 18px;
+    -fx-padding: 10px 15px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 12, 0.10, 0, 3);
+}
+
+.user-bubble .label,
+.message-bubble-user .label,
+.user-bubble .text {
+    -fx-text-fill: -app-bubble-user-text;
+    -fx-fill: -app-bubble-user-text;
+}
+
+.assistant-bubble,
+.message-bubble-assistant {
+    -fx-background-color: -app-bubble-assistant-bg;
+    -fx-text-fill: -app-bubble-assistant-text;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 18px 18px 18px 4px;
+    -fx-border-radius: 18px 18px 18px 4px;
+    -fx-padding: 10px 15px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0.06, 0, 2);
+}
+
+.assistant-bubble .label,
+.message-bubble-assistant .label {
+    -fx-text-fill: -app-bubble-assistant-text;
+}
+
+.system-bubble {
+    -fx-background-color: -app-surface-muted;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 8px 12px;
+}
+
+.message-sender {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text-secondary;
+    -fx-padding: 0 4px 3px 4px;
+}
+
+.message-content {
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 3px;
+}
+
+.message-meta,
+.message-timestamp {
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-secondary;
+    -fx-padding: 3px 4px 0 4px;
+}
+
+.inline-code {
+    -fx-font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
+    -fx-font-size: 12.5px;
+    -fx-background-color: -app-code-bg;
+    -fx-background-radius: 6px;
+    -fx-padding: 2px 6px;
+}
+
+.code-block {
+    -fx-font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
+    -fx-font-size: 12.5px;
+    -fx-background-color: -app-code-bg;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 10px 12px;
+}
+
+/* ============================================================================
+ * Cards & Settings Dialog (macOS System Settings Aesthetic)
+ * ============================================================================ */
+
+.card,
+.settings-card {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 18px 20px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 18, 0.10, 0, 4);
+}
+
+.settings-root {
+    -fx-background-color: -app-bg;
+    -fx-padding: 22px 24px;
+    -fx-spacing: 16px;
+}
+
+.settings-header {
+    -fx-spacing: 4px;
+    -fx-padding: 0 2px;
+}
+
+.settings-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text-primary;
+}
+
+.settings-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.settings-grid {
+    -fx-hgap: 16px;
+    -fx-vgap: 12px;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-primary;
+}
+
+.field-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.error-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-danger;
+}
+
+.settings-footer {
+    -fx-padding: 4px 0 0 0;
+    -fx-spacing: 10px;
+    -fx-alignment: center-right;
+}
+
+/* Status Pills (Valid #34C759 / Invalid #FF3B30) */
+.status-pill {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+    -fx-padding: 5px 11px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-alignment: center;
+    -fx-min-width: 78px;
+}
+
+.status-pill-neutral {
+    -fx-background-color: -app-neutral-pill-bg;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.status-pill-checking {
+    -fx-background-color: -app-accent-soft;
+    -fx-text-fill: -app-accent;
+}
+
+.status-pill-valid {
+    -fx-background-color: -app-success-bg;
+    -fx-text-fill: #34C759;
+    -fx-border-color: rgba(52, 199, 89, 0.35);
+    -fx-border-width: 1px;
+}
+
+.status-pill-invalid {
+    -fx-background-color: -app-danger-bg;
+    -fx-text-fill: #FF3B30;
+    -fx-border-color: rgba(255, 59, 48, 0.35);
+    -fx-border-width: 1px;
+}
+
+/* ============================================================================
+ * Controls: Buttons, Inputs, ComboBox, Slider, CheckBox
+ * ============================================================================ */
+
+.button {
+    -fx-background-color: -app-surface;
+    -fx-text-fill: -app-text-primary;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 7px 14px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -app-surface-muted;
+}
+
+.button:pressed {
+    -fx-opacity: 0.85;
+}
+
+.button:focused {
+    -fx-border-color: -app-accent;
+    -fx-border-width: 1.5px;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.primary-button,
+.send-button,
+.new-chat-button {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: -app-text-on-accent;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 7px 16px;
+    -fx-font-weight: 600;
+}
+
+.primary-button:hover,
+.send-button:hover,
+.new-chat-button:hover {
+    -fx-background-color: -app-accent-hover;
+}
+
+.primary-button:pressed,
+.send-button:pressed,
+.new-chat-button:pressed {
+    -fx-background-color: -app-accent-pressed;
+}
+
+.primary-button:focused,
+.send-button:focused,
+.new-chat-button:focused {
+    -fx-border-color: -app-text-on-accent;
+    -fx-effect: dropshadow(gaussian, -app-accent, 8, 0.35, 0, 0);
+}
+
+.secondary-button {
+    -fx-background-color: -app-surface-muted;
+    -fx-text-fill: -app-text-primary;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -app-sidebar-hover;
+}
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.ghost-button:hover {
+    -fx-background-color: -app-sidebar-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.danger-button {
+    -fx-background-color: -app-danger-bg;
+    -fx-text-fill: -app-danger;
+    -fx-border-color: rgba(255, 59, 48, 0.25);
+    -fx-border-width: 1px;
+}
+
+.danger-button:hover {
+    -fx-background-color: -app-danger;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Text Inputs */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: -app-surface;
+    -fx-text-fill: -app-text-primary;
+    -fx-prompt-text-fill: -app-text-secondary;
+    -fx-highlight-fill: -app-accent;
+    -fx-highlight-text-fill: #FFFFFF;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 7px 10px;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused {
+    -fx-border-color: -app-accent;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, -app-accent-soft, 6, 0.4, 0, 0);
+}
+
+.text-area .content {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 7px;
+}
+
+.text-field.input-error,
+.password-field.input-error,
+.text-area.input-error {
+    -fx-border-color: -app-danger;
+    -fx-border-width: 1.5px;
+}
+
+.temp-value-field {
+    -fx-alignment: center;
+    -fx-font-weight: 600;
+    -fx-pref-width: 68px;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 2px 6px;
+}
+
+.combo-box:focused {
+    -fx-border-color: -app-accent;
+    -fx-border-width: 1.5px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text-primary;
+}
+
+.combo-box .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 4px 6px;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -app-text-secondary;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 4px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 16, 0.15, 0, 4);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 10px;
+    -fx-text-fill: -app-text-primary;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Slider */
+.slider .track {
+    -fx-background-color: -app-border-strong;
+    -fx-background-radius: 999px;
+    -fx-pref-height: 4px;
+}
+
+.slider .thumb {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 6, 0.25, 0, 2);
+}
+
+.slider:focused .thumb {
+    -fx-border-color: -app-accent;
+    -fx-border-width: 2px;
+}
+
+/* CheckBox & ToggleButton */
+.check-box {
+    -fx-text-fill: -app-text-primary;
+}
+
+.check-box .box {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -app-accent;
+    -fx-border-color: -app-accent;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.toggle-button {
+    -fx-background-color: -app-surface-muted;
+    -fx-text-fill: -app-text-primary;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 6px 12px;
+    -fx-font-weight: 600;
+}
+
+.toggle-button:selected {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: -app-accent;
+}
+
+/* ============================================================================
+ * Slim Unobtrusive Scrollbars (macOS Style)
+ * ============================================================================ */
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2px;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -app-scrollbar-thumb;
+    -fx-background-radius: 999px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -app-scrollbar-thumb-hover;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button,
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: "";
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
