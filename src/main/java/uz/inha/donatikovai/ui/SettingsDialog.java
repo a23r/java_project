@@ -1,15 +1,20 @@
 package uz.inha.donatikovai.ui;
 
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -17,10 +22,12 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import javafx.util.Duration;
 import uz.inha.donatikovai.api.LlmProvider;
 import uz.inha.donatikovai.api.ProviderFactory;
 import uz.inha.donatikovai.exception.DonatikovException;
@@ -35,11 +42,15 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Modal JavaFX Settings dialog styled after macOS System Settings.
+ * Modal JavaFX Settings dialog designed in the Apple macOS Tahoe / Liquid Glass
+ * aesthetic.
  *
- * <p>Allows editing and validating the OpenRouter BYOK API key (via asynchronous
+ * <p>
+ * Allows editing and validating the OpenRouter BYOK API key (via asynchronous
  * {@link LlmProvider#validateKey(String)}), default model, sampling temperature
- * ({@code 0.0..2.0}), and system prompt, persisting changes through {@link ConfigService}.</p>
+ * ({@code 0.0..2.0}), and system prompt, persisting changes through
+ * {@link ConfigService}.
+ * </p>
  */
 public class SettingsDialog extends Stage {
 
