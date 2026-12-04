@@ -18,12 +18,17 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.InnerShadow;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -42,13 +47,15 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Modal JavaFX Settings dialog designed in the Apple macOS Tahoe / Liquid Glass
- * aesthetic.
+ * Modal JavaFX Settings dialog built around Apple's Liquid Glass design
+ * language.
  *
  * <p>
- * Allows editing and validating the OpenRouter BYOK API key (via asynchronous
- * {@link LlmProvider#validateKey(String)}), default model, sampling temperature
- * ({@code 0.0..2.0}), and system prompt, persisting changes through
+ * Features specular inner-rim lighting via JavaFX effects, capsule glass
+ * controls,
+ * a live Light/Dark Glass appearance switcher, BYOK OpenRouter key reveal and
+ * async
+ * verification, temperature presets, and persistent storage via
  * {@link ConfigService}.
  * </p>
  */
@@ -68,7 +75,10 @@ public class SettingsDialog extends Stage {
     private final LlmProvider provider;
 
     private final VBox rootContainer;
+    private final ToggleButton themeSwitchPill;
     private final PasswordField apiKeyField;
+    private final TextField apiKeyPlainField;
+    private final ToggleButton revealKeyButton;
     private final Button verifyKeyButton;
     private final Label keyStatusPill;
     private final Label keyFeedbackLabel;
@@ -89,6 +99,7 @@ public class SettingsDialog extends Stage {
     private AppConfig savedConfig;
     private boolean saved;
     private boolean syncingTemperature;
+    private boolean syncingApiKey;
 
     public SettingsDialog(ConfigService configService, LlmProvider provider) {
         this(null, configService, provider, false);
@@ -108,11 +119,14 @@ public class SettingsDialog extends Stage {
             initOwner(owner);
         }
         setTitle("Settings — DonatikovAI");
-        setMinWidth(540);
-        setMinHeight(560);
+        setMinWidth(580);
+        setMinHeight(610);
         setResizable(true);
 
+        this.themeSwitchPill = new ToggleButton();
         this.apiKeyField = new PasswordField();
+        this.apiKeyPlainField = new TextField();
+        this.revealKeyButton = new ToggleButton("Show");
         this.verifyKeyButton = new Button("Verify Key");
         this.keyStatusPill = new Label("Unverified");
         this.keyFeedbackLabel = new Label();
@@ -134,7 +148,7 @@ public class SettingsDialog extends Stage {
         populateFields();
         wireEvents();
 
-        Scene scene = new Scene(rootContainer, 610, 635);
+        Scene scene = new Scene(rootContainer, 640, 680);
         applyStylesheet(scene);
         setScene(scene);
 
@@ -178,33 +192,34 @@ public class SettingsDialog extends Stage {
     }
 
     private VBox buildLayout() {
-        VBox root = new VBox(14);
+        VBox root = new VBox(15);
         root.getStyleClass().add("settings-root");
 
-        // --- Header (macOS System Settings Title Block) ---
-        Label badgeIcon = new Label("⚙");
+        // --- Header with Liquid Glass App Badge & Live Glass Theme Switcher ---
+        Label badgeIcon = new Label("✦");
         badgeIcon.getStyleClass().add("settings-badge-icon");
 
         Label titleLabel = new Label("Settings");
         titleLabel.getStyleClass().add("settings-title");
-        Label subtitleLabel = new Label(
-                "Configure your OpenRouter BYOK credentials, default model, and generation parameters.");
+        Label subtitleLabel = new Label("Liquid Glass Control Center · OpenRouter BYOK & Inference");
         subtitleLabel.getStyleClass().add("settings-subtitle");
         subtitleLabel.setWrapText(true);
 
-        VBox titleTextCol = new VBox(3, titleLabel, subtitleLabel);
+        VBox titleTextCol = new VBox(2, titleLabel, subtitleLabel);
         HBox.setHgrow(titleTextCol, Priority.ALWAYS);
 
-        HBox headerRow = new HBox(12, badgeIcon, titleTextCol);
+        themeSwitchPill.setOnAction(event -> applyDarkTheme(themeSwitchPill.isSelected()));
+
+        HBox headerRow = new HBox(12, badgeIcon, titleTextCol, themeSwitchPill);
         headerRow.setAlignment(Pos.CENTER_LEFT);
         headerRow.getStyleClass().add("settings-header");
 
-        // --- Scrollable Glass Section Cards ---
-        VBox cardsStack = new VBox(13,
+        // --- Scrollable Liquid Glass Section Cards ---
+        VBox cardsStack = new VBox(14,
                 buildApiSectionCard(),
                 buildModelSectionCard(),
                 buildSystemPromptCard());
-        cardsStack.setPadding(new Insets(2, 2, 6, 2));
+        cardsStack.setPadding(new Insets(2, 4, 8, 4));
 
         ScrollPane scrollPane = new ScrollPane(cardsStack);
         scrollPane.setFitToWidth(true);
@@ -212,12 +227,12 @@ public class SettingsDialog extends Stage {
         scrollPane.getStyleClass().add("settings-scroll");
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
-        // --- Form Error Banner & Footer Actions ---
+        // --- Error Banner & Footer Capsule Actions ---
         setFeedbackVisible(formErrorLabel, false, null);
         formErrorLabel.getStyleClass().add("error-label");
         formErrorLabel.setWrapText(true);
 
-        Label storageHint = new Label("Saved to " + configService.getConfigPath().getFileName());
+        Label storageHint = new Label("Stored locally in " + configService.getConfigPath().getFileName());
         storageHint.getStyleClass().add("field-hint");
 
         Region footerSpacer = new Region();
@@ -245,32 +260,39 @@ public class SettingsDialog extends Stage {
 
         Label apiKeyLabel = createFieldLabel("OpenRouter Key");
         apiKeyField.setPromptText("sk-or-v1-...");
-        HBox.setHgrow(apiKeyField, Priority.ALWAYS);
+        apiKeyPlainField.setPromptText("sk-or-v1-...");
+        apiKeyPlainField.setVisible(false);
+        apiKeyPlainField.setManaged(false);
 
+        StackPane keyInputStack = new StackPane(apiKeyField, apiKeyPlainField);
+        HBox.setHgrow(keyInputStack, Priority.ALWAYS);
+
+        revealKeyButton.getStyleClass().add("preset-pill");
         verifyKeyButton.getStyleClass().add("secondary-button");
         keyStatusPill.getStyleClass().addAll("status-pill", "status-pill-neutral");
 
-        HBox keyRow = new HBox(8, apiKeyField, verifyKeyButton, keyStatusPill);
+        HBox keyRow = new HBox(8, keyInputStack, revealKeyButton, verifyKeyButton, keyStatusPill);
         keyRow.setAlignment(Pos.CENTER_LEFT);
 
         setFeedbackVisible(keyFeedbackLabel, false, null);
         keyFeedbackLabel.setWrapText(true);
 
-        VBox keyContainer = new VBox(5, keyRow, keyFeedbackLabel);
+        VBox keyContainer = new VBox(6, keyRow, keyFeedbackLabel);
         grid.add(apiKeyLabel, 0, 0);
         grid.add(keyContainer, 1, 0);
         GridPane.setValignment(apiKeyLabel, VPos.TOP);
-        GridPane.setMargin(apiKeyLabel, new Insets(8, 0, 0, 0));
+        GridPane.setMargin(apiKeyLabel, new Insets(9, 0, 0, 0));
 
         VBox card = new VBox(12, sectionHeader, grid);
         card.getStyleClass().add("settings-card");
+        applyLiquidGlassElevation(card);
         return card;
     }
 
     private VBox buildModelSectionCard() {
         VBox sectionHeader = createSectionHeader(
                 "Model & Sampling",
-                "Select your preferred LLM endpoint and control response creativity.");
+                "Select your preferred endpoint and tune response creativity.");
 
         GridPane grid = createSectionGrid();
 
@@ -283,7 +305,7 @@ public class SettingsDialog extends Stage {
         grid.add(modelLabel, 0, 0);
         grid.add(modelComboBox, 1, 0);
 
-        // Row 1: Temperature Slider + Numeric Input + Live Qualitative Pill
+        // Row 1: Temperature Slider + Numeric Capsule + Mode Pill + Quick Presets
         Label tempLabel = createFieldLabel("Temperature");
         temperatureSlider.setBlockIncrement(0.1);
         temperatureSlider.setMajorTickUnit(0.5);
@@ -297,19 +319,25 @@ public class SettingsDialog extends Stage {
         HBox tempInputRow = new HBox(10, temperatureSlider, temperatureField, temperatureModePill);
         tempInputRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label tempHintLabel = new Label("0.0 = deterministic & focused · 0.7 = balanced · 2.0 = exploratory");
-        tempHintLabel.getStyleClass().add("field-hint");
+        HBox presetsRow = new HBox(6,
+                createTemperaturePresetPill("0.2 Focused", 0.20),
+                createTemperaturePresetPill("0.7 Balanced", 0.70),
+                createTemperaturePresetPill("1.2 Creative", 1.20),
+                createTemperaturePresetPill("1.8 Wild", 1.80));
+        presetsRow.setAlignment(Pos.CENTER_LEFT);
+
         setFeedbackVisible(temperatureFeedbackLabel, false, null);
         temperatureFeedbackLabel.getStyleClass().add("error-label");
 
-        VBox tempContainer = new VBox(5, tempInputRow, temperatureFeedbackLabel, tempHintLabel);
+        VBox tempContainer = new VBox(7, tempInputRow, presetsRow, temperatureFeedbackLabel);
         grid.add(tempLabel, 0, 1);
         grid.add(tempContainer, 1, 1);
         GridPane.setValignment(tempLabel, VPos.TOP);
-        GridPane.setMargin(tempLabel, new Insets(6, 0, 0, 0));
+        GridPane.setMargin(tempLabel, new Insets(7, 0, 0, 0));
 
         VBox card = new VBox(12, sectionHeader, grid);
         card.getStyleClass().add("settings-card");
+        applyLiquidGlassElevation(card);
         return card;
     }
 
@@ -317,7 +345,7 @@ public class SettingsDialog extends Stage {
         Label title = new Label("System Instructions");
         title.getStyleClass().add("section-title");
 
-        Label subtitle = new Label("Global persona and formatting rules applied to every new message.");
+        Label subtitle = new Label("Persistent persona and response rules applied across conversations.");
         subtitle.getStyleClass().add("section-subtitle");
 
         VBox textCol = new VBox(2, title, subtitle);
@@ -326,17 +354,35 @@ public class SettingsDialog extends Stage {
         promptCounterLabel.getStyleClass().add("char-counter-label");
 
         HBox headerRow = new HBox(10, textCol, promptCounterLabel);
-        headerRow.setAlignment(Pos.BOTTOM_LEFT);
+        headerRow.setAlignment(Pos.CENTER_LEFT);
         headerRow.getStyleClass().add("section-header-box");
 
         systemPromptArea.setWrapText(true);
         systemPromptArea.setPrefRowCount(4);
-        systemPromptArea.setMinHeight(92);
+        systemPromptArea.setMinHeight(96);
         systemPromptArea.setPromptText(AppConfig.DEFAULT_SYSTEM_PROMPT);
 
         VBox card = new VBox(12, headerRow, systemPromptArea);
         card.getStyleClass().add("settings-card");
+        applyLiquidGlassElevation(card);
         return card;
+    }
+
+    private Button createTemperaturePresetPill(String label, double value) {
+        Button pill = new Button(label);
+        pill.getStyleClass().add("preset-pill");
+        pill.setOnAction(event -> {
+            syncingTemperature = true;
+            try {
+                temperatureSlider.setValue(value);
+                temperatureField.setText(formatTemperature(value));
+                updateTemperatureModePill(value);
+                clearTemperatureError();
+            } finally {
+                syncingTemperature = false;
+            }
+        });
+        return pill;
     }
 
     private static VBox createSectionHeader(String titleText, String subtitleText) {
@@ -357,8 +403,8 @@ public class SettingsDialog extends Stage {
         grid.getStyleClass().add("settings-grid");
 
         ColumnConstraints labelCol = new ColumnConstraints();
-        labelCol.setMinWidth(128);
-        labelCol.setPrefWidth(128);
+        labelCol.setMinWidth(124);
+        labelCol.setPrefWidth(124);
         labelCol.setHalignment(HPos.LEFT);
 
         ColumnConstraints controlCol = new ColumnConstraints();
@@ -367,8 +413,27 @@ public class SettingsDialog extends Stage {
         return grid;
     }
 
+    private static void applyLiquidGlassElevation(Node glassNode) {
+        InnerShadow topSpecularRim = new InnerShadow();
+        topSpecularRim.setColor(Color.rgb(255, 255, 255, 0.24));
+        topSpecularRim.setRadius(6.0);
+        topSpecularRim.setOffsetX(0.0);
+        topSpecularRim.setOffsetY(1.2);
+
+        DropShadow ambientDepth = new DropShadow();
+        ambientDepth.setColor(Color.rgb(5, 10, 24, 0.28));
+        ambientDepth.setRadius(22.0);
+        ambientDepth.setOffsetX(0.0);
+        ambientDepth.setOffsetY(8.0);
+        ambientDepth.setInput(topSpecularRim);
+
+        glassNode.setEffect(ambientDepth);
+    }
+
     private void populateFields() {
-        apiKeyField.setText(currentConfig.getApiKey());
+        String key = currentConfig.getApiKey();
+        apiKeyField.setText(key);
+        apiKeyPlainField.setText(key);
 
         String configuredModel = currentConfig.getDefaultModel();
         if (configuredModel != null && !configuredModel.isBlank()
@@ -394,8 +459,30 @@ public class SettingsDialog extends Stage {
 
     private void wireEvents() {
         apiKeyField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!syncingApiKey) {
+                syncingApiKey = true;
+                apiKeyPlainField.setText(newVal);
+                syncingApiKey = false;
+            }
             setStatusPill("Unverified", "status-pill-neutral");
             setFeedbackVisible(keyFeedbackLabel, false, null);
+        });
+
+        apiKeyPlainField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (!syncingApiKey) {
+                syncingApiKey = true;
+                apiKeyField.setText(newVal);
+                syncingApiKey = false;
+            }
+        });
+
+        revealKeyButton.setOnAction(event -> {
+            boolean show = revealKeyButton.isSelected();
+            revealKeyButton.setText(show ? "Hide" : "Show");
+            apiKeyField.setVisible(!show);
+            apiKeyField.setManaged(!show);
+            apiKeyPlainField.setVisible(show);
+            apiKeyPlainField.setManaged(show);
         });
 
         verifyKeyButton.setOnAction(event -> verifyApiKeyAsync());
@@ -571,14 +658,14 @@ public class SettingsDialog extends Stage {
 
     private static void playEntranceAnimation(Node target) {
         target.setOpacity(0.0);
-        target.setTranslateY(8.0);
+        target.setTranslateY(10.0);
 
-        FadeTransition fade = new FadeTransition(Duration.millis(180), target);
+        FadeTransition fade = new FadeTransition(Duration.millis(200), target);
         fade.setFromValue(0.0);
         fade.setToValue(1.0);
 
-        TranslateTransition slide = new TranslateTransition(Duration.millis(180), target);
-        slide.setFromY(8.0);
+        TranslateTransition slide = new TranslateTransition(Duration.millis(200), target);
+        slide.setFromY(10.0);
         slide.setToY(0.0);
 
         new ParallelTransition(fade, slide).play();
@@ -604,6 +691,8 @@ public class SettingsDialog extends Stage {
         } else {
             rootContainer.getStyleClass().remove("dark-theme");
         }
+        themeSwitchPill.setSelected(darkTheme);
+        themeSwitchPill.setText(darkTheme ? "Dark Glass" : "Light Glass");
     }
 
     private static boolean isOwnerDarkTheme(Window owner) {
