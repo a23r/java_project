@@ -57,132 +57,130 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 /**
- * Главный класс JavaFX-приложения DonatikovAI (Composition Root / точка сборки всех слоёв).
+ * Main JavaFX application class for DonatikovAI (Composition Root wiring all layers together).
  *
- * <p>Наследует {@link Application} и в методе {@link #start(Stage)} связывает воедино
- * модули всех 4 участников команды:</p>
+ * <p>Extends {@link Application} and assembles the modules from all 4 team roles inside {@link #start(Stage)}:</p>
  * <ul>
- *   <li><b>Роль 1 ({@code model}, {@code api}, {@code exception}):</b>
+ *   <li><b>Role 1 ({@code model}, {@code api}, {@code exception}):</b>
  *       {@link AppConfig}, {@link ProviderFactory}, {@link LlmProvider}.</li>
- *   <li><b>Роль 2 ({@code service}, {@code ui}):</b>
+ *   <li><b>Role 2 ({@code service}, {@code ui}):</b>
  *       {@link ChatService}, {@link ChatView}.</li>
- *   <li><b>Роль 3 ({@code db}):</b>
- *       Singleton {@link DatabaseManager}, интерфейс {@link ChatRepository} и реализация {@link MySqlChatRepository}.</li>
- *   <li><b>Роль 4 ({@code service}, {@code ui}, {@code resources/css}):</b>
- *       {@link ConfigService} для хранения настроек, {@link SettingsDialog} для BYOK-ключа и параметров генерации,
- *       {@link MarkdownExporter} для экспорта чатов, {@link ChatAnalyticsService} для Stream-аналитики и поиска,
- *       а также таблица стилей {@code /css/styles.css}.</li>
+ *   <li><b>Role 3 ({@code db}):</b>
+ *       Singleton {@link DatabaseManager}, {@link ChatRepository} interface, and {@link MySqlChatRepository} implementation.</li>
+ *   <li><b>Role 4 ({@code service}, {@code ui}, {@code resources/css}):</b>
+ *       {@link ConfigService} for persisting settings, {@link SettingsDialog} for BYOK key and generation parameters,
+ *       {@link MarkdownExporter} for exporting chats, {@link ChatAnalyticsService} for Stream-based analytics and search,
+ *       and the {@code /css/styles.css} stylesheet.</li>
  * </ul>
  *
- * <p>Если локальный сервер MySQL не запущен (например, при быстрой демонстрации на ноутбуке без БД),
- * приложение НЕ падает: {@link DatabaseManager#testConnection()} возвращает {@code false},
- * после чего автоматически подключается резервный {@link InMemoryFallbackRepository},
- * а пользователь видит предупреждение в интерфейсе {@link ChatView}.</p>
+ * <p>If the local MySQL server is not running (e.g., during a quick laptop demo without a DB),
+ * the application does NOT crash: {@link DatabaseManager#testConnection()} returns {@code false},
+ * {@link InMemoryFallbackRepository} is automatically attached as a fallback,
+ * and the user sees a warning banner in {@link ChatView}.</p>
  */
 public class MainApp extends Application {
 
-    /** Заголовок главного окна приложения. */
+    /** Main application window title. */
     private static final String WINDOW_TITLE = "DonatikovAI — Multi-LLM Desktop Client";
 
-    /** Начальная ширина окна в пикселях. */
+    /** Initial window width in pixels. */
     private static final double DEFAULT_WIDTH = 1180.0;
 
-    /** Начальная высота окна в пикселях. */
+    /** Initial window height in pixels. */
     private static final double DEFAULT_HEIGHT = 760.0;
 
-    /** Минимальная допустимая ширина окна, чтобы элементы UI не накладывались друг на друга. */
+    /** Minimum allowed window width to keep UI controls from overlapping. */
     private static final double MIN_WIDTH = 880.0;
 
-    /** Минимальная допустимая высота окна. */
+    /** Minimum allowed window height. */
     private static final double MIN_HEIGHT = 580.0;
 
-    /** Путь к таблице стилей Роли 4 внутри classpath ({@code src/main/resources/css/styles.css}). */
+    /** Classpath location of the Role 4 stylesheet ({@code src/main/resources/css/styles.css}). */
     private static final String STYLESHEET_PATH = "/css/styles.css";
 
-    /** Форматы времени для отображения сообщений в окне аналитики и поиска (Stats). */
+    /** Date/time formatters used to display message timestamps in the Analytics & Search (Stats) dialog. */
     private static final DateTimeFormatter STATS_TIME_ONLY = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
     private static final DateTimeFormatter STATS_MONTH_DAY_TIME = DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.ENGLISH);
     private static final DateTimeFormatter STATS_FULL_DATE_TIME = DateTimeFormatter.ofPattern("MMM d, yyyy, HH:mm", Locale.ENGLISH);
 
     /**
-     * Главный метод жизненного цикла JavaFX, вызываемый платформой на потоке
-     * JavaFX Application Thread (FXAT) после запуска из {@link Launcher#main(String[])}.
+     * Primary JavaFX lifecycle entry point invoked on the JavaFX Application Thread (FXAT)
+     * after startup from {@link Launcher#main(String[])}.
      *
-     * @param primaryStage главное окно приложения, созданное средой JavaFX
+     * @param primaryStage primary application window created by the JavaFX runtime
      */
     @Override
     public void start(Stage primaryStage) {
         Icons.ensureFontsLoaded();
-        // Шаг 1. Создаём сервисы Роли 4 (пакет service):
-        // - ConfigService отвечает за чтение и запись локального config.properties;
-        // - MarkdownExporter отвечает за экспорт активной переписки в .md / .txt через FileChooser;
-        // - ChatAnalyticsService отвечает за подсчёт метрик, фильтр бесплатных моделей и поиск по сообщениям (Java Streams).
+        // Step 1. Instantiate Role 4 services (service package):
+        // - ConfigService handles reading and writing the local config.properties file;
+        // - MarkdownExporter handles exporting the active conversation to .md / .txt via FileChooser;
+        // - ChatAnalyticsService handles metric aggregation, free-model filtering, and message search (Java Streams).
         ConfigService configService = new ConfigService();
         MarkdownExporter markdownExporter = new MarkdownExporter();
         ChatAnalyticsService analyticsService = new ChatAnalyticsService();
 
-        // Загружаем стартовую конфигурацию (модель AppConfig из пакета model, Роль 1) через ConfigService (Роль 4).
-        // Если BYOK-ключ в config.properties пуст, дополнительно проверяем переменную окружения OPENROUTER_API_KEY.
+        // Load initial configuration (AppConfig from model package, Role 1) via ConfigService (Role 4).
+        // If the BYOK key in config.properties is blank, fall back to the OPENROUTER_API_KEY environment variable.
         AppConfig config = loadInitialConfig(configService);
 
-        // Шаг 2. Получаем единственный экземпляр Singleton DatabaseManager (пакет db, Роль 3).
-        // При первом обращении DatabaseManager сам пытается прочитать db.url/db.user/db.password
-        // из локального config.properties, если он существует.
+        // Step 2. Acquire the Singleton DatabaseManager instance (db package, Role 3).
+        // On first access, DatabaseManager reads db.url/db.user/db.password from local config.properties if present.
         DatabaseManager dbManager = DatabaseManager.getInstance();
 
-        // Синхронизируем параметры БД между ConfigService (Роль 4), AppConfig (Роль 1) и DatabaseManager (Роль 3):
-        // если файл config.properties существует, передаём загруженный AppConfig в DatabaseManager.configure(...).
+        // Synchronize DB settings across ConfigService (Role 4), AppConfig (Role 1), and DatabaseManager (Role 3):
+        // if config.properties exists, pass the loaded AppConfig into DatabaseManager.configure(...).
         if (Files.isRegularFile(configService.getConfigPath())) {
             dbManager.configure(config);
         } else {
-            // Если локального файла нет, сохраняем актуальные URL и user из DatabaseManager в AppConfig.
+            // If no local config file exists yet, copy the active URL and user from DatabaseManager into AppConfig.
             config.setDbUrl(dbManager.getUrl());
             config.setDbUser(dbManager.getUser());
         }
 
-        // Шаг 3. Проверяем доступность MySQL и выбираем реализацию интерфейса ChatRepository (полиморфизм!).
-        // Благодаря программированию через интерфейс ChatRepository, слои ChatService и ChatView
-        // вообще не знают, работают они с MySQL или с резервным хранилищем в оперативной памяти.
+        // Step 3. Check MySQL availability and pick the ChatRepository implementation (polymorphism).
+        // Because ChatService and ChatView depend only on the ChatRepository interface, they remain
+        // completely agnostic to whether persistence uses MySQL or the in-memory fallback store.
         boolean mysqlAvailable = dbManager.testConnection();
         ChatRepository repository;
         String dbStatusText;
         if (mysqlAvailable) {
-            // Штатный режим (Роль 3): все чаты и сообщения сохраняются в MySQL через JDBC PreparedStatement.
+            // Standard mode (Role 3): all chats and messages are stored in MySQL via JDBC PreparedStatement.
             repository = new MySqlChatRepository(dbManager);
             dbStatusText = "DB: MySQL connected";
         } else {
-            // Резервный демо-режим: MySQL недоступен, используем потокобезопасное хранилище в RAM.
-            // Пользователь увидит предупреждающий баннер и статус в нижней панели ChatView.
+            // Fallback demo mode: MySQL is unavailable, so use a thread-safe in-memory RAM repository.
+            // The user sees a warning banner and status indicator in the ChatView footer.
             repository = new InMemoryFallbackRepository();
             dbStatusText = "DB: In-Memory fallback (MySQL offline)";
         }
 
-        // Шаг 4. Выбираем начальный режим LLM-провайдера (Роль 1, паттерны Factory + Strategy).
-        // Если BYOK API-ключ не задан, безопасно стартуем в офлайн-режиме MockProvider,
-        // чтобы приложение работало сразу "из коробки" даже без интернета и без ключа.
+        // Step 4. Choose the initial LLM provider mode (Role 1, Factory + Strategy patterns).
+        // If no BYOK API key is configured, safely start in offline MockProvider mode
+        // so the app works out of the box even without internet access or an API key.
         boolean startOffline = config.getApiKey() == null || config.getApiKey().isBlank();
         LlmProvider provider = ProviderFactory.create(config, startOffline);
 
-        // Шаг 5. Создаём сервисный слой ChatService (пакет service, Роль 2).
-        // ChatService объединяет ChatRepository (БД), LlmProvider (API), AppConfig и многопоточность
-        // (фоновые потоки + доставка результатов в JavaFX через Platform.runLater).
+        // Step 5. Create the ChatService layer (service package, Role 2).
+        // ChatService coordinates ChatRepository (DB), LlmProvider (API), AppConfig, and concurrency
+        // (background worker threads + JavaFX UI updates via Platform.runLater).
         ChatService chatService = new ChatService(repository, provider, config, startOffline);
 
-        // Шаг 6. Создаём главный экран ChatView (пакет ui, Роль 2, наследник BorderPane).
-        // Передаём chatService, строку статуса БД и флаг fallback-режима для отображения баннера.
+        // Step 6. Create the main ChatView screen (ui package, Role 2, extends BorderPane).
+        // Pass chatService, the DB status text, and the fallback flag to display the offline banner when needed.
         ChatView rootView = new ChatView(chatService, dbStatusText, !mysqlAvailable);
 
-        // Шаг 7. Подключаем модули Роли 4 (SettingsDialog, MarkdownExporter, ChatAnalyticsService)
-        // к хукам ChatView (setOnSettings, setOnExport, setOnStats) — чистая интеграция в Composition Root.
+        // Step 7. Wire Role 4 modules (SettingsDialog, MarkdownExporter, ChatAnalyticsService)
+        // into ChatView hooks (setOnSettings, setOnExport, setOnStats) cleanly at the Composition Root.
         wireRole4Integrations(primaryStage, rootView, chatService, dbManager, configService, markdownExporter, analyticsService);
 
-        // Шаг 8. Оборачиваем корневой контейнер ChatView в JavaFX Scene с заданными размерами.
+        // Step 8. Wrap the root ChatView container in a JavaFX Scene with the default dimensions.
         Scene scene = new Scene(rootView, DEFAULT_WIDTH, DEFAULT_HEIGHT);
 
-        // Шаг 9. Подключаем CSS-стили Роли 4 (/css/styles.css) к главной сцене приложения.
+        // Step 9. Attach the Role 4 CSS stylesheet (/css/styles.css) to the main application scene.
         applyStylesheet(scene);
 
-        // Шаг 10. Настраиваем главное окно (Stage) и отображаем его пользователю.
+        // Step 10. Configure the primary Stage and show the window to the user.
         primaryStage.setTitle(WINDOW_TITLE);
         primaryStage.setMinWidth(MIN_WIDTH);
         primaryStage.setMinHeight(MIN_HEIGHT);
@@ -191,19 +189,19 @@ public class MainApp extends Application {
     }
 
     /**
-     * Загружает стартовую конфигурацию {@link AppConfig} (Роль 1) через {@link ConfigService} (Роль 4)
-     * с резервным чтением переменной окружения {@code OPENROUTER_API_KEY}, если ключ в файле пуст.
+     * Loads the initial {@link AppConfig} (Role 1) via {@link ConfigService} (Role 4),
+     * falling back to the {@code OPENROUTER_API_KEY} environment variable if the key in the file is blank.
      *
-     * @param configService сервис загрузки/сохранения {@code config.properties} (Роль 4)
-     * @return заполненный объект {@link AppConfig} с безопасными значениями по умолчанию
+     * @param configService service for loading/saving {@code config.properties} (Role 4)
+     * @return populated {@link AppConfig} instance with safe defaults
      */
     private AppConfig loadInitialConfig(ConfigService configService) {
-        // Делегируем чтение config.properties сервису ConfigService (Роль 4):
-        // он безопасно подставляет значения по умолчанию при отсутствии файла или отдельных ключей.
+        // Delegate reading config.properties to ConfigService (Role 4), which safely applies defaults
+        // when the file or individual keys are missing.
         AppConfig config = configService.load();
 
-        // Если BYOK API-ключ не задан в config.properties, пробуем прочитать переменную окружения OPENROUTER_API_KEY
-        // (удобно для CI, терминала и демонстрации без ручного ввода ключа).
+        // If no BYOK API key is set in config.properties, check the OPENROUTER_API_KEY environment variable
+        // (convenient for CI, terminal launches, and demos without manual key entry).
         if (config.getApiKey() == null || config.getApiKey().isBlank()) {
             String envApiKey = System.getenv("OPENROUTER_API_KEY");
             if (envApiKey != null && !envApiKey.isBlank()) {
@@ -215,16 +213,16 @@ public class MainApp extends Application {
     }
 
     /**
-     * Связывает кнопки верхней панели {@link ChatView} (Роль 2) с реальными компонентами Роли 4:
-     * {@link SettingsDialog}, {@link MarkdownExporter} и {@link ChatAnalyticsService}.
+     * Connects {@link ChatView} (Role 2) action hooks to the concrete Role 4 components:
+     * {@link SettingsDialog}, {@link MarkdownExporter}, and {@link ChatAnalyticsService}.
      *
-     * @param primaryStage     главное окно-владелец для модальных диалогов и {@code FileChooser}
-     * @param chatView         главный UI-экран чата (Роль 2)
-     * @param chatService      сервисный слой чата (Роль 2)
-     * @param dbManager        Singleton-менеджер подключений MySQL (Роль 3)
-     * @param configService    сервис сохранения конфигурации (Роль 4)
-     * @param markdownExporter экспортёр чатов в Markdown/текст (Роль 4)
-     * @param analyticsService сервис аналитики и поиска на Java Streams (Роль 4)
+     * @param primaryStage     owner window for modal dialogs and {@code FileChooser}
+     * @param chatView         main chat UI screen (Role 2)
+     * @param chatService      chat service layer (Role 2)
+     * @param dbManager        Singleton MySQL connection manager (Role 3)
+     * @param configService    configuration persistence service (Role 4)
+     * @param markdownExporter Markdown/text conversation exporter (Role 4)
+     * @param analyticsService Java Streams analytics and search service (Role 4)
      */
     private void wireRole4Integrations(
             Stage primaryStage,
@@ -235,20 +233,20 @@ public class MainApp extends Application {
             MarkdownExporter markdownExporter,
             ChatAnalyticsService analyticsService) {
 
-        // --- Интеграция 1: Кнопка Settings -> SettingsDialog (ui, Роль 4) + ConfigService (service, Роль 4) ---
+        // --- Integration 1: Settings button -> SettingsDialog (ui, Role 4) + ConfigService (service, Role 4) ---
         chatView.setOnSettings(() -> handleOpenSettings(primaryStage, chatView, chatService, dbManager, configService));
 
-        // --- Интеграция 2: Кнопка Export -> MarkdownExporter (service, Роль 4) + JavaFX FileChooser ---
+        // --- Integration 2: Export button -> MarkdownExporter (service, Role 4) + JavaFX FileChooser ---
         chatView.setOnExport(() -> handleExportChat(primaryStage, chatView, markdownExporter));
 
-        // --- Интеграция 3: Кнопка Stats -> Окно аналитики на базе ChatAnalyticsService (service, Роль 4) ---
+        // --- Integration 3: Stats button -> Analytics dialog backed by ChatAnalyticsService (service, Role 4) ---
         chatView.setOnStats(() -> showStatsDialog(primaryStage, chatView, analyticsService));
     }
 
     /**
-     * Открывает модальный {@link SettingsDialog} (Роль 4), сохраняет настройки через {@link ConfigService},
-     * обновляет {@link ChatService} (Роль 2), синхронизирует {@link DatabaseManager} (Роль 3)
-     * при изменении параметров БД и обновляет список моделей со статус-баром в {@link ChatView}.
+     * Opens the modal {@link SettingsDialog} (Role 4), saves settings via {@link ConfigService},
+     * updates {@link ChatService} (Role 2), synchronizes {@link DatabaseManager} (Role 3)
+     * if database settings changed, and refreshes the model list and status bar in {@link ChatView}.
      */
     private void handleOpenSettings(
             Stage primaryStage,
@@ -256,45 +254,44 @@ public class MainApp extends Application {
             ChatService chatService,
             DatabaseManager dbManager,
             ConfigService configService) {
-        // Открываем модальный SettingsDialog (Роль 4), передавая primaryStage как владельца (для наследования dark-theme),
-        // configService (внутри handleSave() диалог сам вызывает configService.save(...) на диск)
-        // и текущий LlmProvider из chatService (для асинхронной проверки ключа кнопкой Verify Key).
+        // Open the modal SettingsDialog (Role 4), passing primaryStage as owner (to inherit dark-theme),
+        // configService (handleSave() persists changes to disk), and the active LlmProvider (for async Verify Key checks).
         Optional<AppConfig> updatedOpt = SettingsDialog.show(primaryStage, configService, chatService.getProvider());
         if (updatedOpt.isEmpty()) {
-            // Пользователь закрыл окно или нажал Cancel — ничего не меняем.
+            // User closed the dialog or clicked Cancel — leave state unchanged.
             return;
         }
 
-        // Получаем сохранённый объект AppConfig (модель Роли 1), уже записанный в config.properties.
+        // Retrieve the saved AppConfig (Role 1 model) already written to config.properties.
         AppConfig updatedConfig = updatedOpt.get();
 
-        // Передаём обновлённый конфиг в ChatService (Роль 2): он атомарно пересоздаст LlmProvider
-        // через ProviderFactory (Роль 1), чтобы новый API-ключ, модель, температура и systemPrompt заработали сразу.
+        // Push the updated config to ChatService (Role 2): it atomically recreates LlmProvider
+        // via ProviderFactory (Role 1) so the new API key, model, temperature, and systemPrompt take effect immediately.
         chatService.updateConfig(updatedConfig);
 
-        // Проверяем, изменились ли параметры подключения к MySQL (URL или пользователь), и при необходимости
-        // синхронизируем Singleton DatabaseManager (Роль 3), чтобы следующие JDBC-запросы использовали актуальные данные.
+        // Check whether MySQL connection settings (URL or user) changed and sync the Singleton DatabaseManager (Role 3)
+        // so subsequent JDBC queries use the updated credentials.
         boolean dbSettingsChanged = !Objects.equals(updatedConfig.getDbUrl(), dbManager.getUrl())
                 || !Objects.equals(updatedConfig.getDbUser(), dbManager.getUser());
         if (dbSettingsChanged) {
             dbManager.configure(updatedConfig);
         }
 
-        // Обновляем статус-бар и перезагружаем список моделей от обновлённого провайдера.
+        // Update the status bar and reload the model catalog from the updated provider.
         chatView.updateStatusBar("Settings saved");
         chatView.refreshModels();
     }
 
     /**
-     * Экспортирует текущую сессию и её сообщения в Markdown ({@code .md}) или текст ({@code .txt})
-     * с помощью {@link MarkdownExporter#exportWithDialog} (Роль 4) и JavaFX {@code FileChooser}.
+     * Exports the active chat session and its messages to Markdown ({@code .md}) or plain text ({@code .txt})
+     * using {@link MarkdownExporter#exportWithDialog} (Role 4) and JavaFX {@code FileChooser}.
      */
     private void handleExportChat(Stage primaryStage, ChatView chatView, MarkdownExporter markdownExporter) {
-        // Считываем активную сессию (model.ChatSession) и снимок сообщений (model.ChatMessage) из ChatView (Роль 2).
+        // Read the active session (model.ChatSession) and message snapshot (model.ChatMessage) from ChatView (Role 2).
         ChatSession session = chatView.getCurrentSession();
         List<ChatMessage> messages = chatView.getCurrentMessages();
 
-        // Корректно обрабатываем случай, когда чат ещё не выбран или в нём пока нет ни одного сообщения.
+        // Gracefully handle cases where no session is selected or the conversation has no messages yet.
         if (session == null || messages.isEmpty()) {
             Alert info = new Alert(Alert.AlertType.INFORMATION);
             info.initOwner(primaryStage);
@@ -308,11 +305,11 @@ public class MainApp extends Application {
         }
 
         try {
-            // Открываем системный диалог сохранения файла (FileChooser) через MarkdownExporter (Роль 4).
+            // Open the system save dialog (FileChooser) via MarkdownExporter (Role 4).
             Optional<Path> exportedPath = markdownExporter.exportWithDialog(primaryStage, session, messages);
             if (exportedPath.isPresent()) {
                 Path target = exportedPath.get();
-                // Обновляем нижнюю строку статуса в ChatView и показываем пользователю подтверждение с путём файла.
+                // Update the ChatView status bar and show a confirmation dialog with the exported file path.
                 chatView.updateStatusBar("Exported to " + target.getFileName());
 
                 Alert success = new Alert(Alert.AlertType.INFORMATION);
@@ -323,32 +320,31 @@ public class MainApp extends Application {
                 success.showAndWait();
             }
         } catch (IOException ex) {
-            // При ошибке записи на диск используем централизованный обработчик ошибок ChatView.
+            // Route disk write errors through ChatView's centralized error handler.
             chatView.showError("Export Failed", ex);
         }
     }
 
     /**
-     * Открывает модальное окно аналитики и поиска (Stats), использующее {@link ChatAnalyticsService} (Роль 4)
-     * на базе Java Streams API и оформленное с помощью {@code /css/styles.css} (Роль 4).
+     * Opens the modal Analytics & Search (Stats) dialog powered by {@link ChatAnalyticsService} (Role 4)
+     * using the Java Streams API and styled with {@code /css/styles.css} (Role 4).
      *
-     * <p>Показывает: общее число сообщений, сумму токенов, распределение сообщений по ролям,
-     * количество бесплатных моделей ({@code :free}) и интерактивный живой поиск по ключевому слову
-     * среди сообщений текущего чата.</p>
+     * <p>Displays total message count, total tokens, message breakdown by role,
+     * free model count ({@code :free}), and live keyword search across messages in the active chat.</p>
      */
     private void showStatsDialog(Stage owner, ChatView chatView, ChatAnalyticsService analyticsService) {
-        // Получаем снимки текущей сессии, сообщений и загруженных моделей из ChatView (Роль 2).
+        // Capture snapshots of the active session, messages, and loaded models from ChatView (Role 2).
         ChatSession session = chatView.getCurrentSession();
         List<ChatMessage> messages = chatView.getCurrentMessages();
         List<ModelInfo> loadedModels = chatView.getLoadedModels();
 
-        // Вычисляем сводные метрики переписки одним вызовом ChatAnalyticsService.computeMetrics(...) (Роль 4):
-        // внутри работают Java Streams: count(), mapToInt(ChatMessage::getTokens).sum(), Collectors.groupingBy(...).
+        // Compute aggregate conversation metrics in one call via ChatAnalyticsService.computeMetrics(...) (Role 4),
+        // powered by Java Streams: count(), mapToInt(ChatMessage::getTokens).sum(), Collectors.groupingBy(...).
         ChatAnalyticsService.ConversationMetrics metrics = analyticsService.computeMetrics(messages);
-        // Фильтруем бесплатные модели OpenRouter (:free и openrouter/free) через ChatAnalyticsService.filterFreeModels(...).
+        // Filter free OpenRouter models (:free and openrouter/free) via ChatAnalyticsService.filterFreeModels(...).
         List<ModelInfo> freeModels = analyticsService.filterFreeModels(loadedModels);
 
-        // Создаём модальное окно Stage, привязанное к главному окну owner.
+        // Create a modal Stage owned by the main application window.
         Stage statsStage = new Stage();
         statsStage.initModality(Modality.APPLICATION_MODAL);
         statsStage.initOwner(owner);
@@ -356,15 +352,15 @@ public class MainApp extends Application {
         statsStage.setMinWidth(540);
         statsStage.setMinHeight(500);
 
-        // Корневой контейнер с CSS-классом .settings-root из styles.css (Роль 4).
+        // Root container styled with .settings-root from styles.css (Role 4).
         VBox root = new VBox(14);
         root.getStyleClass().add("settings-root");
-        // Наследуем тёмную тему от ChatView, чтобы окно Stats визуально совпадало с главным экраном и SettingsDialog.
+        // Inherit the active theme from ChatView so the Stats dialog matches the main workspace and SettingsDialog.
         if (chatView.isDarkTheme()) {
             root.getStyleClass().add("dark-theme");
         }
 
-        // --- Заголовок окна ---
+        // --- Dialog header ---
         Label titleLabel = new Label("Chat Analytics & Search");
         titleLabel.getStyleClass().add("settings-title");
         String subtitleText = session != null
@@ -376,7 +372,7 @@ public class MainApp extends Application {
         VBox headerBox = new VBox(4, titleLabel, subtitleLabel);
         headerBox.getStyleClass().add("settings-header");
 
-        // --- Карточка 1: Сводные метрики из ChatAnalyticsService (Роль 4) ---
+        // --- Card 1: Summary metrics from ChatAnalyticsService (Role 4) ---
         GridPane metricsGrid = new GridPane();
         metricsGrid.getStyleClass().add("settings-grid");
         ColumnConstraints keyCol = new ColumnConstraints();
@@ -385,14 +381,14 @@ public class MainApp extends Application {
         valCol.setHgrow(Priority.ALWAYS);
         metricsGrid.getColumnConstraints().addAll(keyCol, valCol);
 
-        // Форматируем распределение сообщений по ролям (например, "user: 3 · assistant: 3").
+        // Format the per-role message breakdown (e.g., "user: 3 · assistant: 3").
         String roleBreakdown = metrics.messagesByRole().isEmpty()
                 ? "No messages yet"
                 : metrics.messagesByRole().entrySet().stream()
                 .map(entry -> entry.getKey() + ": " + entry.getValue())
                 .collect(Collectors.joining("  ·  "));
 
-        // Строка статистики по бесплатным моделям (:free).
+        // Summary string for free models (:free).
         String freeModelsSummary = freeModels.size() + " free / " + loadedModels.size() + " loaded";
 
         addMetricRow(metricsGrid, 0, "Total Messages", String.valueOf(metrics.totalMessages()));
@@ -403,7 +399,7 @@ public class MainApp extends Application {
         VBox metricsCard = new VBox(metricsGrid);
         metricsCard.getStyleClass().add("settings-card");
 
-        // --- Карточка 2: Интерактивный поиск по сообщениям через ChatAnalyticsService.searchMessages(...) ---
+        // --- Card 2: Interactive message search via ChatAnalyticsService.searchMessages(...) ---
         Label searchHeader = new Label("Search Current Chat Messages");
         searchHeader.getStyleClass().add("field-label");
 
@@ -413,7 +409,7 @@ public class MainApp extends Application {
         Label matchCountLabel = new Label();
         matchCountLabel.getStyleClass().add("field-hint");
 
-        // Список найденных сообщений ListView<ChatMessage> с аккуратной кастомной ячейкой.
+        // ListView<ChatMessage> displaying matched messages with a custom cell layout.
         ListView<ChatMessage> resultsListView = new ListView<>();
         resultsListView.getStyleClass().addAll("sidebar-list", "analytics-results-list");
         resultsListView.setPrefHeight(210);
@@ -425,7 +421,7 @@ public class MainApp extends Application {
         emptySearchPlaceholder.getStyleClass().add("field-hint");
         resultsListView.setPlaceholder(emptySearchPlaceholder);
 
-        // Фабрика ячеек: разнесённый заголовок (кто слева, дата и токены справа) + текст сообщения ниже.
+        // Cell factory: split header (role on the left, timestamp and tokens on the right) + message body below.
         resultsListView.setCellFactory(listView -> new ListCell<>() {
             private final Label roleLabel = new Label();
             private final Region headerSpacer = new Region();
@@ -478,8 +474,8 @@ public class MainApp extends Application {
             }
         });
 
-        // Вспомогательная лямбда обновляет список результатов при каждом изменении текста в searchField,
-        // вызывая Stream-метод ChatAnalyticsService.searchMessages(messages, query) (Роль 4).
+        // Helper lambda refreshes search results on every text change in searchField
+        // via the Stream-based ChatAnalyticsService.searchMessages(messages, query) method (Role 4).
         Runnable applySearch = () -> {
             List<ChatMessage> matched = analyticsService.searchMessages(messages, searchField.getText());
             resultsListView.setItems(FXCollections.observableArrayList(matched));
@@ -492,7 +488,7 @@ public class MainApp extends Application {
         searchCard.getStyleClass().add("settings-card");
         VBox.setVgrow(searchCard, Priority.ALWAYS);
 
-        // --- Нижняя панель с кнопкой закрытия ---
+        // --- Footer with close button ---
         Button closeButton = new Button("Close");
         closeButton.getStyleClass().add("primary-button");
         closeButton.setDefaultButton(true);
@@ -505,7 +501,7 @@ public class MainApp extends Application {
 
         root.getChildren().addAll(headerBox, metricsCard, searchCard, footer);
 
-        // Собираем сцену окна аналитики, подключаем общий /css/styles.css и показываем модально.
+        // Assemble the analytics scene, attach the shared /css/styles.css stylesheet, and show modally.
         Scene statsScene = new Scene(root, 600, 560);
         applyStylesheet(statsScene);
         statsStage.setScene(statsScene);
@@ -513,7 +509,7 @@ public class MainApp extends Application {
     }
 
     /**
-     * Форматирует роль сообщения в человекочитаемую подпись для списка поиска в аналитике.
+     * Formats a message role into a human-readable label for the analytics search list.
      */
     private static String formatStatsRole(String normalizedRole) {
         return switch (normalizedRole) {
@@ -527,7 +523,7 @@ public class MainApp extends Application {
     }
 
     /**
-     * Форматирует дату и время сообщения в компактный человекочитаемый вид без сырого ISO.
+     * Formats a message timestamp into a compact human-readable label without raw ISO output.
      */
     private static String formatStatsTimestamp(LocalDateTime createdAt) {
         if (createdAt == null) {
@@ -548,7 +544,7 @@ public class MainApp extends Application {
     }
 
     /**
-     * Добавляет одну пару «подпись — значение» в таблицу метрик {@link GridPane} окна аналитики.
+     * Adds a single label-value row to the analytics dialog's metrics {@link GridPane}.
      */
     private static void addMetricRow(GridPane grid, int rowIndex, String labelText, String valueText) {
         Label keyLabel = new Label(labelText);
@@ -563,10 +559,10 @@ public class MainApp extends Application {
     }
 
     /**
-     * Подключает таблицу стилей Роли 4 ({@code /css/styles.css}) к указанной {@link Scene},
-     * безопасно проверяя наличие ресурса в classpath.
+     * Attaches the Role 4 stylesheet ({@code /css/styles.css}) to the given {@link Scene},
+     * safely checking that the resource exists on the classpath.
      *
-     * @param scene сцена JavaFX (главного окна или модального диалога)
+     * @param scene JavaFX scene (main window or modal dialog)
      */
     private void applyStylesheet(Scene scene) {
         URL cssUrl = getClass().getResource(STYLESHEET_PATH);
@@ -576,74 +572,74 @@ public class MainApp extends Application {
     }
 
     /**
-     * Запасной метод {@code main}, позволяющий запустить {@link MainApp} напрямую из IDE,
-     * если в конфигурации запуска указаны модули JavaFX.
+     * Fallback {@code main} method allowing {@link MainApp} to be launched directly from an IDE
+     * when JavaFX modules are configured in the run configuration.
      *
-     * <p>Основной и рекомендуемой точкой входа остаётся {@link Launcher#main(String[])}.</p>
+     * <p>The primary recommended entry point remains {@link Launcher#main(String[])}.</p>
      *
-     * @param args аргументы командной строки
+     * @param args command-line arguments
      */
     public static void main(String[] args) {
         launch(args);
     }
 
     /**
-     * Резервная потокобезопасная реализация {@link ChatRepository} в оперативной памяти (RAM).
+     * Thread-safe in-memory fallback implementation of {@link ChatRepository}.
      *
-     * <p>Используется ИСКЛЮЧИТЕЛЬНО тогда, когда {@link DatabaseManager#testConnection()} вернул {@code false}
-     * (например, MySQL-сервер выключен во время презентации). Повторяет поведение
-     * {@link MySqlChatRepository} (генерация ID, валидация, каскадное удаление сообщений,
-     * сортировка сессий от новых к старым и сообщений по хронологии), но данные живут только
-     * до закрытия окна приложения.</p>
+     * <p>Used EXCLUSIVELY when {@link DatabaseManager#testConnection()} returns {@code false}
+     * (for instance, when the MySQL server is offline during a presentation). Mirrors the behavior of
+     * {@link MySqlChatRepository} (ID generation, validation, cascading message deletion,
+     * newest-first session ordering, and chronological message ordering), but data only persists
+     * until the application window closes.</p>
      */
     private static final class InMemoryFallbackRepository implements ChatRepository {
 
-        /** Генератор уникальных идентификаторов для сессий (аналог AUTO_INCREMENT в MySQL). */
+        /** Unique ID generator for sessions (mirrors MySQL AUTO_INCREMENT). */
         private final AtomicInteger sessionIdSequence = new AtomicInteger(1);
 
-        /** Генератор уникальных идентификаторов для сообщений (аналог AUTO_INCREMENT в MySQL). */
+        /** Unique ID generator for messages (mirrors MySQL AUTO_INCREMENT). */
         private final AtomicInteger messageIdSequence = new AtomicInteger(1);
 
-        /** Хранилище сессий: ключ — sessionId, значение — объект ChatSession. */
+        /** Session store keyed by sessionId. */
         private final Map<Integer, ChatSession> sessions = new LinkedHashMap<>();
 
-        /** Хранилище сообщений: ключ — sessionId, значение — хронологический список сообщений. */
+        /** Message store keyed by sessionId, holding chronological message lists. */
         private final Map<Integer, List<ChatMessage>> messagesBySession = new HashMap<>();
 
         /**
-         * Создаёт новую сессию в оперативной памяти с автогенерируемым ID.
+         * Creates a new in-memory session with an auto-generated ID.
          *
-         * @param title название чата
-         * @param model идентификатор модели LLM
-         * @return созданная сессия {@link ChatSession}
-         * @throws DatabaseException если название пустое
+         * @param title chat title
+         * @param model LLM model identifier
+         * @return created {@link ChatSession}
+         * @throws DatabaseException if the title is blank
          */
         @Override
         public synchronized ChatSession createSession(String title, String model) throws DatabaseException {
-            // Повторяем базовую валидацию MySqlChatRepository: пустое название недопустимо.
+            // Mirror MySqlChatRepository's validation: blank titles are rejected.
             if (title == null || title.isBlank()) {
                 throw new DatabaseException("Session title must not be null or blank.");
             }
-            // Если модель не указана, подставляем значение по умолчанию из AppConfig.
+            // Fall back to AppConfig.DEFAULT_MODEL when no model is specified.
             String effectiveModel = (model == null || model.isBlank())
                     ? AppConfig.DEFAULT_MODEL
                     : model.trim();
 
-            // Получаем следующий уникальный ID и создаём объект доменной модели ChatSession.
+            // Allocate the next unique ID and instantiate the ChatSession domain object.
             int id = sessionIdSequence.getAndIncrement();
             ChatSession session = new ChatSession(id, title.trim(), effectiveModel, LocalDateTime.now());
 
-            // Сохраняем сессию и инициализируем для неё пустой список сообщений.
+            // Store the session and initialize an empty message list for it.
             sessions.put(id, session);
             messagesBySession.put(id, new ArrayList<>());
             return session;
         }
 
         /**
-         * Возвращает все сохранённые в памяти сессии, отсортированные от новых к старым
-         * (как {@code ORDER BY created_at DESC, id DESC} в {@link MySqlChatRepository}).
+         * Returns all in-memory sessions sorted from newest to oldest
+         * (matching {@code ORDER BY created_at DESC, id DESC} in {@link MySqlChatRepository}).
          *
-         * @return список сессий
+         * @return list of sessions
          */
         @Override
         public synchronized List<ChatSession> findAllSessions() {
@@ -655,11 +651,11 @@ public class MainApp extends Application {
         }
 
         /**
-         * Переименовывает существующую сессию по её ID.
+         * Renames an existing session by its ID.
          *
-         * @param sessionId идентификатор сессии
-         * @param newTitle  новое название
-         * @throws DatabaseException если ID некорректен, название пустое или сессия не найдена
+         * @param sessionId session identifier
+         * @param newTitle  new session title
+         * @throws DatabaseException if the ID is invalid, the title is blank, or the session is not found
          */
         @Override
         public synchronized void renameSession(int sessionId, String newTitle) throws DatabaseException {
@@ -677,10 +673,10 @@ public class MainApp extends Application {
         }
 
         /**
-         * Удаляет сессию и все её сообщения (эмулирует {@code ON DELETE CASCADE} из схемы MySQL).
+         * Deletes a session and all of its messages (emulating {@code ON DELETE CASCADE} from the MySQL schema).
          *
-         * @param sessionId идентификатор удаляемой сессии
-         * @throws DatabaseException если сессия не найдена
+         * @param sessionId identifier of the session to delete
+         * @throws DatabaseException if the session is not found
          */
         @Override
         public synchronized void deleteSession(int sessionId) throws DatabaseException {
@@ -691,16 +687,16 @@ public class MainApp extends Application {
             if (removed == null) {
                 throw new DatabaseException("Chat session not found with id: " + sessionId);
             }
-            // Каскадно удаляем все сообщения, привязанные к удалённой сессии.
+            // Cascade-delete all messages belonging to the removed session.
             messagesBySession.remove(sessionId);
         }
 
         /**
-         * Сохраняет сообщение в памяти и присваивает ему сгенерированный ID.
+         * Persists a message in memory and assigns it a generated ID.
          *
-         * @param message сохраняемое сообщение
-         * @return новый экземпляр {@link ChatMessage} с присвоенным ID
-         * @throws DatabaseException если данные сообщения некорректны или родительская сессия не найдена
+         * @param message message to save
+         * @return new {@link ChatMessage} instance with the assigned ID
+         * @throws DatabaseException if message fields are invalid or the parent session does not exist
          */
         @Override
         public synchronized ChatMessage saveMessage(ChatMessage message) throws DatabaseException {
@@ -717,7 +713,7 @@ public class MainApp extends Application {
                 throw new DatabaseException("Message content must not be null or blank.");
             }
 
-            // Формируем сохранённую копию сообщения с новым ID и корректной меткой времени.
+            // Build a persisted copy of the message with a generated ID and valid timestamp.
             int generatedId = messageIdSequence.getAndIncrement();
             LocalDateTime createdAt = message.getCreatedAt() != null
                     ? message.getCreatedAt()
@@ -732,7 +728,7 @@ public class MainApp extends Application {
                     createdAt
             );
 
-            // Добавляем сообщение в конец списка сессии (сохраняется хронологический порядок).
+            // Append the message to the end of the session's list (preserving chronological order).
             messagesBySession
                     .computeIfAbsent(message.getSessionId(), ignored -> new ArrayList<>())
                     .add(persisted);
@@ -740,11 +736,11 @@ public class MainApp extends Application {
         }
 
         /**
-         * Возвращает копию списка сообщений указанной сессии в хронологическом порядке.
+         * Returns a copy of the message list for the given session in chronological order.
          *
-         * @param sessionId идентификатор сессии
-         * @return список сообщений (копия, чтобы внешние изменения не ломали внутреннее состояние)
-         * @throws DatabaseException если ID некорректен
+         * @param sessionId session identifier
+         * @return list of messages (defensive copy so external mutations do not corrupt internal state)
+         * @throws DatabaseException if the ID is invalid
          */
         @Override
         public synchronized List<ChatMessage> findMessagesBySession(int sessionId) throws DatabaseException {

@@ -6,7 +6,7 @@ package uz.inha.donatikovai.model;
 public class AppConfig {
 
     public static final String DEFAULT_MODEL = "openrouter/free";
-    /** Пустой системный промпт по умолчанию: пользователь задаёт его в Settings только при необходимости. */
+    /** Empty default system prompt: users can configure one in Settings when needed. */
     public static final String DEFAULT_SYSTEM_PROMPT = "";
     public static final double DEFAULT_TEMPERATURE = 0.7;
     public static final String DEFAULT_DB_URL =
