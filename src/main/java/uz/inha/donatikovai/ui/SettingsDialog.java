@@ -31,6 +31,7 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import javafx.util.Duration;
 import uz.inha.donatikovai.api.LlmProvider;
+import uz.inha.donatikovai.api.MockProvider;
 import uz.inha.donatikovai.api.ProviderFactory;
 import uz.inha.donatikovai.exception.DonatikovException;
 import uz.inha.donatikovai.model.AppConfig;
@@ -535,7 +536,7 @@ public class SettingsDialog extends Stage {
         setStatusBadge("Checking", "status-pill-checking");
         setFeedbackVisible(keyFeedbackLabel, false, null);
 
-        LlmProvider targetProvider = provider != null
+        LlmProvider targetProvider = (provider != null && !(provider instanceof MockProvider))
                 ? provider
                 : ProviderFactory.create(false, candidateKey.trim());
 
