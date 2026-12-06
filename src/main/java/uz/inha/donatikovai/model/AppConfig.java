@@ -6,8 +6,8 @@ package uz.inha.donatikovai.model;
 public class AppConfig {
 
     public static final String DEFAULT_MODEL = "openrouter/free";
-    public static final String DEFAULT_SYSTEM_PROMPT =
-            "You are DonatikovAI, a helpful and concise assistant.";
+    /** Пустой системный промпт по умолчанию: пользователь задаёт его в Settings только при необходимости. */
+    public static final String DEFAULT_SYSTEM_PROMPT = "";
     public static final double DEFAULT_TEMPERATURE = 0.7;
     public static final String DEFAULT_DB_URL =
             "jdbc:mysql://localhost:3306/donatikovai_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
