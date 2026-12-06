@@ -1,27 +1,27 @@
 package uz.inha.donatikovai.service;
 
-// Импорты JUnit 5 для аннотаций тестов и утверждений (assertions).
+// JUnit 5 imports for test annotations and assertions.
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-// Импорты слоя API (Роль 1): интерфейс провайдера, его реализации и слушатель потоковых токенов.
+// API layer imports (Role 1): provider interface, implementations, and streaming token listener.
 import uz.inha.donatikovai.api.LlmProvider;
 import uz.inha.donatikovai.api.MockProvider;
 import uz.inha.donatikovai.api.OpenRouterProvider;
 import uz.inha.donatikovai.api.StreamListener;
-// Импорт интерфейса репозитория БД (Роль 3), который мы подменяем in-memory заглушкой для изолированных unit-тестов.
+// Database repository interface (Role 3), replaced with an in-memory stub for isolated unit tests.
 import uz.inha.donatikovai.db.ChatRepository;
-// Импорты иерархии исключений проекта для проверки проброса ошибок БД и API в UI-колбэк onError.
+// Project exception hierarchy imports for verifying DB and API error propagation to the UI onError callback.
 import uz.inha.donatikovai.exception.ApiAuthException;
 import uz.inha.donatikovai.exception.DatabaseException;
 import uz.inha.donatikovai.exception.DonatikovException;
-// Импорты доменных моделей проекта.
+// Domain model imports.
 import uz.inha.donatikovai.model.AppConfig;
 import uz.inha.donatikovai.model.ChatMessage;
 import uz.inha.donatikovai.model.ChatRequest;
 import uz.inha.donatikovai.model.ChatSession;
 import uz.inha.donatikovai.model.ModelInfo;
 
-// Стандартные классы JDK для синхронизации асинхронных колбэков в тестах и хранения данных в памяти.
+// Standard JDK classes for synchronizing async test callbacks and storing in-memory test data.
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -41,57 +41,57 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Модульные тесты (JUnit 5) для сервисного слоя {@link ChatService}.
+ * Unit tests (JUnit 5) for the {@link ChatService} service layer.
  *
- * <p>Особенности тестовой архитектуры:
+ * <p>Test architecture highlights:
  * <ul>
- *     <li>Вместо реального MySQL ({@code MySqlChatRepository}) используется лёгкая in-memory заглушка {@link InMemoryChatRepository}.</li>
- *     <li>Вместо реальных HTTP-запросов к OpenRouter используется {@link MockProvider} с нулевой задержкой ({@code new MockProvider(0)}).</li>
- *     <li>Вместо {@code Platform::runLater} в конструктор {@link ChatService} передаётся {@code Runnable::run},
- *     что позволяет запускать тесты в headless-среде (CI/Maven) без инициализации JavaFX Toolkit.</li>
- *     <li>Для ожидания завершения фоновых daemon-потоков используется {@link CountDownLatch}.</li>
+ *     <li>Uses a lightweight in-memory stub {@link InMemoryChatRepository} instead of a real MySQL database ({@code MySqlChatRepository}).</li>
+ *     <li>Uses {@link MockProvider} with zero delay ({@code new MockProvider(0)}) instead of live HTTP calls to OpenRouter.</li>
+ *     <li>Injects {@code Runnable::run} instead of {@code Platform::runLater} into {@link ChatService},
+ *     allowing tests to run in headless environments (CI/Maven) without initializing the JavaFX Toolkit.</li>
+ *     <li>Uses {@link CountDownLatch} to await completion of background daemon worker threads.</li>
  * </ul>
  */
 class ChatServiceTest {
 
-    // Максимальное время ожидания завершения асинхронной операции в тесте (защита от бесконечного зависания).
+    // Maximum time to wait for an async operation in a test (guards against indefinite hangs).
     private static final long AWAIT_SECONDS = 5L;
 
-    // In-memory реализация ChatRepository для каждого отдельного теста.
+    // In-memory ChatRepository implementation isolated per test.
     private InMemoryChatRepository repository;
 
-    // Тестовая конфигурация приложения.
+    // Application configuration used for testing.
     private AppConfig config;
 
-    // Тестируемый экземпляр ChatService.
+    // ChatService instance under test.
     private ChatService chatService;
 
     /**
-     * Подготавливает чистое изолированное окружение перед каждым тестовым методом.
+     * Prepares a clean, isolated environment before each test method.
      */
     @BeforeEach
     void setUp() {
-        // Создаём пустой in-memory репозиторий.
+        // Create an empty in-memory repository.
         repository = new InMemoryChatRepository();
-        // Создаём конфигурацию с тестовым ключом и моделью по умолчанию.
+        // Create a test configuration with a dummy key and default model.
         config = new AppConfig();
         config.setApiKey("sk-or-v1-test-key");
         config.setDefaultModel("openrouter/free");
         config.setSystemPrompt("Be concise.");
         config.setTemperature(0.5);
 
-        // Создаём ChatService в офлайн-режиме с MockProvider(0) (без задержек) и Runnable::run вместо Platform::runLater.
+        // Initialize ChatService in offline mode with zero-delay MockProvider(0) and Runnable::run instead of Platform::runLater.
         chatService = new ChatService(repository, new MockProvider(0), config, true, Runnable::run);
     }
 
     /**
-     * Тест 1: проверяет полный жизненный цикл CRUD для чат-сессий:
-     * создание ({@code createSession}), чтение ({@code loadSessions}),
-     * переименование ({@code renameSession}) и удаление ({@code deleteSession}).
+     * Test 1: verifies the full CRUD lifecycle for chat sessions:
+     * create ({@code createSession}), read ({@code loadSessions}),
+     * rename ({@code renameSession}), and delete ({@code deleteSession}).
      */
     @Test
     void testSessionCrudLifecycle() throws Exception {
-        // --- 1. CREATE: создаём новую сессию ---
+        // --- 1. CREATE: create a new session ---
         CountDownLatch createLatch = new CountDownLatch(1);
         AtomicReference<ChatSession> createdRef = new AtomicReference<>();
         AtomicReference<Throwable> errorRef = new AtomicReference<>();
@@ -104,7 +104,7 @@ class ChatServiceTest {
             createLatch.countDown();
         });
 
-        // Ждём завершения фонового потока создания сессии.
+        // Wait for the background thread to finish creating the session.
         assertTrue(createLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "createSession timed out");
         assertNull(errorRef.get(), "createSession must not produce an error");
         ChatSession created = createdRef.get();
@@ -113,7 +113,7 @@ class ChatServiceTest {
         assertEquals("Java OOP Prep", created.getTitle());
         assertEquals("openrouter/free", created.getModel());
 
-        // --- 2. READ: загружаем список всех сессий ---
+        // --- 2. READ: load the list of all sessions ---
         CountDownLatch loadLatch = new CountDownLatch(1);
         AtomicReference<List<ChatSession>> sessionsRef = new AtomicReference<>();
 
@@ -130,7 +130,7 @@ class ChatServiceTest {
         assertEquals(1, sessionsRef.get().size(), "Exactly one session should be loaded");
         assertEquals(created.getId(), sessionsRef.get().get(0).getId());
 
-        // --- 3. UPDATE: переименовываем созданную сессию ---
+        // --- 3. UPDATE: rename the created session ---
         CountDownLatch renameLatch = new CountDownLatch(1);
         chatService.renameSession(created.getId(), "Renamed OOP Session", renameLatch::countDown, err -> {
             errorRef.set(err);
@@ -140,11 +140,11 @@ class ChatServiceTest {
         assertTrue(renameLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "renameSession timed out");
         assertNull(errorRef.get(), "renameSession must not produce an error");
 
-        // Проверяем через репозиторий, что новое название действительно сохранилось.
+        // Verify via the repository that the new title was persisted.
         List<ChatSession> afterRename = repository.findAllSessions();
         assertEquals("Renamed OOP Session", afterRename.get(0).getTitle());
 
-        // --- 4. DELETE: удаляем сессию ---
+        // --- 4. DELETE: delete the session ---
         CountDownLatch deleteLatch = new CountDownLatch(1);
         chatService.deleteSession(created.getId(), deleteLatch::countDown, err -> {
             errorRef.set(err);
@@ -157,7 +157,7 @@ class ChatServiceTest {
     }
 
     /**
-     * Тест 2: проверяет, что {@code loadModels} асинхронно возвращает список моделей из {@link MockProvider}.
+     * Test 2: verifies that {@code loadModels} asynchronously returns the model list from {@link MockProvider}.
      */
     @Test
     void testLoadModelsReturnsMockModels() throws InterruptedException {
@@ -177,20 +177,20 @@ class ChatServiceTest {
         assertNull(errorRef.get(), "loadModels must not fail with MockProvider");
         assertNotNull(modelsRef.get());
         assertFalse(modelsRef.get().isEmpty(), "MockProvider must return non-empty model list");
-        // Проверяем наличие бесплатного роутера openrouter/free среди моделей.
+        // Verify that the free openrouter/free router is present in the returned models.
         assertTrue(
                 modelsRef.get().stream().anyMatch(m -> "openrouter/free".equals(m.getId()) && m.isFree()),
                 "Mock models must include free openrouter/free model");
     }
 
     /**
-     * Тест 3: проверяет сквозной потоковый обмен сообщениями {@code sendMessageStreaming}:
-     * сохранение сообщения пользователя, получение потоковых токенов, сохранение ответа ассистента
-     * и последующую загрузку истории через {@code loadMessages}.
+     * Test 3: verifies end-to-end streaming messaging via {@code sendMessageStreaming}:
+     * persisting the user message, receiving streamed tokens, persisting the assistant reply,
+     * and reloading conversation history via {@code loadMessages}.
      */
     @Test
     void testSendMessageStreamingPersistsMessagesAndStreamsTokens() throws Exception {
-        // Предварительно создаём сессию напрямую в заглушке репозитория.
+        // Pre-create a session directly in the repository stub.
         ChatSession session = repository.createSession("Streaming Test", "openrouter/free");
 
         CountDownLatch userSavedLatch = new CountDownLatch(1);
@@ -198,7 +198,7 @@ class ChatServiceTest {
         AtomicReference<ChatMessage> savedUserRef = new AtomicReference<>();
         AtomicReference<ChatMessage> savedAssistantRef = new AtomicReference<>();
         AtomicReference<Throwable> errorRef = new AtomicReference<>();
-        // Потокобезопасный список для фиксации всех токенов, пришедших в колбэк onToken.
+        // Thread-safe list recording every token emitted to the onToken callback.
         List<String> receivedTokens = Collections.synchronizedList(new ArrayList<>());
 
         chatService.sendMessageStreaming(
@@ -220,12 +220,12 @@ class ChatServiceTest {
                     assistantSavedLatch.countDown();
                 });
 
-        // Дожидаемся сохранения обоих сообщений (сначала user, затем assistant после окончания стрима).
+        // Wait for both messages to be saved (user first, then assistant after streaming completes).
         assertTrue(userSavedLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "onUserSaved timed out");
         assertTrue(assistantSavedLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "onAssistantSaved timed out");
         assertNull(errorRef.get(), "sendMessageStreaming must not produce an error");
 
-        // Проверяем сохранённое сообщение пользователя (роль, обрезанные пробелы, положительные ID и токены).
+        // Verify the saved user message (role, trimmed whitespace, positive ID and token count).
         ChatMessage savedUser = savedUserRef.get();
         assertNotNull(savedUser);
         assertEquals("user", savedUser.getRole());
@@ -233,7 +233,7 @@ class ChatServiceTest {
         assertTrue(savedUser.getId() > 0);
         assertTrue(savedUser.getTokens() > 0);
 
-        // Проверяем, что токены действительно приходили по частям и складываются в полный ответ ассистента.
+        // Verify that tokens arrived incrementally and concatenate to the full assistant reply.
         assertFalse(receivedTokens.isEmpty(), "Streaming must emit tokens via onToken callback");
         String streamedConcat = String.join("", receivedTokens);
 
@@ -244,7 +244,7 @@ class ChatServiceTest {
         assertTrue(savedAssistant.getContent().contains("Explain Java polymorphism"));
         assertTrue(savedAssistant.getTokens() > 0);
 
-        // Проверяем загрузку истории сообщений через публичный метод loadMessages.
+        // Verify loading message history via the public loadMessages method.
         CountDownLatch historyLatch = new CountDownLatch(1);
         AtomicReference<List<ChatMessage>> historyRef = new AtomicReference<>();
         chatService.loadMessages(session.getId(), msgs -> {
@@ -263,21 +263,21 @@ class ChatServiceTest {
     }
 
     /**
-     * Тест 4: проверяет переключение режима {@code setOfflineMode} и обновление конфигурации {@code updateConfig},
-     * убеждаясь, что {@link uz.inha.donatikovai.api.ProviderFactory} подменяет реализацию {@link LlmProvider}.
+     * Test 4: verifies {@code setOfflineMode} toggling and {@code updateConfig},
+     * ensuring {@link uz.inha.donatikovai.api.ProviderFactory} swaps the {@link LlmProvider} implementation.
      */
     @Test
     void testSetOfflineModeAndUpdateConfigSwitchProviderViaFactory() {
-        // Изначально сервис запущен в офлайн-режиме -> активен MockProvider.
+        // Service starts in offline mode -> MockProvider is active.
         assertTrue(chatService.isOfflineMode());
         assertInstanceOf(MockProvider.class, chatService.getProvider());
 
-        // Переключаем в онлайн-режим -> ProviderFactory должен создать OpenRouterProvider.
+        // Switch to online mode -> ProviderFactory must create OpenRouterProvider.
         chatService.setOfflineMode(false);
         assertFalse(chatService.isOfflineMode());
         assertInstanceOf(OpenRouterProvider.class, chatService.getProvider());
 
-        // Обновляем конфигурацию (например, новый API-ключ и температура) -> конфиг обновляется, провайдер остаётся OpenRouterProvider.
+        // Update configuration (e.g., new API key and temperature) -> config updates, provider stays OpenRouterProvider.
         AppConfig updatedConfig = new AppConfig();
         updatedConfig.setApiKey("sk-or-v1-updated-key");
         updatedConfig.setTemperature(0.9);
@@ -285,18 +285,18 @@ class ChatServiceTest {
         assertEquals(updatedConfig, chatService.getConfig());
         assertInstanceOf(OpenRouterProvider.class, chatService.getProvider());
 
-        // Переключаем обратно в офлайн-режим -> ProviderFactory снова возвращает MockProvider.
+        // Switch back to offline mode -> ProviderFactory returns MockProvider again.
         chatService.setOfflineMode(true);
         assertTrue(chatService.isOfflineMode());
         assertInstanceOf(MockProvider.class, chatService.getProvider());
     }
 
     /**
-     * Тест 5а: проверяет проброс {@link DatabaseException} из {@link ChatRepository} в колбэк {@code onError}.
+     * Test 5a: verifies propagation of {@link DatabaseException} from {@link ChatRepository} to the {@code onError} callback.
      */
     @Test
     void testRepositoryDatabaseExceptionPropagatesToOnError() throws InterruptedException {
-        // Включаем искусственный сбой БД в нашей тестовой заглушке.
+        // Inject a simulated database failure into our test stub.
         repository.failNextWith(new DatabaseException("Simulated MySQL connection drop"));
 
         CountDownLatch latch = new CountDownLatch(1);
@@ -316,12 +316,12 @@ class ChatServiceTest {
     }
 
     /**
-     * Тест 5б: проверяет проброс {@link DonatikovException} (в частности {@link ApiAuthException})
-     * из {@link LlmProvider} в колбэк {@code onError} при потоковой отправке сообщения.
+     * Test 5b: verifies propagation of {@link DonatikovException} (specifically {@link ApiAuthException})
+     * from {@link LlmProvider} to the {@code onError} callback during streaming message send.
      */
     @Test
     void testProviderDonatikovExceptionPropagatesToOnError() throws Exception {
-        // Создаём провайдера-заглушку, который всегда выбрасывает ApiAuthException (HTTP 401).
+        // Create a stub provider that always throws ApiAuthException (HTTP 401).
         LlmProvider failingProvider = new LlmProvider() {
             @Override
             public ChatMessage sendMessage(ChatRequest request) throws DonatikovException {
@@ -344,7 +344,7 @@ class ChatServiceTest {
             }
         };
 
-        // Инициализируем ChatService с падающим провайдером и синхронным uiExecutor.
+        // Initialize ChatService with the failing provider and synchronous uiExecutor.
         ChatService failingService = new ChatService(repository, failingProvider, config, false, Runnable::run);
         ChatSession session = repository.createSession("Auth Error Test", "openrouter/free");
 
@@ -356,10 +356,10 @@ class ChatServiceTest {
                 "openrouter/free",
                 "Hello!",
                 userMsg -> {
-                    // Сообщение пользователя сохраняется до вызова API — это ожидаемо.
+                    // The user message is saved before calling the API — this is expected.
                 },
                 token -> {
-                    // Токены не должны прийти, так как провайдер сразу бросает исключение.
+                    // No tokens should arrive since the provider throws immediately.
                 },
                 assistantMsg -> latch.countDown(),
                 err -> {
@@ -374,8 +374,8 @@ class ChatServiceTest {
     }
 
     /**
-     * Тест 5в: проверяет, что некорректные входные данные ({@code session == null} или пустой текст)
-     * перехватываются валидацией сервиса и передаются как {@link DonatikovException} в {@code onError}.
+     * Test 5c: verifies that invalid inputs ({@code session == null} or blank text)
+     * are caught by service validation and delivered as a {@link DonatikovException} to {@code onError}.
      */
     @Test
     void testSendMessageValidationPropagatesDonatikovException() throws InterruptedException {
@@ -399,35 +399,35 @@ class ChatServiceTest {
     }
 
     /**
-     * Лёгкая потокобезопасная in-memory заглушка интерфейса {@link ChatRepository} для unit-тестов
-     * без подключения к реальному серверу MySQL.
+     * Lightweight thread-safe in-memory stub of {@link ChatRepository} for unit tests
+     * without connecting to a real MySQL server.
      */
     private static final class InMemoryChatRepository implements ChatRepository {
 
-        // Генераторы автоинкрементных ID для сессий и сообщений (аналог AUTO_INCREMENT в MySQL).
+        // Auto-incrementing ID generators for sessions and messages (mirrors MySQL AUTO_INCREMENT).
         private final AtomicInteger sessionIdSeq = new AtomicInteger(0);
         private final AtomicInteger messageIdSeq = new AtomicInteger(0);
 
-        // Хранилище сессий по ID с сохранением порядка вставки.
+        // Session store keyed by ID, preserving insertion order.
         private final Map<Integer, ChatSession> sessions = new LinkedHashMap<>();
 
-        // Хранилище списков сообщений, сгруппированных по sessionId.
+        // Message lists grouped by sessionId.
         private final Map<Integer, List<ChatMessage>> messagesBySession = new LinkedHashMap<>();
 
-        // Одноразовое исключение для имитации ошибок БД в негативных тестах.
+        // One-shot exception used to simulate DB errors in negative tests.
         private DatabaseException pendingFailure;
 
         /**
-         * Настраивает заглушку так, чтобы следующий вызов любого метода выбросил указанное {@link DatabaseException}.
+         * Configures the stub so the next call to any method throws the given {@link DatabaseException}.
          *
-         * @param exception исключение, которое нужно выбросить
+         * @param exception exception to throw
          */
         synchronized void failNextWith(DatabaseException exception) {
             this.pendingFailure = exception;
         }
 
         /**
-         * Проверяет и при необходимости выбрасывает запланированное тестовое исключение БД.
+         * Checks for and throws any scheduled test database exception.
          */
         private synchronized void checkFailure() throws DatabaseException {
             if (pendingFailure != null) {
