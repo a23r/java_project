@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="2040" height="2318"
+     viewBox="0 0 2040 2318"
+     role="img" aria-label="DonatikovAI — Formal UML 2.5 Class Diagram">
+  <title>DonatikovAI — Formal UML 2.5 Class Diagram</title>
+  <defs>
+    
+    <!-- Hollow closed triangle: Generalization / Realization (UML 2.5) -->
+    <marker id="uml-triangle" viewBox="0 0 16 14" refX="15" refY="7"
+            markerWidth="14" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 15 7 L 1 13 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-linejoin="miter"/>
+    </marker>
+
+    <!-- Open V-arrowhead: Directed Association / Dependency (UML 2.5) -->
+    <marker id="uml-open" viewBox="0 0 14 12" refX="13" refY="6"
+            markerWidth="11" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 13 6 L 1 11" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+
+    <!-- Filled diamond: Composition (UML 2.5) -->
+    <marker id="uml-comp" viewBox="0 0 18 12" refX="1" refY="6"
+            markerWidth="16" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 1 6 L 9 1 L 17 6 L 9 11 Z" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+    </marker>
+
+    <!-- Hollow diamond: Aggregation (UML 2.5) -->
+    <marker id="uml-aggr" viewBox="0 0 18 12" refX="1" refY="6"
+            markerWidth="16" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 1 6 L 9 1 L 17 6 L 9 11 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    </marker>
+
+    <!-- Circle with plus: Nested / Inner Class Containment (UML 2.5) -->
+    <marker id="uml-nest" viewBox="0 0 16 16" refX="8" refY="8"
+            markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+      <line x1="4" y1="8" x2="12" y2="8" stroke="#111111" stroke-width="1.3"/>
+      <line x1="8" y1="4" x2="8" y2="12" stroke="#111111" stroke-width="1.3"/>
+    </marker>
+    
+  </defs>
+  <!-- Opaque academic paper background (safe for both GitHub Light and Dark themes) -->
+  <rect x="0" y="0" width="2040" height="2318" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="2012" height="2290" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- Title Block -->
+  <text x="44" y="48" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="24" font-weight="700" fill="#111111">
+    DonatikovAI — Class Diagram (UML 2.5)
+  </text>
+  <text x="44" y="68" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#4B5563">
+    Root Package: uz.inha.donatikovai  ·  Formal OMG UML 2.5 Notation  ·  Java 21 · JavaFX 21 · OpenRouter API · MySQL 8.0 (JDBC)
+  </text>
+  <line x1="44" y1="80" x2="1996" y2="80" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Package uz.inha.donatikovai  &amp;  uz.inha.donatikovai.ui -->
+  <g class="uml-package">
+    <path d="M 44 120 L 44 96 L 389 96 L 399 120 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="44" y="120" width="1952" height="271.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="54" y="112" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai  &amp;  uz.inha.donatikovai.ui</text>
+  </g>
+
+  <!-- Package uz.inha.donatikovai.service -->
+  <g class="uml-package">
+    <path d="M 44 469.0 L 44 445.0 L 274 445.0 L 284 469.0 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="44" y="469.0" width="1952" height="334.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="54" y="461.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai.service</text>
+  </g>
+
+  <!-- Package uz.inha.donatikovai.api -->
+  <g class="uml-package">
+    <path d="M 44 893.0 L 44 869.0 L 249 869.0 L 259 893.0 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="44" y="893.0" width="1184" height="703.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="54" y="885.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai.api</text>
+  </g>
+
+  <!-- Package uz.inha.donatikovai.db -->
+  <g class="uml-package">
+    <path d="M 1258 893.0 L 1258 869.0 L 1458 869.0 L 1468 893.0 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="1258" y="893.0" width="738" height="703.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="1268" y="885.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai.db</text>
+  </g>
+
+  <!-- Package uz.inha.donatikovai.model -->
+  <g class="uml-package">
+    <path d="M 44 1656.0 L 44 1632.0 L 264 1632.0 L 274 1656.0 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="44" y="1656.0" width="1184" height="522.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="54" y="1648.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai.model</text>
+  </g>
+
+  <!-- Package uz.inha.donatikovai.exception -->
+  <g class="uml-package">
+    <path d="M 1258 1656.0 L 1258 1632.0 L 1503 1632.0 L 1513 1656.0 Z"
+          fill="#ECEEF2" stroke="#6B7280" stroke-width="1.2"/>
+    <rect x="1258" y="1656.0" width="738" height="522.0"
+          fill="#FAFAFB" stroke="#6B7280" stroke-width="1.2"/>
+    <text x="1268" y="1648.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700"
+          fill="#4B5563">uz.inha.donatikovai.exception</text>
+  </g>
+
+  <!-- Class Launcher -->
+  <g class="uml-class">
+    <rect x="70.5" y="168.5" width="224.0" height="102.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="166.0" width="224.0" height="102.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="166.7" width="222.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="180.0" y="181.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«utility»</text>
+    <text x="180.0" y="200.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">Launcher</text>
+    <line x1="68.0" y1="209.0" x2="292.0" y2="209.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="68.0" y1="221.0" x2="292.0" y2="221.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="238.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- Launcher()</text>
+    <text x="78.0" y="254.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ main(args : String[]) : void</text>
+  </g>
+
+  <!-- Class MainApp -->
+  <g class="uml-class">
+    <rect x="376.5" y="138.5" width="352.0" height="185.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="374.0" y="136.0" width="352.0" height="185.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="374.7" y="136.7" width="350.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="550.0" y="151.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«extends Application»</text>
+    <text x="550.0" y="170.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">MainApp</text>
+    <line x1="374.0" y1="179.0" x2="726.0" y2="179.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="384.0" y="196.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- WINDOW_TITLE : String</text>
+    <text x="384.0" y="212.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- STYLESHEET_PATH : String</text>
+    <line x1="374.0" y1="226.0" x2="726.0" y2="226.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="384.0" y="243.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ start(primaryStage : Stage) : void</text>
+    <text x="384.0" y="259.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- loadInitialConfig(cfg : ConfigService) : AppConfig</text>
+    <text x="384.0" y="275.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- handleExportChat(stage, view, exporter) : void</text>
+    <text x="384.0" y="291.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- showStatsDialog(owner, view, analytics) : void</text>
+    <text x="384.0" y="307.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ main(args : String[]) : void</text>
+  </g>
+
+  <!-- Class ChatView -->
+  <g class="uml-class">
+    <rect x="824.5" y="138.5" width="464.0" height="233.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="822.0" y="136.0" width="464.0" height="233.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="822.7" y="136.7" width="462.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1054.0" y="151.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«extends BorderPane»</text>
+    <text x="1054.0" y="170.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatView</text>
+    <line x1="822.0" y1="179.0" x2="1286.0" y2="179.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="832.0" y="196.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- chatService : ChatService</text>
+    <text x="832.0" y="212.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- currentSession : ChatSession</text>
+    <text x="832.0" y="228.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- sessionItems : ObservableList&lt;ChatSession&gt;</text>
+    <text x="832.0" y="244.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- streaming : boolean</text>
+    <line x1="822.0" y1="258.0" x2="1286.0" y2="258.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="832.0" y="275.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ ChatView(chatService : ChatService)</text>
+    <text x="832.0" y="291.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ refreshSessions() : void</text>
+    <text x="832.0" y="307.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ refreshModels() : void</text>
+    <text x="832.0" y="323.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ showError(title : String, error : Throwable) : void</text>
+    <text x="832.0" y="339.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ setOnExport(handler : Runnable) : void</text>
+    <text x="832.0" y="355.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ setOnSettings(handler : Runnable) : void</text>
+  </g>
+
+  <!-- Class SettingsDialog -->
+  <g class="uml-class">
+    <rect x="1386.5" y="138.5" width="588.0" height="217.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1384.0" y="136.0" width="588.0" height="217.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1384.7" y="136.7" width="586.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1678.0" y="151.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«extends Stage»</text>
+    <text x="1678.0" y="170.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">SettingsDialog</text>
+    <line x1="1384.0" y1="179.0" x2="1972.0" y2="179.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1394.0" y="196.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ MIN_TEMPERATURE : double = 0.0</text>
+    <text x="1394.0" y="212.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ MAX_TEMPERATURE : double = 2.0</text>
+    <text x="1394.0" y="228.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- configService : ConfigService</text>
+    <text x="1394.0" y="244.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- provider : LlmProvider</text>
+    <text x="1394.0" y="260.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- currentConfig : AppConfig</text>
+    <line x1="1384.0" y1="274.0" x2="1972.0" y2="274.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1394.0" y="291.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ show(owner : Window, cfg : ConfigService, p : LlmProvider) : Optional&lt;AppConfig&gt;</text>
+    <text x="1394.0" y="307.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ parseAndValidateTemperature(rawText : String) : double</text>
+    <text x="1394.0" y="323.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ showAndWaitForConfig() : Optional&lt;AppConfig&gt;</text>
+    <text x="1394.0" y="339.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- verifyApiKeyAsync() : void</text>
+  </g>
+
+  <!-- Class ChatService -->
+  <g class="uml-class">
+    <rect x="70.5" y="485.5" width="504.0" height="298.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="483.0" width="504.0" height="298.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="483.7" width="502.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="320.0" y="502.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatService</text>
+    <line x1="68.0" y1="511.0" x2="572.0" y2="511.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="528.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- WORKER_COUNTER : AtomicInteger</text>
+    <text x="78.0" y="544.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- repository : ChatRepository</text>
+    <text x="78.0" y="560.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- provider : LlmProvider</text>
+    <text x="78.0" y="576.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- config : AppConfig</text>
+    <text x="78.0" y="592.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- offlineMode : boolean</text>
+    <text x="78.0" y="608.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- uiExecutor : Consumer&lt;Runnable&gt;</text>
+    <line x1="68.0" y1="622.0" x2="572.0" y2="622.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="639.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ loadSessions(onSuccess, onError) : void</text>
+    <text x="78.0" y="655.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ createSession(title : String, model : String, onSuccess, onError) : void</text>
+    <text x="78.0" y="671.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ renameSession(sessionId : int, newTitle : String, onSuccess, onError) : void</text>
+    <text x="78.0" y="687.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ deleteSession(sessionId : int, onSuccess, onError) : void</text>
+    <text x="78.0" y="703.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ loadMessages(sessionId : int, onSuccess, onError) : void</text>
+    <text x="78.0" y="719.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ loadModels(onSuccess, onError) : void</text>
+    <text x="78.0" y="735.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ sendMessageStreaming(session : ChatSession, modelId, text, callbacks...) : void</text>
+    <text x="78.0" y="751.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ setOfflineMode(offlineMode : boolean) : void</text>
+    <text x="78.0" y="767.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ updateConfig(newConfig : AppConfig) : void</text>
+  </g>
+
+  <!-- Class ConfigService -->
+  <g class="uml-class">
+    <rect x="606.5" y="533.5" width="322.0" height="186.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="604.0" y="531.0" width="322.0" height="186.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="604.7" y="531.7" width="320.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="765.0" y="550.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ConfigService</text>
+    <line x1="604.0" y1="559.0" x2="926.0" y2="559.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="614.0" y="576.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ DEFAULT_CONFIG_PATH : Path</text>
+    <text x="614.0" y="592.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ MIN_TEMPERATURE : double = 0.0</text>
+    <text x="614.0" y="608.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ MAX_TEMPERATURE : double = 2.0</text>
+    <text x="614.0" y="624.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- configPath : Path</text>
+    <line x1="604.0" y1="638.0" x2="926.0" y2="638.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="614.0" y="655.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ ConfigService()</text>
+    <text x="614.0" y="671.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ ConfigService(configPath : Path)</text>
+    <text x="614.0" y="687.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ load() : AppConfig</text>
+    <text x="614.0" y="703.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ save(config : AppConfig) : void</text>
+  </g>
+
+  <!-- Class ChatAnalyticsService -->
+  <g class="uml-class">
+    <rect x="958.5" y="545.5" width="466.0" height="151.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="956.0" y="543.0" width="466.0" height="151.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="956.7" y="543.7" width="464.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1189.0" y="562.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatAnalyticsService</text>
+    <line x1="956.0" y1="571.0" x2="1422.0" y2="571.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="956.0" y1="583.0" x2="1422.0" y2="583.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="966.0" y="600.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ searchMessages(msgs : List&lt;ChatMessage&gt;, q : String) : List&lt;ChatMessage&gt;</text>
+    <text x="966.0" y="616.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ filterFreeModels(models : List&lt;ModelInfo&gt;) : List&lt;ModelInfo&gt;</text>
+    <text x="966.0" y="632.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ countTotalMessages(msgs : List&lt;ChatMessage&gt;) : int</text>
+    <text x="966.0" y="648.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ countTotalTokens(msgs : List&lt;ChatMessage&gt;) : int</text>
+    <text x="966.0" y="664.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ countMessagesByRole(msgs : List&lt;ChatMessage&gt;) : Map&lt;String, Long&gt;</text>
+    <text x="966.0" y="680.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ computeMetrics(msgs : List&lt;ChatMessage&gt;) : ConversationMetrics</text>
+  </g>
+
+  <!-- Class ChatExporter -->
+  <g class="uml-class">
+    <rect x="1456.5" y="485.5" width="518.0" height="74.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1454.0" y="483.0" width="518.0" height="74.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1454.7" y="483.7" width="516.6" height="42.3" fill="#F0F4F8" stroke="none"/>
+    <text x="1713.0" y="498.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«interface»</text>
+    <text x="1713.0" y="517.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111111">ChatExporter</text>
+    <line x1="1454.0" y1="526.0" x2="1972.0" y2="526.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="1454.0" y1="526.0" x2="1972.0" y2="526.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1464.0" y="543.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ export(session : ChatSession, msgs : List&lt;ChatMessage&gt;, target : Path) : void</text>
+  </g>
+
+  <!-- Class MarkdownExporter -->
+  <g class="uml-class">
+    <rect x="1456.5" y="613.5" width="518.0" height="122.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1454.0" y="611.0" width="518.0" height="122.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1454.7" y="611.7" width="516.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1713.0" y="630.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">MarkdownExporter</text>
+    <line x1="1454.0" y1="639.0" x2="1972.0" y2="639.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1464.0" y="656.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- TIMESTAMP_FORMATTER : DateTimeFormatter</text>
+    <line x1="1454.0" y1="670.0" x2="1972.0" y2="670.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1464.0" y="687.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ export(session : ChatSession, msgs : List&lt;ChatMessage&gt;, target : Path) : void</text>
+    <text x="1464.0" y="703.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ exportWithDialog(owner : Window, s : ChatSession, m : List&lt;ChatMessage&gt;) : Optional&lt;Path&gt;</text>
+    <text x="1464.0" y="719.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ formatAsMarkdown(s : ChatSession, m : List&lt;ChatMessage&gt;) : String</text>
+  </g>
+
+  <!-- Class StreamListener -->
+  <g class="uml-class">
+    <rect x="70.5" y="931.5" width="222.0" height="74.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="929.0" width="222.0" height="74.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="929.7" width="220.6" height="42.3" fill="#F0F4F8" stroke="none"/>
+    <text x="179.0" y="944.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«interface»</text>
+    <text x="179.0" y="963.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111111">StreamListener</text>
+    <line x1="68.0" y1="972.0" x2="290.0" y2="972.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="68.0" y1="972.0" x2="290.0" y2="972.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="989.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ onToken(token : String) : void</text>
+  </g>
+
+  <!-- Class LlmProvider -->
+  <g class="uml-class">
+    <rect x="370.5" y="909.5" width="414.0" height="122.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="368.0" y="907.0" width="414.0" height="122.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="368.7" y="907.7" width="412.6" height="42.3" fill="#F0F4F8" stroke="none"/>
+    <text x="575.0" y="922.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«interface»</text>
+    <text x="575.0" y="941.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111111">LlmProvider</text>
+    <line x1="368.0" y1="950.0" x2="782.0" y2="950.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="368.0" y1="950.0" x2="782.0" y2="950.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="378.0" y="967.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ sendMessage(request : ChatRequest) : ChatMessage</text>
+    <text x="378.0" y="983.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ streamMessage(request : ChatRequest, listener : StreamListener) : void</text>
+    <text x="378.0" y="999.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ fetchModels() : List&lt;ModelInfo&gt;</text>
+    <text x="378.0" y="1015.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ validateKey(apiKey : String) : boolean</text>
+  </g>
+
+  <!-- Class ProviderFactory -->
+  <g class="uml-class">
+    <rect x="856.5" y="919.5" width="352.0" height="118.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="854.0" y="917.0" width="352.0" height="118.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="854.7" y="917.7" width="350.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1030.0" y="932.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«utility»</text>
+    <text x="1030.0" y="951.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ProviderFactory</text>
+    <line x1="854.0" y1="960.0" x2="1206.0" y2="960.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="854.0" y1="972.0" x2="1206.0" y2="972.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="864.0" y="989.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- ProviderFactory()</text>
+    <text x="864.0" y="1005.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ create(offlineMode : boolean, apiKey : String) : LlmProvider</text>
+    <text x="864.0" y="1021.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ create(config : AppConfig, offlineMode : boolean) : LlmProvider</text>
+  </g>
+
+  <!-- Class AbstractLlmProvider -->
+  <g class="uml-class">
+    <rect x="390.5" y="1083.5" width="374.0" height="137.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="388.0" y="1081.0" width="374.0" height="137.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="388.7" y="1081.7" width="372.6" height="42.3" fill="#F5F6FA" stroke="none"/>
+    <text x="575.0" y="1096.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«abstract»</text>
+    <text x="575.0" y="1115.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111111">AbstractLlmProvider</text>
+    <line x1="388.0" y1="1124.0" x2="762.0" y2="1124.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="398.0" y="1141.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111"># MIN_TEMPERATURE : double = 0.0</text>
+    <text x="398.0" y="1157.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111"># MAX_TEMPERATURE : double = 2.0</text>
+    <line x1="388.0" y1="1171.0" x2="762.0" y2="1171.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="398.0" y="1188.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111"># validateRequest(request : ChatRequest) : void</text>
+    <text x="398.0" y="1204.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111"># validateStreamListener(listener : StreamListener) : void</text>
+  </g>
+
+  <!-- Class OpenRouterProvider -->
+  <g class="uml-class">
+    <rect x="70.5" y="1272.5" width="542.0" height="186.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="1270.0" width="542.0" height="186.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="1270.7" width="540.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="339.0" y="1289.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">OpenRouterProvider</text>
+    <line x1="68.0" y1="1298.0" x2="610.0" y2="1298.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="1315.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- httpClient : HttpClient</text>
+    <text x="78.0" y="1331.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- gson : Gson</text>
+    <text x="78.0" y="1347.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- apiKey : String</text>
+    <line x1="68.0" y1="1361.0" x2="610.0" y2="1361.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="1378.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ OpenRouterProvider(apiKey : String)</text>
+    <text x="78.0" y="1394.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ sendMessage(request : ChatRequest) : ChatMessage</text>
+    <text x="78.0" y="1410.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ streamMessage(request : ChatRequest, listener : StreamListener) : void</text>
+    <text x="78.0" y="1426.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ fetchModels() : List&lt;ModelInfo&gt;</text>
+    <text x="78.0" y="1442.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ validateKey(keyToValidate : String) : boolean</text>
+  </g>
+
+  <!-- Class MockProvider -->
+  <g class="uml-class">
+    <rect x="648.5" y="1272.5" width="560.0" height="170.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="646.0" y="1270.0" width="560.0" height="170.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="646.7" y="1270.7" width="558.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="926.0" y="1289.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">MockProvider</text>
+    <line x1="646.0" y1="1298.0" x2="1206.0" y2="1298.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="656.0" y="1315.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- DEFAULT_DELAY_MILLIS : long = 350</text>
+    <text x="656.0" y="1331.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- delayMillis : long</text>
+    <line x1="646.0" y1="1345.0" x2="1206.0" y2="1345.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="656.0" y="1362.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ MockProvider() / MockProvider(delayMillis : long)</text>
+    <text x="656.0" y="1378.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ sendMessage(request : ChatRequest) : ChatMessage</text>
+    <text x="656.0" y="1394.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ streamMessage(request : ChatRequest, listener : StreamListener) : void</text>
+    <text x="656.0" y="1410.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ fetchModels() : List&lt;ModelInfo&gt;</text>
+    <text x="656.0" y="1426.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ validateKey(apiKey : String) : boolean</text>
+  </g>
+
+  <!-- Class ChatRepository -->
+  <g class="uml-class">
+    <rect x="1288.5" y="909.5" width="456.0" height="154.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1286.0" y="907.0" width="456.0" height="154.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1286.7" y="907.7" width="454.6" height="42.3" fill="#F0F4F8" stroke="none"/>
+    <text x="1514.0" y="922.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«interface»</text>
+    <text x="1514.0" y="941.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" font-style="italic" fill="#111111">ChatRepository</text>
+    <line x1="1286.0" y1="950.0" x2="1742.0" y2="950.0" stroke="#111111" stroke-width="1.1"/>
+    <line x1="1286.0" y1="950.0" x2="1742.0" y2="950.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1296.0" y="967.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ createSession(title : String, model : String) : ChatSession</text>
+    <text x="1296.0" y="983.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ findAllSessions() : List&lt;ChatSession&gt;</text>
+    <text x="1296.0" y="999.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ renameSession(sessionId : int, newTitle : String) : void</text>
+    <text x="1296.0" y="1015.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ deleteSession(sessionId : int) : void</text>
+    <text x="1296.0" y="1031.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ saveMessage(message : ChatMessage) : ChatMessage</text>
+    <text x="1296.0" y="1047.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11.5" font-style="italic" fill="#111111">+ findMessagesBySession(sessionId : int) : List&lt;ChatMessage&gt;</text>
+  </g>
+
+  <!-- Class MySqlChatRepository -->
+  <g class="uml-class">
+    <rect x="1288.5" y="1117.5" width="456.0" height="186.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1286.0" y="1115.0" width="456.0" height="186.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1286.7" y="1115.7" width="454.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1514.0" y="1134.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">MySqlChatRepository</text>
+    <line x1="1286.0" y1="1143.0" x2="1742.0" y2="1143.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1296.0" y="1160.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- dbManager : DatabaseManager</text>
+    <line x1="1286.0" y1="1174.0" x2="1742.0" y2="1174.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1296.0" y="1191.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ MySqlChatRepository(dbManager : DatabaseManager)</text>
+    <text x="1296.0" y="1207.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ createSession(title : String, model : String) : ChatSession</text>
+    <text x="1296.0" y="1223.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ findAllSessions() : List&lt;ChatSession&gt;</text>
+    <text x="1296.0" y="1239.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ renameSession(sessionId : int, newTitle : String) : void</text>
+    <text x="1296.0" y="1255.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ deleteSession(sessionId : int) : void</text>
+    <text x="1296.0" y="1271.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ saveMessage(message : ChatMessage) : ChatMessage</text>
+    <text x="1296.0" y="1287.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ findMessagesBySession(sessionId : int) : List&lt;ChatMessage&gt;</text>
+  </g>
+
+  <!-- Class DatabaseManager -->
+  <g class="uml-class">
+    <rect x="1288.5" y="1357.5" width="456.0" height="217.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1286.0" y="1355.0" width="456.0" height="217.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1286.7" y="1355.7" width="454.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1514.0" y="1370.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«singleton»</text>
+    <text x="1514.0" y="1389.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">DatabaseManager</text>
+    <line x1="1286.0" y1="1398.0" x2="1742.0" y2="1398.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1296.0" y="1415.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- instance : DatabaseManager</text>
+    <text x="1296.0" y="1431.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- url : String</text>
+    <text x="1296.0" y="1447.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- user : String</text>
+    <text x="1296.0" y="1463.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- password : String</text>
+    <line x1="1286.0" y1="1477.0" x2="1742.0" y2="1477.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1296.0" y="1494.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- DatabaseManager()</text>
+    <text x="1296.0" y="1510.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ getInstance() : DatabaseManager</text>
+    <text x="1296.0" y="1526.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ configure(config : AppConfig) : void</text>
+    <text x="1296.0" y="1542.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getConnection() : Connection</text>
+    <text x="1296.0" y="1558.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ testConnection() : boolean</text>
+  </g>
+
+  <!-- Class ChatSession -->
+  <g class="uml-class">
+    <rect x="70.5" y="1672.5" width="230.0" height="218.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="1670.0" width="230.0" height="218.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="1670.7" width="228.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="183.0" y="1689.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatSession</text>
+    <line x1="68.0" y1="1698.0" x2="298.0" y2="1698.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="1715.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- id : int</text>
+    <text x="78.0" y="1731.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- title : String</text>
+    <text x="78.0" y="1747.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- model : String</text>
+    <text x="78.0" y="1763.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- systemPrompt : String</text>
+    <text x="78.0" y="1779.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- temperature : double</text>
+    <text x="78.0" y="1795.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- createdAt : LocalDateTime</text>
+    <line x1="68.0" y1="1809.0" x2="298.0" y2="1809.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="1826.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getId() : int</text>
+    <text x="78.0" y="1842.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getTitle() : String</text>
+    <text x="78.0" y="1858.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getModel() : String</text>
+    <text x="78.0" y="1874.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ setTitle(title : String) : void</text>
+  </g>
+
+  <!-- Class ChatMessage -->
+  <g class="uml-class">
+    <rect x="380.5" y="1672.5" width="226.0" height="234.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="378.0" y="1670.0" width="226.0" height="234.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="378.7" y="1670.7" width="224.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="491.0" y="1689.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatMessage</text>
+    <line x1="378.0" y1="1698.0" x2="604.0" y2="1698.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="388.0" y="1715.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- id : int</text>
+    <text x="388.0" y="1731.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- sessionId : int</text>
+    <text x="388.0" y="1747.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- role : String</text>
+    <text x="388.0" y="1763.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- content : String</text>
+    <text x="388.0" y="1779.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- tokens : int</text>
+    <text x="388.0" y="1795.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- createdAt : LocalDateTime</text>
+    <line x1="378.0" y1="1809.0" x2="604.0" y2="1809.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="388.0" y="1826.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getId() : int</text>
+    <text x="388.0" y="1842.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getSessionId() : int</text>
+    <text x="388.0" y="1858.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getRole() : String</text>
+    <text x="388.0" y="1874.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getContent() : String</text>
+    <text x="388.0" y="1890.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getTokens() : int</text>
+  </g>
+
+  <!-- Class ChatRequest -->
+  <g class="uml-class">
+    <rect x="688.5" y="1672.5" width="238.0" height="233.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="686.0" y="1670.0" width="238.0" height="233.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="686.7" y="1670.7" width="236.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="805.0" y="1685.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«immutable»</text>
+    <text x="805.0" y="1704.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatRequest</text>
+    <line x1="686.0" y1="1713.0" x2="924.0" y2="1713.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="696.0" y="1730.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- model : String</text>
+    <text x="696.0" y="1746.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- messages : List&lt;ChatMessage&gt;</text>
+    <text x="696.0" y="1762.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- systemPrompt : String</text>
+    <text x="696.0" y="1778.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- temperature : double</text>
+    <text x="696.0" y="1794.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- maxTokens : int</text>
+    <text x="696.0" y="1810.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- stream : boolean</text>
+    <line x1="686.0" y1="1824.0" x2="924.0" y2="1824.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="696.0" y="1841.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- ChatRequest(b : Builder)</text>
+    <text x="696.0" y="1857.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ builder() : Builder</text>
+    <text x="696.0" y="1873.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getMessages() : List&lt;ChatMessage&gt;</text>
+    <text x="696.0" y="1889.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ isStream() : boolean</text>
+  </g>
+
+  <!-- Class ModelInfo -->
+  <g class="uml-class">
+    <rect x="958.5" y="1672.5" width="248.0" height="218.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="956.0" y="1670.0" width="248.0" height="218.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="956.7" y="1670.7" width="246.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1080.0" y="1689.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ModelInfo</text>
+    <line x1="956.0" y1="1698.0" x2="1204.0" y2="1698.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="966.0" y="1715.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- id : String</text>
+    <text x="966.0" y="1731.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- name : String</text>
+    <text x="966.0" y="1747.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- description : String</text>
+    <text x="966.0" y="1763.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- contextLength : int</text>
+    <text x="966.0" y="1779.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- promptPrice : double</text>
+    <text x="966.0" y="1795.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- completionPrice : double</text>
+    <line x1="956.0" y1="1809.0" x2="1204.0" y2="1809.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="966.0" y="1826.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getId() : String</text>
+    <text x="966.0" y="1842.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getName() : String</text>
+    <text x="966.0" y="1858.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getContextLength() : int</text>
+    <text x="966.0" y="1874.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ isFree() : boolean</text>
+  </g>
+
+  <!-- Class AppConfig -->
+  <g class="uml-class">
+    <rect x="70.5" y="1938.5" width="536.0" height="218.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="68.0" y="1936.0" width="536.0" height="218.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="68.7" y="1936.7" width="534.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="336.0" y="1955.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">AppConfig</text>
+    <line x1="68.0" y1="1964.0" x2="604.0" y2="1964.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="1981.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ DEFAULT_MODEL : String = &quot;openrouter/free&quot;</text>
+    <text x="78.0" y="1997.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">+ DEFAULT_TEMPERATURE : double = 0.7</text>
+    <text x="78.0" y="2013.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- apiKey : String</text>
+    <text x="78.0" y="2029.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- defaultModel : String</text>
+    <text x="78.0" y="2045.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- systemPrompt : String</text>
+    <text x="78.0" y="2061.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- temperature : double</text>
+    <text x="78.0" y="2077.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- dbUrl : String   /   - dbUser : String   /   - dbPassword : String</text>
+    <line x1="68.0" y1="2091.0" x2="604.0" y2="2091.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="78.0" y="2108.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getApiKey() : String   /   + setApiKey(apiKey : String) : void</text>
+    <text x="78.0" y="2124.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getDefaultModel() : String   /   + getTemperature() : double</text>
+    <text x="78.0" y="2140.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getDbUrl() : String   /   + getDbUser() : String</text>
+  </g>
+
+  <!-- Class ChatRequest.Builder -->
+  <g class="uml-class">
+    <rect x="688.5" y="1938.5" width="518.0" height="217.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="686.0" y="1936.0" width="518.0" height="217.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="686.7" y="1936.7" width="516.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="945.0" y="1951.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«builder»</text>
+    <text x="945.0" y="1970.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ChatRequest.Builder</text>
+    <line x1="686.0" y1="1979.0" x2="1204.0" y2="1979.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="696.0" y="1996.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- model : String</text>
+    <text x="696.0" y="2012.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- messages : List&lt;ChatMessage&gt;</text>
+    <text x="696.0" y="2028.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- systemPrompt : String   /   - temperature : double   /   - stream : boolean</text>
+    <line x1="686.0" y1="2042.0" x2="1204.0" y2="2042.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="696.0" y="2059.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ model(model : String) : Builder</text>
+    <text x="696.0" y="2075.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ messages(messages : List&lt;ChatMessage&gt;) : Builder</text>
+    <text x="696.0" y="2091.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ addMessage(role : String, content : String) : Builder</text>
+    <text x="696.0" y="2107.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ systemPrompt(prompt : String) : Builder   /   + temperature(t : double) : Builder</text>
+    <text x="696.0" y="2123.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ stream(stream : boolean) : Builder</text>
+    <text x="696.0" y="2139.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ build() : ChatRequest</text>
+  </g>
+
+  <!-- Class DonatikovException -->
+  <g class="uml-class">
+    <rect x="1434.5" y="1672.5" width="390.0" height="137.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1432.0" y="1670.0" width="390.0" height="137.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1432.7" y="1670.7" width="388.6" height="42.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1627.0" y="1685.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="11" fill="#4B5563">«extends Exception»</text>
+    <text x="1627.0" y="1704.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">DonatikovException</text>
+    <line x1="1432.0" y1="1713.0" x2="1822.0" y2="1713.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1442.0" y="1730.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- statusCode : int</text>
+    <line x1="1432.0" y1="1744.0" x2="1822.0" y2="1744.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1442.0" y="1761.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ DonatikovException(message : String)</text>
+    <text x="1442.0" y="1777.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ DonatikovException(message : String, statusCode : int)</text>
+    <text x="1442.0" y="1793.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getStatusCode() : int</text>
+  </g>
+
+  <!-- Class ApiAuthException -->
+  <g class="uml-class">
+    <rect x="1280.5" y="1873.5" width="218.0" height="59.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1278.0" y="1871.0" width="218.0" height="59.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1278.7" y="1871.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1387.0" y="1890.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ApiAuthException</text>
+    <line x1="1278.0" y1="1899.0" x2="1496.0" y2="1899.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1288.0" y="1916.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- HTTP_UNAUTHORIZED = 401</text>
+  </g>
+
+  <!-- Class InsufficientCreditsException -->
+  <g class="uml-class">
+    <rect x="1520.5" y="1873.5" width="218.0" height="59.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1518.0" y="1871.0" width="218.0" height="59.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1518.7" y="1871.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1627.0" y="1890.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">InsufficientCreditsException</text>
+    <line x1="1518.0" y1="1899.0" x2="1736.0" y2="1899.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1528.0" y="1916.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- HTTP_PAYMENT_REQ = 402</text>
+  </g>
+
+  <!-- Class ApiTimeoutException -->
+  <g class="uml-class">
+    <rect x="1760.5" y="1873.5" width="218.0" height="59.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1758.0" y="1871.0" width="218.0" height="59.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1758.7" y="1871.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1867.0" y="1890.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">ApiTimeoutException</text>
+    <line x1="1758.0" y1="1899.0" x2="1976.0" y2="1899.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1768.0" y="1916.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- HTTP_TIMEOUT = 408</text>
+  </g>
+
+  <!-- Class RateLimitException -->
+  <g class="uml-class">
+    <rect x="1280.5" y="1986.5" width="218.0" height="106.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1278.0" y="1984.0" width="218.0" height="106.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1278.7" y="1984.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1387.0" y="2003.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">RateLimitException</text>
+    <line x1="1278.0" y1="2012.0" x2="1496.0" y2="2012.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1288.0" y="2029.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- HTTP_TOO_MANY = 429</text>
+    <text x="1288.0" y="2045.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- retryAfterSeconds : long</text>
+    <line x1="1278.0" y1="2059.0" x2="1496.0" y2="2059.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1288.0" y="2076.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">+ getRetryAfterSeconds() : long</text>
+  </g>
+
+  <!-- Class UpstreamProviderException -->
+  <g class="uml-class">
+    <rect x="1520.5" y="1986.5" width="218.0" height="59.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1518.0" y="1984.0" width="218.0" height="59.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1518.7" y="1984.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1627.0" y="2003.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">UpstreamProviderException</text>
+    <line x1="1518.0" y1="2012.0" x2="1736.0" y2="2012.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1528.0" y="2029.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" text-decoration="underline" fill="#111111">- BAD_GATEWAY = 502/503</text>
+  </g>
+
+  <!-- Class DatabaseException -->
+  <g class="uml-class">
+    <rect x="1760.5" y="1986.5" width="218.0" height="59.0" fill="#E5E7EB" stroke="none"/>
+    <rect x="1758.0" y="1984.0" width="218.0" height="59.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.35"/>
+    <rect x="1758.7" y="1984.7" width="216.6" height="27.3" fill="#F3F4F6" stroke="none"/>
+    <text x="1867.0" y="2003.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="700" font-style="normal" fill="#111111">DatabaseException</text>
+    <line x1="1758.0" y1="2012.0" x2="1976.0" y2="2012.0" stroke="#111111" stroke-width="1.1"/>
+    <text x="1768.0" y="2029.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" font-style="normal" fill="#111111">- JDBC / SQL errors</text>
+  </g>
+
+  <polyline points="292.0,217.0 374.0,217.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+  <rect x="300.6" y="199.0" width="64.7" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="333.0" y="209.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">«launches»</text>
+
+  <polyline points="726.0,218.0 822.0,218.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="750.2" y="200.0" width="47.7" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="774.0" y="210.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">creates</text>
+
+  <text x="808.0" y="233.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="1286.0,218.0 1384.0,218.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+  <rect x="1311.2" y="200.0" width="47.7" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="1335.0" y="210.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">«opens»</text>
+
+  <polyline points="942.0,369.0 942.0,409.0 320.0,409.0 320.0,483.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="590.1" y="394.0" width="81.7" height="14.0" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+  <text x="631.0" y="404.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- chatService</text>
+
+  <text x="334.0" y="471.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="1494.0,353.0 1494.0,427.0 765.0,427.0 765.0,531.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="1083.0" y="412.0" width="93.0" height="14.0" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+  <text x="1129.5" y="422.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- configService</text>
+
+  <text x="779.0" y="519.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="1713.0,611.0 1713.0,557.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-triangle)"/>
+
+  <polyline points="238.0,781.0 238.0,853.0 575.0,853.0 575.0,907.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="374.1" y="838.0" width="64.7" height="14.0" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+  <text x="406.5" y="848.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- provider</text>
+
+  <text x="589.0" y="895.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="378.0,781.0 378.0,837.0 1030.0,837.0 1030.0,917.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+  <rect x="743.0" y="822.0" width="42.0" height="14.0" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+  <text x="764.0" y="832.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">«uses»</text>
+
+  <polyline points="508.0,781.0 508.0,819.0 1514.0,819.0 1514.0,907.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="1122.0" y="804.0" width="76.0" height="14.0" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+  <text x="1160.0" y="814.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- repository</text>
+
+  <text x="1528.0" y="895.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="368.0,966.0 290.0,966.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+  <rect x="296.6" y="948.0" width="64.7" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="329.0" y="958.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">«notifies»</text>
+
+  <polyline points="854.0,976.0 782.0,976.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+  <rect x="788.5" y="958.0" width="59.0" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="818.0" y="968.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">«creates»</text>
+
+  <polyline points="575.0,1081.0 575.0,1029.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-triangle)"/>
+
+  <polyline points="339.0,1270.0 339.0,1244.0 926.0,1244.0 926.0,1270.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <polyline points="575.0,1244.0 575.0,1218.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-triangle)"/>
+
+  <polyline points="1514.0,1115.0 1514.0,1061.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-triangle)"/>
+
+  <polyline points="1514.0,1301.0 1514.0,1355.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="1526.8" y="1321.0" width="70.4" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="1562.0" y="1331.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- dbManager</text>
+
+  <text x="1500.0" y="1343.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <polyline points="1742.0,1407.0 1816.0,1407.0 1816.0,1473.0 1742.0,1473.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+  <rect x="1841.7" y="1426.0" width="64.7" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="1874.0" y="1436.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">- instance</text>
+
+  <rect x="1825.9" y="1442.3" width="96.1" height="13.7" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="1874.0" y="1452.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.2" font-weight="400" font-style="italic" fill="#111111">«singleton» 0..1</text>
+
+  <polyline points="298.0,1762.0 378.0,1762.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-comp)"/>
+
+  <text x="322.0" y="1752.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <text x="362.0" y="1752.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">0..*</text>
+
+  <rect x="311.3" y="1769.0" width="53.4" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="338.0" y="1779.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">contains</text>
+
+  <polyline points="686.0,1762.0 604.0,1762.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-aggr)"/>
+
+  <text x="662.0" y="1752.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1</text>
+
+  <text x="622.0" y="1752.0" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#111111">1..*</text>
+
+  <rect x="618.3" y="1769.0" width="53.4" height="14.0" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="645.0" y="1779.0" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.5" font-weight="400" font-style="italic" fill="#111111">messages</text>
+
+  <polyline points="805.0,1910.0 805.0,1936.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-nest)"/>
+
+  <rect x="823.0" y="1913.8" width="52.1" height="13.7" fill="#FAFAFB" fill-opacity="0.94" stroke="none"/>
+  <text x="849.0" y="1923.5" text-anchor="middle" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="10.2" font-weight="400" font-style="italic" fill="#111111">«nested»</text>
+
+  <polyline points="1387.0,1871.0 1387.0,1839.0 1867.0,1839.0 1867.0,1871.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <polyline points="1627.0,1871.0 1627.0,1839.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <polyline points="1627.0,1839.0 1627.0,1807.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-triangle)"/>
+
+  <polyline points="1387.0,1984.0 1387.0,1957.0 1867.0,1957.0 1867.0,1984.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <polyline points="1627.0,1984.0 1627.0,1957.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <polyline points="1507.0,1957.0 1507.0,1839.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter"/>
+
+  <!-- Formal UML 2.5 Notation Legend -->
+  <g class="uml-legend">
+    <rect x="44" y="2202.0" width="1952" height="88" fill="#F9FAFB" stroke="#111111" stroke-width="1.2"/>
+    <text x="62" y="2224.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="13.5" font-weight="700" fill="#111111">
+      UML 2.5 Notation Key
+    </text>
+    <line x1="62" y1="2231.0" x2="1978" y2="2231.0" stroke="#CBD5E1" stroke-width="1"/>
+
+    <!-- Row 1 -->
+    <text x="62" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111111">Visibility:</text>
+    <text x="128" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">+ public     − private     # protected     ~ package</text>
+
+    <text x="478" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111111">Typography:</text>
+    <text x="560" y="2253.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="12.2" font-weight="700" font-style="italic" fill="#111111">Italic Name</text>
+    <text x="636" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">= Abstract Class / Interface</text>
+
+    <text x="816" y="2253.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="12.2" font-style="italic" fill="#111111">italicMethod()</text>
+    <text x="898" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">= Abstract Operation</text>
+
+    <text x="1046" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" text-decoration="underline" fill="#111111">underlinedMember</text>
+    <text x="1158" y="2253.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">= Static (class-level) Member</text>
+
+    <!-- Row 2 -->
+    <text x="62" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111111">Relationships:</text>
+
+  <polyline points="164.0,2272.0 232.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-triangle)"/>
+
+    <text x="240" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Generalization (extends)</text>
+  <polyline points="398.0,2272.0 466.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-triangle)"/>
+
+    <text x="474" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Realization (implements)</text>
+  <polyline points="638.0,2272.0 706.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-comp)"/>
+
+    <text x="714" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Composition (owns)</text>
+  <polyline points="854.0,2272.0 922.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-aggr)"/>
+
+    <text x="930" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Aggregation (has-a)</text>
+  <polyline points="1072.0,2272.0 1140.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#uml-open)"/>
+
+    <text x="1148" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Directed Association</text>
+  <polyline points="1290.0,2272.0 1358.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="6,4" marker-end="url(#uml-open)"/>
+
+    <text x="1366" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Dependency («uses» / «creates»)</text>
+  <polyline points="1588.0,2272.0 1646.0,2272.0" fill="none" stroke="#111111" stroke-width="1.35" stroke-linejoin="miter" marker-start="url(#uml-nest)"/>
+
+    <text x="1654" y="2276.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#111111">Nested Class Containment</text>
+  </g>
+</svg>
