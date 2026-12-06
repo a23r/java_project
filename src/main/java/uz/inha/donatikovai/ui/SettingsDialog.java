@@ -610,8 +610,10 @@ public class SettingsDialog extends Stage {
             temperatureModeLabel.setText("Focused");
         } else if (temp <= 1.15) {
             temperatureModeLabel.setText("Balanced");
-        } else {
+        } else if (temp <= 1.50) {
             temperatureModeLabel.setText("Creative");
+        } else {
+            temperatureModeLabel.setText("Exploratory");
         }
     }
 
