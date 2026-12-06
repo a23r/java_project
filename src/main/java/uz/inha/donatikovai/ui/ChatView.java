@@ -53,8 +53,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -95,6 +97,7 @@ public class ChatView extends BorderPane {
     private final FilteredList<ChatSession> filteredSessions = new FilteredList<>(sessionItems, s -> true);
     private final List<ModelInfo> allLoadedModels = new ArrayList<>();
     private final List<ChatMessage> currentMessages = new ArrayList<>();
+    private final Map<Integer, String> messageModelById = new HashMap<>();
 
     // --- Sidebar controls ---
     private VBox sidebarPane;
@@ -106,6 +109,7 @@ public class ChatView extends BorderPane {
 
     // --- Header controls ---
     private Button expandSidebarButton;
+    private Label headerTitleLabel;
     private ComboBox<ModelInfo> modelComboBox;
     private ToggleButton freeOnlyToggle;
     private Label tokenCounterLabel;
@@ -221,7 +225,7 @@ public class ChatView extends BorderPane {
         collapseButton.setTooltip(new Tooltip("Hide sidebar (Ctrl+B)"));
         collapseButton.setOnAction(event -> toggleSidebar());
 
-        HBox brandRow = new HBox(8, Icons.terminal(16), brandLabel, brandSpacer, collapseButton);
+        HBox brandRow = new HBox(8, Icons.brandMark(16), brandLabel, brandSpacer, collapseButton);
         brandRow.setAlignment(Pos.CENTER_LEFT);
         brandRow.getStyleClass().add("sidebar-brand-row");
 
@@ -454,37 +458,8 @@ public class ChatView extends BorderPane {
         expandSidebarButton.setManaged(false);
         expandSidebarButton.setOnAction(event -> toggleSidebar());
 
-        modelComboBox = new ComboBox<>();
-        modelComboBox.setPrefWidth(270);
-        modelComboBox.setPromptText("Loading models...");
-        modelComboBox.getStyleClass().add("model-selector");
-        modelComboBox.setConverter(new StringConverter<>() {
-            @Override
-            public String toString(ModelInfo model) {
-                return model != null ? model.toString() : "";
-            }
-
-            @Override
-            public ModelInfo fromString(String string) {
-                return null;
-            }
-        });
-        modelComboBox.setCellFactory(listView -> new ListCell<>() {
-            @Override
-            protected void updateItem(ModelInfo item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                } else {
-                    setText(item.toString() + "  ·  " + item.getId());
-                }
-            }
-        });
-
-        freeOnlyToggle = new ToggleButton(":free");
-        freeOnlyToggle.getStyleClass().add("free-chip");
-        freeOnlyToggle.setTooltip(new Tooltip("Show only free OpenRouter models"));
-        freeOnlyToggle.setOnAction(event -> applyModelFilter());
+        headerTitleLabel = new Label("New conversation");
+        headerTitleLabel.getStyleClass().add("chat-header-title");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -505,8 +480,7 @@ public class ChatView extends BorderPane {
 
         header.getChildren().addAll(
                 expandSidebarButton,
-                modelComboBox,
-                freeOnlyToggle,
+                headerTitleLabel,
                 spacer,
                 tokenCounterLabel,
                 modeToggleButton
@@ -609,13 +583,53 @@ public class ChatView extends BorderPane {
         });
 
         sendButton = new Button();
-        sendButton.setGraphic(Icons.arrowUp(16));
+        sendButton.setGraphic(Icons.arrowUp(15));
         sendButton.getStyleClass().add("send-button");
         sendButton.setTooltip(new Tooltip("Send (Enter)"));
         sendButton.setOnAction(event -> handleSendMessage());
 
-        HBox composerBox = new HBox(8, messageInput, sendButton);
-        composerBox.setAlignment(Pos.BOTTOM_CENTER);
+        modelComboBox = new ComboBox<>();
+        modelComboBox.setPrefWidth(240);
+        modelComboBox.setMaxWidth(280);
+        modelComboBox.setPromptText("Loading models...");
+        modelComboBox.getStyleClass().add("model-selector");
+        modelComboBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(ModelInfo model) {
+                return model != null ? model.toString() : "";
+            }
+
+            @Override
+            public ModelInfo fromString(String string) {
+                return null;
+            }
+        });
+        modelComboBox.setCellFactory(listView -> new ListCell<>() {
+            @Override
+            protected void updateItem(ModelInfo item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.toString() + "  ·  " + item.getId());
+                }
+            }
+        });
+
+        freeOnlyToggle = new ToggleButton(":free");
+        freeOnlyToggle.getStyleClass().add("free-chip");
+        freeOnlyToggle.setTooltip(new Tooltip("Show only free OpenRouter models"));
+        freeOnlyToggle.setOnAction(event -> applyModelFilter());
+
+        Region toolbarSpacer = new Region();
+        HBox.setHgrow(toolbarSpacer, Priority.ALWAYS);
+
+        HBox composerToolbar = new HBox(6, modelComboBox, freeOnlyToggle, toolbarSpacer, sendButton);
+        composerToolbar.setAlignment(Pos.CENTER_LEFT);
+        composerToolbar.getStyleClass().add("composer-toolbar");
+
+        VBox composerBox = new VBox(4, messageInput, composerToolbar);
+        composerBox.setFillWidth(true);
         composerBox.getStyleClass().add("composer-box");
 
         messageInput.focusedProperty().addListener((obs, oldVal, focused) -> {
@@ -738,6 +752,7 @@ public class ChatView extends BorderPane {
 
     private void onSessionSelected(ChatSession session) {
         this.currentSession = session;
+        updateHeaderTitle();
 
         if (session == null) {
             currentMessages.clear();
@@ -816,6 +831,7 @@ public class ChatView extends BorderPane {
                 () -> {
                     target.setTitle(newTitle);
                     sessionListView.refresh();
+                    updateHeaderTitle();
                     updateStatusBar("Chat renamed");
                 },
                 error -> showError("Failed to Rename Chat", error)
@@ -847,6 +863,7 @@ public class ChatView extends BorderPane {
                         currentMessages.clear();
                         showEmptyMessagesPlaceholder();
                         updateSessionTokenCounter();
+                        updateHeaderTitle();
                     } else if (wasCurrent) {
                         sessionListView.getSelectionModel().select(0);
                     }
@@ -885,6 +902,7 @@ public class ChatView extends BorderPane {
                         currentMessages.clear();
                         messagesContainer.getChildren().clear();
                         updateSessionTokenCounter();
+                        updateHeaderTitle();
 
                         startStreamingRequest(createdSession, modelId, trimmedText);
                     },
@@ -915,12 +933,12 @@ public class ChatView extends BorderPane {
                     messagesContainer.getChildren().add(createMessageRow(savedUserMessage));
                     updateSessionTokenCounter();
 
-                    createActiveStreamingMessage();
+                    createActiveStreamingMessage(modelId);
                     scrollToBottom();
                 },
                 token -> {
                     if (activeStreamingContentBox == null) {
-                        createActiveStreamingMessage();
+                        createActiveStreamingMessage(modelId);
                     }
                     if (!activeStreamingHasTokens) {
                         activeStreamingBuffer.setLength(0);
@@ -931,12 +949,15 @@ public class ChatView extends BorderPane {
                     scrollToBottom();
                 },
                 savedAssistantMessage -> {
+                    if (savedAssistantMessage.getId() > 0 && modelId != null && !modelId.isBlank()) {
+                        messageModelById.put(savedAssistantMessage.getId(), modelId);
+                    }
                     currentMessages.add(savedAssistantMessage);
                     if (activeStreamingContentBox != null) {
                         renderMarkdownInto(activeStreamingContentBox, savedAssistantMessage.getContent());
                     }
                     if (activeStreamingMetaLabel != null) {
-                        activeStreamingMetaLabel.setText(formatMessageMeta(savedAssistantMessage));
+                        activeStreamingMetaLabel.setText(formatMessageMeta(savedAssistantMessage, modelId));
                     }
                     clearActiveStreamingReferences();
                     updateSessionTokenCounter();
@@ -1013,7 +1034,7 @@ public class ChatView extends BorderPane {
         return assistantBlock;
     }
 
-    private void createActiveStreamingMessage() {
+    private void createActiveStreamingMessage(String modelId) {
         activeStreamingContentBox = new VBox(10);
         activeStreamingContentBox.getStyleClass().add("markdown-body");
         activeStreamingBuffer = new StringBuilder();
@@ -1022,7 +1043,8 @@ public class ChatView extends BorderPane {
         placeholder.getStyleClass().add("field-hint");
         activeStreamingContentBox.getChildren().add(placeholder);
 
-        activeStreamingMetaLabel = new Label("DonatikovAI · streaming");
+        String modelLabel = resolveAssistantAuthorLabel(modelId);
+        activeStreamingMetaLabel = new Label(modelLabel + " · streaming");
         activeStreamingMetaLabel.getStyleClass().add("message-meta");
 
         activeStreamingRow = new VBox(8, activeStreamingContentBox, activeStreamingMetaLabel);
@@ -1299,7 +1321,7 @@ public class ChatView extends BorderPane {
         Label title = new Label("DonatikovAI");
         title.getStyleClass().add("empty-state-title");
 
-        Label subtitle = new Label("Choose a model in the header and type a prompt below");
+        Label subtitle = new Label("Pick a model below and start a thread");
         subtitle.setWrapText(true);
         subtitle.getStyleClass().add("empty-state-subtitle");
 
@@ -1463,6 +1485,17 @@ public class ChatView extends BorderPane {
         }
     }
 
+    private void updateHeaderTitle() {
+        if (headerTitleLabel == null) {
+            return;
+        }
+        if (currentSession != null && currentSession.getTitle() != null && !currentSession.getTitle().isBlank()) {
+            headerTitleLabel.setText(currentSession.getTitle());
+        } else {
+            headerTitleLabel.setText("New conversation");
+        }
+    }
+
     private void updateSessionTokenCounter() {
         if (tokenCounterLabel == null) {
             return;
@@ -1495,13 +1528,29 @@ public class ChatView extends BorderPane {
     }
 
     private String formatMessageMeta(ChatMessage message) {
-        String author = "user".equalsIgnoreCase(message.getRole()) ? "You" : "DonatikovAI";
+        String trackedModel = message.getId() > 0 ? messageModelById.get(message.getId()) : null;
+        return formatMessageMeta(message, trackedModel);
+    }
+
+    private String formatMessageMeta(ChatMessage message, String explicitModelId) {
+        String author = "user".equalsIgnoreCase(message.getRole())
+                ? "You"
+                : resolveAssistantAuthorLabel(explicitModelId);
         LocalDateTime createdAt = message.getCreatedAt() != null ? message.getCreatedAt() : LocalDateTime.now();
         String timeStr = TIME_FORMATTER.format(createdAt);
         if (message.getTokens() > 0) {
             return author + " · " + timeStr + " · " + message.getTokens() + " tok";
         }
         return author + " · " + timeStr;
+    }
+
+    private String resolveAssistantAuthorLabel(String explicitModelId) {
+        String modelId = explicitModelId;
+        if (modelId == null || modelId.isBlank()) {
+            modelId = currentSession != null ? currentSession.getModel() : resolveSelectedModelId();
+        }
+        String shortName = shortenModelName(modelId);
+        return !shortName.isBlank() ? shortName : "Assistant";
     }
 
     private static String shortenModelName(String modelId) {

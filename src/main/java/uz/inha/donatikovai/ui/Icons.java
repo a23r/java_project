@@ -23,11 +23,10 @@ public final class Icons {
     private static final AtomicBoolean FONTS_LOADED = new AtomicBoolean(false);
 
     private static final List<String> BUNDLED_FONTS = List.of(
-            "/fonts/Inter-Regular.otf",
-            "/fonts/Inter-Medium.otf",
-            "/fonts/Inter-SemiBold.otf",
-            "/fonts/Inter-Bold.otf",
-            "/fonts/Inter-Italic.otf",
+            "/fonts/Geist-Regular.otf",
+            "/fonts/Geist-Medium.otf",
+            "/fonts/Geist-SemiBold.otf",
+            "/fonts/Geist-Bold.otf",
             "/fonts/JetBrainsMono-Regular.ttf",
             "/fonts/JetBrainsMono-Medium.ttf",
             "/fonts/JetBrainsMono-Bold.ttf"
@@ -37,8 +36,8 @@ public final class Icons {
     }
 
     /**
-     * Loads bundled Inter and JetBrains Mono fonts once per JVM lifecycle so JavaFX CSS
-     * can reference single family names ("Inter", "JetBrains Mono") reliably on every OS.
+     * Loads bundled Geist and JetBrains Mono fonts once per JVM lifecycle so JavaFX CSS
+     * can reference single family names ("Geist", "JetBrains Mono") reliably on every OS.
      */
     public static void ensureFontsLoaded() {
         if (!FONTS_LOADED.compareAndSet(false, true)) {
@@ -134,6 +133,13 @@ public final class Icons {
 
     public static Node terminal(double size) {
         return strokeIcon("M4 17l6-6-6-6 M12 19h8", size);
+    }
+
+    /**
+     * Flat geometric DonatikovAI monogram (minimal D-router glyph).
+     */
+    public static Node brandMark(double size) {
+        return strokeIcon("M5 4.5h6a7.5 7.5 0 0 1 0 15H5V4.5z M9.5 12h4", size, 1.75);
     }
 
     private static Node strokeIcon(String pathData, double size) {

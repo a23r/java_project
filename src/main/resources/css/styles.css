@@ -1,53 +1,53 @@
 /* ============================================================================
- * DonatikovAI — Quiet Borderless Desktop Design System (Codex / ChatGPT style)
+ * DonatikovAI — Quiet Borderless Linear Palette Workspace
  * Tonal surface separation (no divider lines), borderless interactive controls,
- * circular / pill geometry, ultra-soft container borders, bundled Inter +
- * JetBrains Mono typography. JavaFX 21 CSS compliant.
+ * soft rounded geometry, Linear.app palette (lavender #5E6AD2 + obsidian/paper),
+ * bundled Geist + JetBrains Mono typography. JavaFX 21 CSS compliant.
  * ============================================================================ */
 
 .root {
-    -fx-font-family: "Inter";
+    -fx-font-family: "Geist";
     -fx-font-size: 13px;
 
-    /* --- Light Theme Tokens (Neutral Paper) --- */
+    /* --- Light Theme Tokens (Linear Inverse Light) --- */
     -app-bg: #FFFFFF;
-    -app-sidebar: #F5F5F7;
-    -app-surface: #F2F2F5;
-    -app-subtle-fill: rgba(0, 0, 0, 0.035);
-    -app-surface-hover: rgba(0, 0, 0, 0.05);
-    -app-surface-active: rgba(0, 0, 0, 0.085);
-    -app-input-bg: #F4F4F6;
-    -app-code-bg: #F7F7F9;
-    -app-code-header: #F0F0F3;
+    -app-sidebar: #F5F6F6;
+    -app-surface: #F2F3F5;
+    -app-subtle-fill: rgba(15, 16, 17, 0.03);
+    -app-surface-hover: rgba(15, 16, 17, 0.055);
+    -app-surface-active: rgba(15, 16, 17, 0.09);
+    -app-input-bg: #F6F7F7;
+    -app-code-bg: #F5F6F6;
+    -app-code-header: #ECEEEF;
     -app-segment-active: #FFFFFF;
 
-    -app-border: rgba(0, 0, 0, 0.06);
-    -app-border-strong: rgba(0, 0, 0, 0.12);
+    -app-border: rgba(15, 16, 17, 0.08);
+    -app-border-strong: rgba(15, 16, 17, 0.16);
 
-    -app-text-primary: #18181B;
-    -app-text-secondary: #52525B;
-    -app-text-muted: #71717A;
+    -app-text-primary: #0F1011;
+    -app-text-secondary: #5E626B;
+    -app-text-muted: #8A8F98;
 
-    /* High-contrast monochrome CTA */
-    -app-cta-bg: #18181B;
-    -app-cta-hover: #27272A;
-    -app-cta-pressed: #09090B;
+    /* Linear lavender-blue (#5E6AD2) — single chromatic accent for primary CTA */
+    -app-cta-bg: #5E6AD2;
+    -app-cta-hover: #4F5BC4;
+    -app-cta-pressed: #434EB3;
     -app-cta-text: #FFFFFF;
 
-    /* Restrained technical accent */
-    -app-accent: #2563EB;
-    -app-accent-soft: rgba(37, 99, 235, 0.10);
+    /* Linear primary accent */
+    -app-accent: #5E6AD2;
+    -app-accent-soft: rgba(94, 106, 210, 0.11);
 
     /* Semantic statuses */
-    -app-success: #16A34A;
-    -app-success-soft: rgba(22, 163, 74, 0.11);
+    -app-success: #27A644;
+    -app-success-soft: rgba(39, 166, 68, 0.11);
     -app-warning: #D97706;
     -app-warning-soft: rgba(217, 119, 6, 0.11);
     -app-danger: #DC2626;
     -app-danger-soft: rgba(220, 38, 38, 0.10);
 
-    -app-scrollbar: rgba(24, 24, 27, 0.14);
-    -app-scrollbar-hover: rgba(24, 24, 27, 0.28);
+    -app-scrollbar: rgba(15, 16, 17, 0.14);
+    -app-scrollbar-hover: rgba(15, 16, 17, 0.28);
 
     -fx-background-color: -app-bg;
     -fx-text-fill: -app-text-primary;
@@ -58,45 +58,45 @@
 }
 
 .root.dark-theme {
-    /* --- Dark Theme Tokens (Soft Graphite Studio, Codex/ChatGPT tonal separation) --- */
-    -app-bg: #18181B;
-    -app-sidebar: #111113;
-    -app-surface: #222226;
-    -app-subtle-fill: rgba(255, 255, 255, 0.04);
-    -app-surface-hover: rgba(255, 255, 255, 0.065);
-    -app-surface-active: rgba(255, 255, 255, 0.10);
-    -app-input-bg: #202024;
-    -app-code-bg: #111114;
-    -app-code-header: #16161A;
-    -app-segment-active: #34343B;
+    /* --- Dark Theme Tokens (Linear.app Obsidian + Lavender #5E6AD2) --- */
+    -app-bg: #0F1011;
+    -app-sidebar: #010102;
+    -app-surface: #18191A;
+    -app-subtle-fill: rgba(255, 255, 255, 0.035);
+    -app-surface-hover: rgba(255, 255, 255, 0.055);
+    -app-surface-active: rgba(255, 255, 255, 0.09);
+    -app-input-bg: #141516;
+    -app-code-bg: #08090A;
+    -app-code-header: #141516;
+    -app-segment-active: #23252A;
 
-    -app-border: rgba(255, 255, 255, 0.055);
-    -app-border-strong: rgba(255, 255, 255, 0.11);
+    -app-border: #23252A;
+    -app-border-strong: #34343A;
 
-    -app-text-primary: #ECECEF;
-    -app-text-secondary: #A1A1AA;
-    -app-text-muted: #71717A;
+    -app-text-primary: #F7F8F8;
+    -app-text-secondary: #8A8F98;
+    -app-text-muted: #62666D;
 
-    /* High-contrast monochrome CTA */
-    -app-cta-bg: #ECECEF;
-    -app-cta-hover: #FFFFFF;
-    -app-cta-pressed: #D4D4D8;
-    -app-cta-text: #111113;
+    /* Linear lavender-blue (#5E6AD2) — single chromatic accent for primary CTA */
+    -app-cta-bg: #5E6AD2;
+    -app-cta-hover: #6E7AE2;
+    -app-cta-pressed: #525DC2;
+    -app-cta-text: #FFFFFF;
 
-    /* Restrained technical accent */
-    -app-accent: #60A5FA;
-    -app-accent-soft: rgba(96, 165, 250, 0.14);
+    /* Linear primary-hover lavender for dark-surface readability */
+    -app-accent: #828FFF;
+    -app-accent-soft: rgba(94, 106, 210, 0.16);
 
     /* Semantic statuses */
-    -app-success: #34D399;
-    -app-success-soft: rgba(52, 211, 153, 0.13);
-    -app-warning: #FBBF24;
-    -app-warning-soft: rgba(251, 191, 36, 0.13);
-    -app-danger: #F87171;
-    -app-danger-soft: rgba(248, 113, 113, 0.13);
+    -app-success: #27A644;
+    -app-success-soft: rgba(39, 166, 68, 0.15);
+    -app-warning: #E5A93C;
+    -app-warning-soft: rgba(229, 169, 60, 0.14);
+    -app-danger: #E5534B;
+    -app-danger-soft: rgba(229, 83, 75, 0.14);
 
-    -app-scrollbar: rgba(255, 255, 255, 0.12);
-    -app-scrollbar-hover: rgba(255, 255, 255, 0.24);
+    -app-scrollbar: rgba(247, 248, 248, 0.12);
+    -app-scrollbar-hover: rgba(247, 248, 248, 0.24);
 
     -fx-background-color: -app-bg;
     -fx-text-fill: -app-text-primary;
@@ -567,10 +567,17 @@
 .chat-header {
     -fx-background-color: -app-bg;
     -fx-border-width: 0;
-    -fx-padding: 10 18 6 18;
+    -fx-padding: 10 20 6 20;
     -fx-min-height: 48;
     -fx-pref-height: 48;
     -fx-spacing: 8;
+}
+
+.chat-header-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-secondary;
+    -fx-padding: 0 4 0 2;
 }
 
 .icon-button {
@@ -591,7 +598,7 @@
     -fx-background-color: -app-surface-active;
 }
 
-/* Borderless Codex-style model title selector */
+/* Borderless inline model selector inside composer */
 .model-selector {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -599,7 +606,7 @@
     -fx-border-width: 0;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
-    -fx-padding: 2 6 2 6;
+    -fx-padding: 1 4 1 4;
     -fx-cursor: hand;
 }
 
@@ -614,10 +621,14 @@
 
 .model-selector .list-cell {
     -fx-background-color: transparent;
-    -fx-text-fill: -app-text-primary;
+    -fx-text-fill: -app-text-secondary;
     -fx-font-weight: 500;
-    -fx-font-size: 13.5px;
+    -fx-font-size: 12.5px;
     -fx-padding: 4 6 4 6;
+}
+
+.model-selector:hover .list-cell {
+    -fx-text-fill: -app-text-primary;
 }
 
 /* Borderless pill toggle for :free */
@@ -796,7 +807,7 @@
 
 .md-text {
     -fx-fill: -app-text-primary;
-    -fx-font-family: "Inter";
+    -fx-font-family: "Geist";
     -fx-font-size: 14px;
 }
 
@@ -955,10 +966,14 @@
     -fx-background-color: -app-surface;
     -fx-border-color: -app-border;
     -fx-border-width: 1;
-    -fx-background-radius: 25;
-    -fx-border-radius: 25;
-    -fx-padding: 8 8 8 18;
-    -fx-spacing: 8;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-padding: 10 10 8 16;
+    -fx-spacing: 4;
+}
+
+.composer-toolbar {
+    -fx-padding: 2 0 0 0;
 }
 
 .composer-box.composer-focused {
@@ -993,20 +1008,20 @@
     -fx-background-color: transparent;
 }
 
-/* Circular high-contrast monochrome Send button */
+/* Soft squircle accent Send button (replaces ChatGPT white circle) */
 .send-button {
     -fx-background-color: -app-cta-bg;
     -fx-border-color: transparent;
     -fx-border-width: 0;
     -fx-text-fill: -app-cta-text;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-min-width: 34;
-    -fx-pref-width: 34;
-    -fx-max-width: 34;
-    -fx-min-height: 34;
-    -fx-pref-height: 34;
-    -fx-max-height: 34;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-min-width: 32;
+    -fx-pref-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-max-height: 32;
     -fx-padding: 0;
     -fx-cursor: hand;
 }
