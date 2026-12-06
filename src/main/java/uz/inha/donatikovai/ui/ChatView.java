@@ -1,6 +1,5 @@
 package uz.inha.donatikovai.ui;
 
-import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,8 +21,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Tooltip;
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
@@ -33,8 +30,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
-import javafx.util.Duration;
 import javafx.util.StringConverter;
 import uz.inha.donatikovai.exception.ApiAuthException;
 import uz.inha.donatikovai.exception.ApiTimeoutException;
@@ -61,8 +56,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Main desktop chat workspace for DonatikovAI built on JavaFX {@link BorderPane}.
@@ -85,11 +78,6 @@ public class ChatView extends BorderPane {
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
     private static final int AUTO_TITLE_MAX_LENGTH = 36;
     private static final double SIDEBAR_WIDTH = 256.0;
-
-    private static final Pattern INLINE_MARKDOWN_PATTERN = Pattern.compile(
-            "`([^`]+)`|\\*\\*\\*(.+?)\\*\\*\\*|\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(?!\\s)(.+?)(?<!\\s)\\*|\\[([^\\]]+)]\\(([^)]+)\\)"
-    );
-    private static final Pattern ORDERED_LIST_PATTERN = Pattern.compile("^\\s*(\\d+\\.)\\s+(.*)$");
 
     private final ChatService chatService;
     private final String dbStatusText;
@@ -139,6 +127,17 @@ public class ChatView extends BorderPane {
     private Runnable onStatsHandler;
     private Runnable onSettingsHandler;
     private Consumer<Boolean> onWebSearchToggledHandler;
+    private Consumer<String> onOpenLinkHandler;
+
+    private final MarkdownRenderer markdownRenderer = new MarkdownRenderer(url -> {
+        if (onOpenLinkHandler != null) {
+            onOpenLinkHandler.accept(url);
+        }
+    });
+    private final StreamRenderThrottler streamRenderThrottler = StreamRenderThrottler.forFx(
+            StreamRenderThrottler.DEFAULT_INTERVAL_MS,
+            this::renderActiveStreamingBuffer
+    );
 
     // --- Runtime state ---
     private ChatSession currentSession;
@@ -1128,10 +1127,10 @@ public class ChatView extends BorderPane {
                         activeStreamingHasTokens = true;
                     }
                     activeStreamingBuffer.append(token);
-                    renderMarkdownInto(activeStreamingContentBox, activeStreamingBuffer.toString());
-                    scrollToBottom();
+                    streamRenderThrottler.requestRender();
                 },
                 savedAssistantMessage -> {
+                    streamRenderThrottler.cancel();
                     if (savedAssistantMessage.getId() > 0 && modelId != null && !modelId.isBlank()) {
                         messageModelById.put(savedAssistantMessage.getId(), modelId);
                     }
@@ -1148,6 +1147,10 @@ public class ChatView extends BorderPane {
                     scrollToBottom();
                 },
                 error -> {
+                    streamRenderThrottler.cancel();
+                    if (activeStreamingHasTokens) {
+                        renderActiveStreamingBuffer();
+                    }
                     if (activeStreamingRow != null && !activeStreamingHasTokens) {
                         messagesContainer.getChildren().remove(activeStreamingRow);
                     }
@@ -1240,6 +1243,7 @@ public class ChatView extends BorderPane {
     }
 
     private void clearActiveStreamingReferences() {
+        streamRenderThrottler.cancel();
         activeStreamingRow = null;
         activeStreamingContentBox = null;
         activeStreamingBuffer = null;
@@ -1247,256 +1251,19 @@ public class ChatView extends BorderPane {
         activeStreamingHasTokens = false;
     }
 
+    private void renderActiveStreamingBuffer() {
+        if (activeStreamingContentBox != null && activeStreamingBuffer != null) {
+            renderMarkdownInto(activeStreamingContentBox, activeStreamingBuffer.toString());
+            scrollToBottom();
+        }
+    }
+
     // =========================================================================
-    // MARKDOWN RENDERER (Pure JavaFX + Tokenized CSS + Code Block Copy)
+    // MARKDOWN RENDERER (CommonMark AST + Pure JavaFX + Tokenized CSS)
     // =========================================================================
 
     private void renderMarkdownInto(VBox target, String markdown) {
-        target.getChildren().clear();
-        if (markdown == null || markdown.isEmpty()) {
-            return;
-        }
-
-        String[] lines = markdown.replace("\r\n", "\n").split("\n", -1);
-        StringBuilder paragraphBuffer = new StringBuilder();
-        boolean inCodeBlock = false;
-        String codeLanguage = "";
-        StringBuilder codeBuffer = new StringBuilder();
-
-        for (String line : lines) {
-            String trimmed = line.trim();
-
-            if (trimmed.startsWith("```")) {
-                if (inCodeBlock) {
-                    target.getChildren().add(createMarkdownCodeBlock(codeLanguage, codeBuffer.toString()));
-                    codeBuffer.setLength(0);
-                    codeLanguage = "";
-                    inCodeBlock = false;
-                } else {
-                    flushMarkdownParagraph(target, paragraphBuffer);
-                    inCodeBlock = true;
-                    codeLanguage = trimmed.substring(3).trim();
-                }
-                continue;
-            }
-
-            if (inCodeBlock) {
-                if (codeBuffer.length() > 0) {
-                    codeBuffer.append('\n');
-                }
-                codeBuffer.append(line);
-                continue;
-            }
-
-            if (trimmed.isEmpty()) {
-                flushMarkdownParagraph(target, paragraphBuffer);
-                continue;
-            }
-
-            if (trimmed.equals("---") || trimmed.equals("***") || trimmed.equals("___")) {
-                flushMarkdownParagraph(target, paragraphBuffer);
-                Region divider = new Region();
-                divider.getStyleClass().add("md-divider");
-                divider.setMaxWidth(Double.MAX_VALUE);
-                target.getChildren().add(divider);
-                continue;
-            }
-
-            if (trimmed.startsWith("#")) {
-                int hashes = 0;
-                while (hashes < trimmed.length() && trimmed.charAt(hashes) == '#' && hashes < 4) {
-                    hashes++;
-                }
-                if (hashes > 0 && hashes < trimmed.length() && trimmed.charAt(hashes) == ' ') {
-                    flushMarkdownParagraph(target, paragraphBuffer);
-                    String headingText = trimmed.substring(hashes + 1).trim();
-                    String headingClass = switch (hashes) {
-                        case 1 -> "md-h1";
-                        case 2 -> "md-h2";
-                        case 3 -> "md-h3";
-                        default -> "md-h4";
-                    };
-                    TextFlow headingFlow = buildInlineMarkdownFlow(headingText, headingClass);
-                    VBox.setMargin(headingFlow, new Insets(6, 0, 2, 0));
-                    target.getChildren().add(headingFlow);
-                    continue;
-                }
-            }
-
-            if (trimmed.startsWith(">")) {
-                flushMarkdownParagraph(target, paragraphBuffer);
-                String quoteText = trimmed.substring(1).trim();
-                TextFlow quoteFlow = buildInlineMarkdownFlow(quoteText, null);
-                VBox quoteBox = new VBox(quoteFlow);
-                quoteBox.getStyleClass().add("md-quote");
-                target.getChildren().add(quoteBox);
-                continue;
-            }
-
-            if (trimmed.startsWith("- ") || trimmed.startsWith("* ") || trimmed.startsWith("• ")) {
-                flushMarkdownParagraph(target, paragraphBuffer);
-                target.getChildren().add(createMarkdownListItem("•", trimmed.substring(2).trim()));
-                continue;
-            }
-
-            Matcher orderedMatcher = ORDERED_LIST_PATTERN.matcher(line);
-            if (orderedMatcher.matches()) {
-                flushMarkdownParagraph(target, paragraphBuffer);
-                target.getChildren().add(createMarkdownListItem(orderedMatcher.group(1), orderedMatcher.group(2).trim()));
-                continue;
-            }
-
-            if (paragraphBuffer.length() > 0) {
-                paragraphBuffer.append('\n');
-            }
-            paragraphBuffer.append(line);
-        }
-
-        if (inCodeBlock) {
-            target.getChildren().add(createMarkdownCodeBlock(codeLanguage, codeBuffer.toString()));
-        } else {
-            flushMarkdownParagraph(target, paragraphBuffer);
-        }
-    }
-
-    private void flushMarkdownParagraph(VBox target, StringBuilder paragraphBuffer) {
-        if (paragraphBuffer.length() == 0) {
-            return;
-        }
-        target.getChildren().add(buildInlineMarkdownFlow(paragraphBuffer.toString(), null));
-        paragraphBuffer.setLength(0);
-    }
-
-    private HBox createMarkdownListItem(String marker, String content) {
-        Label markerLabel = new Label(marker);
-        markerLabel.getStyleClass().add("md-list-marker");
-        markerLabel.setMinWidth(Region.USE_PREF_SIZE);
-
-        TextFlow contentFlow = buildInlineMarkdownFlow(content, null);
-        HBox.setHgrow(contentFlow, Priority.ALWAYS);
-
-        HBox row = new HBox(10, markerLabel, contentFlow);
-        row.setAlignment(Pos.TOP_LEFT);
-        row.setPadding(new Insets(0, 0, 0, 4));
-        return row;
-    }
-
-    private VBox createMarkdownCodeBlock(String language, String code) {
-        String safeCode = code != null ? code : "";
-        String displayLang = (language != null && !language.isBlank())
-                ? language.toLowerCase(Locale.ROOT)
-                : "text";
-
-        Label langLabel = new Label(displayLang);
-        langLabel.getStyleClass().add("code-lang");
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        Button copyButton = new Button("Copy");
-        copyButton.setGraphic(Icons.copy(13));
-        copyButton.getStyleClass().add("code-copy-button");
-        copyButton.setOnAction(event -> {
-            ClipboardContent content = new ClipboardContent();
-            content.putString(safeCode);
-            Clipboard.getSystemClipboard().setContent(content);
-
-            copyButton.setText("Copied");
-            copyButton.setGraphic(Icons.check(13));
-            if (!copyButton.getStyleClass().contains("copied")) {
-                copyButton.getStyleClass().add("copied");
-            }
-            PauseTransition reset = new PauseTransition(Duration.seconds(1.5));
-            reset.setOnFinished(e -> {
-                copyButton.setText("Copy");
-                copyButton.setGraphic(Icons.copy(13));
-                copyButton.getStyleClass().remove("copied");
-            });
-            reset.play();
-        });
-
-        HBox header = new HBox(8, langLabel, spacer, copyButton);
-        header.setAlignment(Pos.CENTER_LEFT);
-        header.getStyleClass().add("md-code-header");
-
-        Label codeLabel = new Label(safeCode);
-        codeLabel.setWrapText(true);
-        codeLabel.setMaxWidth(Double.MAX_VALUE);
-        codeLabel.getStyleClass().add("code-text");
-
-        VBox codeBox = new VBox(header, codeLabel);
-        codeBox.getStyleClass().add("md-code-block");
-        codeBox.setMaxWidth(Double.MAX_VALUE);
-        return codeBox;
-    }
-
-    private TextFlow buildInlineMarkdownFlow(String text, String headingStyleClass) {
-        TextFlow flow = new TextFlow();
-        flow.getStyleClass().add("md-paragraph");
-
-        Matcher matcher = INLINE_MARKDOWN_PATTERN.matcher(text);
-        int lastEnd = 0;
-
-        while (matcher.find()) {
-            if (matcher.start() > lastEnd) {
-                flow.getChildren().add(createMarkdownText(
-                        text.substring(lastEnd, matcher.start()), headingStyleClass, false, false, false, false));
-            }
-
-            if (matcher.group(1) != null) {
-                flow.getChildren().add(createMarkdownText(
-                        matcher.group(1), headingStyleClass, false, false, true, false));
-            } else if (matcher.group(2) != null) {
-                flow.getChildren().add(createMarkdownText(
-                        matcher.group(2), headingStyleClass, true, true, false, false));
-            } else if (matcher.group(3) != null || matcher.group(4) != null) {
-                String boldText = matcher.group(3) != null ? matcher.group(3) : matcher.group(4);
-                flow.getChildren().add(createMarkdownText(
-                        boldText, headingStyleClass, true, false, false, false));
-            } else if (matcher.group(5) != null) {
-                flow.getChildren().add(createMarkdownText(
-                        matcher.group(5), headingStyleClass, false, true, false, false));
-            } else if (matcher.group(6) != null) {
-                flow.getChildren().add(createMarkdownText(
-                        matcher.group(6), headingStyleClass, false, false, false, true));
-            }
-
-            lastEnd = matcher.end();
-        }
-
-        if (lastEnd < text.length()) {
-            flow.getChildren().add(createMarkdownText(
-                    text.substring(lastEnd), headingStyleClass, false, false, false, false));
-        }
-
-        return flow;
-    }
-
-    private static Text createMarkdownText(
-            String content,
-            String headingStyleClass,
-            boolean bold,
-            boolean italic,
-            boolean inlineCode,
-            boolean link) {
-        Text t = new Text(content);
-        t.getStyleClass().add("md-text");
-        if (headingStyleClass != null) {
-            t.getStyleClass().add(headingStyleClass);
-        }
-        if (bold) {
-            t.getStyleClass().add("md-text-bold");
-        }
-        if (italic) {
-            t.getStyleClass().add("md-text-italic");
-        }
-        if (inlineCode) {
-            t.getStyleClass().add("md-inline-code");
-        }
-        if (link) {
-            t.getStyleClass().add("md-link");
-        }
-        return t;
+        markdownRenderer.renderInto(target, markdown);
     }
 
     private void showEmptyMessagesPlaceholder() {
@@ -1630,6 +1397,10 @@ public class ChatView extends BorderPane {
 
     public void setOnWebSearchToggled(Consumer<Boolean> handler) {
         this.onWebSearchToggledHandler = handler;
+    }
+
+    public void setOnOpenLink(Consumer<String> handler) {
+        this.onOpenLinkHandler = handler;
     }
 
     public void syncWebSearchToggle() {
