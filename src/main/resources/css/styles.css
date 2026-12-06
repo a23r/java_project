@@ -1,855 +1,310 @@
 /* ============================================================================
- * DonatikovAI — Apple Liquid Glass (macOS Tahoe / iOS 26) Design System
- * Refractive multi-layer glass surfaces, specular rims & capsule controls
+ * DonatikovAI — Quiet Borderless Desktop Design System (Codex / ChatGPT style)
+ * Tonal surface separation (no divider lines), borderless interactive controls,
+ * circular / pill geometry, ultra-soft container borders, bundled Inter +
+ * JetBrains Mono typography. JavaFX 21 CSS compliant.
  * ============================================================================ */
 
 .root {
-    -fx-font-family: "-apple-system", "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    -fx-font-family: "Inter";
     -fx-font-size: 13px;
 
-    /* --- Light Liquid Glass Tokens --- */
-    -app-accent: #007AFF;
-    -app-accent-hover: #0066D6;
-    -app-accent-pressed: #004FC4;
-    -app-accent-soft: rgba(0, 122, 255, 0.14);
+    /* --- Light Theme Tokens (Neutral Paper) --- */
+    -app-bg: #FFFFFF;
+    -app-sidebar: #F5F5F7;
+    -app-surface: #F2F2F5;
+    -app-subtle-fill: rgba(0, 0, 0, 0.035);
+    -app-surface-hover: rgba(0, 0, 0, 0.05);
+    -app-surface-active: rgba(0, 0, 0, 0.085);
+    -app-input-bg: #F4F4F6;
+    -app-code-bg: #F7F7F9;
+    -app-code-header: #F0F0F3;
+    -app-segment-active: #FFFFFF;
 
-    -app-text-primary: #0F172A;
-    -app-text-secondary: #475569;
-    -app-text-tertiary: #64748B;
-    -app-text-on-accent: #FFFFFF;
+    -app-border: rgba(0, 0, 0, 0.06);
+    -app-border-strong: rgba(0, 0, 0, 0.12);
 
-    -app-glass-fill: rgba(255, 255, 255, 0.62);
-    -app-glass-fill-strong: rgba(255, 255, 255, 0.82);
-    -app-glass-muted: rgba(255, 255, 255, 0.44);
-    -app-sidebar-hover: rgba(255, 255, 255, 0.55);
-    -app-sidebar-selected: rgba(0, 122, 255, 0.16);
+    -app-text-primary: #18181B;
+    -app-text-secondary: #52525B;
+    -app-text-muted: #71717A;
 
-    -app-bubble-assistant-text: #0F172A;
-    -app-code-bg: rgba(15, 23, 42, 0.06);
+    /* High-contrast monochrome CTA */
+    -app-cta-bg: #18181B;
+    -app-cta-hover: #27272A;
+    -app-cta-pressed: #09090B;
+    -app-cta-text: #FFFFFF;
 
+    /* Restrained technical accent */
+    -app-accent: #2563EB;
+    -app-accent-soft: rgba(37, 99, 235, 0.10);
+
+    /* Semantic statuses */
     -app-success: #16A34A;
-    -app-success-bg: rgba(34, 197, 94, 0.16);
-    -app-success-border: rgba(34, 197, 94, 0.42);
+    -app-success-soft: rgba(22, 163, 74, 0.11);
+    -app-warning: #D97706;
+    -app-warning-soft: rgba(217, 119, 6, 0.11);
     -app-danger: #DC2626;
-    -app-danger-bg: rgba(239, 68, 68, 0.15);
-    -app-danger-border: rgba(239, 68, 68, 0.40);
-    -app-neutral-pill-bg: rgba(100, 116, 139, 0.14);
+    -app-danger-soft: rgba(220, 38, 38, 0.10);
 
-    -app-shadow: rgba(15, 23, 42, 0.12);
-    -app-shadow-strong: rgba(15, 23, 42, 0.20);
-    -app-scrollbar-thumb: rgba(15, 23, 42, 0.22);
-    -app-scrollbar-thumb-hover: rgba(15, 23, 42, 0.38);
+    -app-scrollbar: rgba(24, 24, 27, 0.14);
+    -app-scrollbar-hover: rgba(24, 24, 27, 0.28);
 
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #DCE6F7 0%, #EEF2FA 48%, #E5E0F6 100%);
+    -fx-background-color: -app-bg;
     -fx-text-fill: -app-text-primary;
+    -fx-accent: -app-accent;
+    /* Suppress Modena's default bright blue focus halo everywhere */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .root.dark-theme {
-    /* --- Dark Liquid Glass Tokens (macOS Tahoe Smoked Obsidian Glass) --- */
-    -app-accent: #0A84FF;
-    -app-accent-hover: #389BFF;
-    -app-accent-pressed: #006CE0;
-    -app-accent-soft: rgba(10, 132, 255, 0.22);
+    /* --- Dark Theme Tokens (Soft Graphite Studio, Codex/ChatGPT tonal separation) --- */
+    -app-bg: #18181B;
+    -app-sidebar: #111113;
+    -app-surface: #222226;
+    -app-subtle-fill: rgba(255, 255, 255, 0.04);
+    -app-surface-hover: rgba(255, 255, 255, 0.065);
+    -app-surface-active: rgba(255, 255, 255, 0.10);
+    -app-input-bg: #202024;
+    -app-code-bg: #111114;
+    -app-code-header: #16161A;
+    -app-segment-active: #34343B;
 
-    -app-text-primary: #F8FAFC;
-    -app-text-secondary: #A5B0C2;
-    -app-text-tertiary: #778399;
-    -app-text-on-accent: #FFFFFF;
+    -app-border: rgba(255, 255, 255, 0.055);
+    -app-border-strong: rgba(255, 255, 255, 0.11);
 
-    -app-glass-fill: rgba(28, 34, 48, 0.56);
-    -app-glass-fill-strong: rgba(36, 44, 62, 0.74);
-    -app-glass-muted: rgba(22, 27, 39, 0.48);
-    -app-sidebar-hover: rgba(255, 255, 255, 0.08);
-    -app-sidebar-selected: rgba(10, 132, 255, 0.24);
+    -app-text-primary: #ECECEF;
+    -app-text-secondary: #A1A1AA;
+    -app-text-muted: #71717A;
 
-    -app-bubble-assistant-text: #F1F5F9;
-    -app-code-bg: rgba(255, 255, 255, 0.08);
+    /* High-contrast monochrome CTA */
+    -app-cta-bg: #ECECEF;
+    -app-cta-hover: #FFFFFF;
+    -app-cta-pressed: #D4D4D8;
+    -app-cta-text: #111113;
 
-    -app-success: #32D74B;
-    -app-success-bg: rgba(50, 215, 75, 0.18);
-    -app-success-border: rgba(50, 215, 75, 0.42);
-    -app-danger: #FF453A;
-    -app-danger-bg: rgba(255, 69, 58, 0.18);
-    -app-danger-border: rgba(255, 69, 58, 0.42);
-    -app-neutral-pill-bg: rgba(148, 163, 184, 0.16);
+    /* Restrained technical accent */
+    -app-accent: #60A5FA;
+    -app-accent-soft: rgba(96, 165, 250, 0.14);
 
-    -app-shadow: rgba(0, 0, 0, 0.42);
-    -app-shadow-strong: rgba(0, 0, 0, 0.62);
-    -app-scrollbar-thumb: rgba(255, 255, 255, 0.22);
-    -app-scrollbar-thumb-hover: rgba(255, 255, 255, 0.40);
+    /* Semantic statuses */
+    -app-success: #34D399;
+    -app-success-soft: rgba(52, 211, 153, 0.13);
+    -app-warning: #FBBF24;
+    -app-warning-soft: rgba(251, 191, 36, 0.13);
+    -app-danger: #F87171;
+    -app-danger-soft: rgba(248, 113, 113, 0.13);
 
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #090D16 0%, #101726 48%, #161329 100%);
+    -app-scrollbar: rgba(255, 255, 255, 0.12);
+    -app-scrollbar-hover: rgba(255, 255, 255, 0.24);
+
+    -fx-background-color: -app-bg;
+    -fx-text-fill: -app-text-primary;
 }
 
 /* ============================================================================
- * Atmospheric Backdrop & Floating Glass Containers
- * ============================================================================ */
-
-.app-root {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #DCE6F7 0%, #EEF2FA 48%, #E5E0F6 100%);
-}
-
-.root.dark-theme .app-root,
-.app-root.dark-theme {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #090D16 0%, #101726 48%, #161329 100%);
-}
-
-/* Top Floating Liquid Glass Bar */
-.toolbar,
-.top-toolbar,
-.top-bar {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.52));
-    -fx-border-color: linear-gradient(from 0% 0% to 100% 0%,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(15, 23, 42, 0.10) 50%,
-            rgba(255, 255, 255, 0.85) 100%);
-    -fx-border-width: 0 0 1px 0;
-    -fx-padding: 12px 20px;
-    -fx-spacing: 10px;
-    -fx-alignment: center-left;
-    -fx-effect: dropshadow(gaussian, -app-shadow, 18, 0.08, 0, 4);
-}
-
-.dark-theme .toolbar,
-.dark-theme .top-toolbar,
-.dark-theme .top-bar {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(38, 46, 66, 0.72), rgba(22, 28, 42, 0.58));
-    -fx-border-color: linear-gradient(from 0% 0% to 100% 0%,
-            rgba(255, 255, 255, 0.24) 0%,
-            rgba(255, 255, 255, 0.08) 50%,
-            rgba(120, 180, 255, 0.22) 100%);
-}
-
-.brand-title {
-    -fx-font-size: 16px;
-    -fx-font-weight: 800;
-    -fx-text-fill: -app-text-primary;
-}
-
-/* Frosted Translucent Sidebar */
-.sidebar {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.66), rgba(240, 244, 255, 0.46));
-    -fx-border-color: transparent rgba(255, 255, 255, 0.75) transparent transparent;
-    -fx-border-width: 0 1px 0 0;
-    -fx-padding: 16px 13px;
-    -fx-spacing: 12px;
-}
-
-.dark-theme .sidebar {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(26, 33, 48, 0.64), rgba(16, 21, 32, 0.52));
-    -fx-border-color: transparent rgba(255, 255, 255, 0.11) transparent transparent;
-}
-
-.sidebar-title {
-    -fx-font-size: 11px;
-    -fx-font-weight: 700;
-    -fx-text-fill: -app-text-secondary;
-    -fx-padding: 0 6px;
-}
-
-.sidebar-list,
-.session-list,
-.sidebar .list-view {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-padding: 2px 0;
-}
-
-.sidebar-list .list-cell,
-.session-list .list-cell,
-.sidebar .list-view .list-cell {
-    -fx-background-color: transparent;
-    -fx-text-fill: -app-text-primary;
-    -fx-padding: 9px 12px;
-    -fx-background-radius: 14px;
-    -fx-border-radius: 14px;
-    -fx-background-insets: 2px 0;
-    -fx-border-insets: 2px 0;
-    -fx-border-color: transparent;
-    -fx-border-width: 1px;
-}
-
-.sidebar-list .list-cell:filled:hover,
-.session-list .list-cell:filled:hover,
-.sidebar .list-view .list-cell:filled:hover {
-    -fx-background-color: -app-sidebar-hover;
-}
-
-.sidebar-list .list-cell:filled:selected,
-.session-list .list-cell:filled:selected,
-.sidebar .list-view .list-cell:filled:selected {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.88), rgba(235, 245, 255, 0.68));
-    -fx-border-color: rgba(0, 122, 255, 0.35);
-    -fx-text-fill: -app-accent;
-    -fx-font-weight: 600;
-    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0.08, 0, 2);
-}
-
-.dark-theme .sidebar-list .list-cell:filled:selected,
-.dark-theme .session-list .list-cell:filled:selected,
-.dark-theme .sidebar .list-view .list-cell:filled:selected {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(10, 132, 255, 0.30), rgba(10, 132, 255, 0.16));
-    -fx-border-color: linear-gradient(to bottom, rgba(140, 200, 255, 0.45), rgba(10, 132, 255, 0.18));
-    -fx-text-fill: #FFFFFF;
-}
-
-.chat-area,
-.chat-center {
-    -fx-background-color: transparent;
-}
-
-.chat-scroll,
-.chat-scroll-pane,
-.scroll-pane {
-    -fx-background-color: transparent;
-    -fx-background: transparent;
-    -fx-border-color: transparent;
-}
-
-.chat-scroll > .viewport,
-.chat-scroll-pane > .viewport,
-.scroll-pane > .viewport {
-    -fx-background-color: transparent;
-}
-
-.messages-container {
-    -fx-background-color: transparent;
-    -fx-padding: 24px 30px;
-    -fx-spacing: 15px;
-}
-
-/* Bottom Glass Composer Bar */
-.input-bar,
-.input-area,
-.composer-box {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.85));
-    -fx-border-color: rgba(255, 255, 255, 0.90) transparent transparent transparent;
-    -fx-border-width: 1px 0 0 0;
-    -fx-padding: 14px 22px 16px 22px;
-    -fx-spacing: 10px;
-}
-
-.dark-theme .input-bar,
-.dark-theme .input-area,
-.dark-theme .composer-box {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(26, 33, 48, 0.65), rgba(18, 23, 35, 0.82));
-    -fx-border-color: rgba(255, 255, 255, 0.14) transparent transparent transparent;
-}
-
-/* ============================================================================
- * Liquid Glass Chat Bubbles (Refractive Specular Rims)
- * ============================================================================ */
-
-.message-row {
-    -fx-padding: 2px 0;
-}
-
-.message-bubble {
-    -fx-padding: 12px 17px;
-    -fx-background-radius: 22px;
-    -fx-border-radius: 22px;
-}
-
-/* User Bubble: Luminous Liquid Sapphire */
-.user-bubble,
-.message-bubble-user {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, #389BFF 0%, #0A84FF 48%, #0066E6 100%);
-    -fx-border-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(160, 215, 255, 0.45) 100%);
-    -fx-border-width: 1px;
-    -fx-text-fill: #FFFFFF;
-    -fx-background-radius: 22px 22px 6px 22px;
-    -fx-border-radius: 22px 22px 6px 22px;
-    -fx-padding: 12px 17px;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.32), 18, 0.15, 0, 5);
-}
-
-.user-bubble .label,
-.message-bubble-user .label,
-.user-bubble .text {
-    -fx-text-fill: #FFFFFF;
-    -fx-fill: #FFFFFF;
-}
-
-/* Assistant Bubble: Frosted Translucent Glass */
-.assistant-bubble,
-.message-bubble-assistant {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 100%);
-    -fx-border-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.98) 0%, rgba(15, 23, 42, 0.08) 50%, rgba(255, 255, 255, 0.82) 100%);
-    -fx-border-width: 1px;
-    -fx-text-fill: -app-bubble-assistant-text;
-    -fx-background-radius: 22px 22px 22px 6px;
-    -fx-border-radius: 22px 22px 22px 6px;
-    -fx-padding: 12px 17px;
-    -fx-effect: dropshadow(gaussian, -app-shadow, 16, 0.08, 0, 4);
-}
-
-.dark-theme .assistant-bubble,
-.dark-theme .message-bubble-assistant {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(44, 53, 74, 0.72) 0%, rgba(27, 33, 47, 0.58) 100%);
-    -fx-border-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(130, 185, 255, 0.22) 100%);
-}
-
-.assistant-bubble .label,
-.message-bubble-assistant .label {
-    -fx-text-fill: -app-bubble-assistant-text;
-}
-
-.message-content,
-.message-text {
-    -fx-font-size: 13.5px;
-    -fx-line-spacing: 3.5px;
-}
-
-.message-meta,
-.message-timestamp {
-    -fx-font-size: 11px;
-    -fx-font-weight: 600;
-    -fx-text-fill: -app-text-secondary;
-    -fx-opacity: 0.85;
-}
-
-.inline-code {
-    -fx-font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
-    -fx-font-size: 12.5px;
-    -fx-background-color: -app-code-bg;
-    -fx-background-radius: 7px;
-    -fx-padding: 2px 6px;
-}
-
-.code-block {
-    -fx-font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
-    -fx-font-size: 12.5px;
-    -fx-background-color: -app-code-bg;
-    -fx-border-color: rgba(255, 255, 255, 0.16);
-    -fx-border-width: 1px;
-    -fx-background-radius: 13px;
-    -fx-border-radius: 13px;
-    -fx-padding: 12px 14px;
-}
-
-/* ============================================================================
- * Liquid Glass Cards, Settings Sheet & Analytics Workspace
- * ============================================================================ */
-
-.card,
-.settings-card,
-.glass-card {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 100%);
-    -fx-border-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.98) 0%, rgba(15, 23, 42, 0.08) 52%, rgba(255, 255, 255, 0.85) 100%);
-    -fx-border-width: 1px;
-    -fx-background-radius: 22px;
-    -fx-border-radius: 22px;
-    -fx-padding: 18px 20px;
-}
-
-.dark-theme .card,
-.dark-theme .settings-card,
-.dark-theme .glass-card {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(42, 51, 72, 0.68) 0%, rgba(24, 30, 44, 0.52) 100%);
-    -fx-border-color:
-            linear-gradient(from 0% 0% to 100% 100%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(120, 185, 255, 0.24) 100%);
-}
-
-.settings-root {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #DCE6F7 0%, #EEF2FA 48%, #E5E0F6 100%);
-    -fx-padding: 22px 24px;
-    -fx-spacing: 14px;
-}
-
-.settings-root.dark-theme {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #090D16 0%, #101726 48%, #161329 100%);
-}
-
-.settings-scroll {
-    -fx-background-color: transparent;
-    -fx-background: transparent;
-    -fx-border-color: transparent;
-}
-
-.settings-scroll > .viewport {
-    -fx-background-color: transparent;
-}
-
-.settings-header {
-    -fx-spacing: 6px;
-    -fx-padding: 0 2px 4px 2px;
-}
-
-.settings-badge-icon {
-    -fx-background-color:
-            linear-gradient(from 0% 0% to 100% 100%, #4DA6FF 0%, #0A84FF 55%, #005ECB 100%);
-    -fx-border-color: rgba(255, 255, 255, 0.60);
-    -fx-border-width: 1px;
-    -fx-background-radius: 14px;
-    -fx-border-radius: 14px;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 16px;
-    -fx-font-weight: 700;
-    -fx-min-width: 38px;
-    -fx-min-height: 38px;
-    -fx-max-width: 38px;
-    -fx-max-height: 38px;
-    -fx-alignment: center;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.45), 14, 0.20, 0, 4);
-}
-
-.settings-title {
-    -fx-font-size: 21px;
-    -fx-font-weight: 800;
-    -fx-text-fill: -app-text-primary;
-}
-
-.settings-subtitle {
-    -fx-font-size: 12.5px;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.section-header-box {
-    -fx-spacing: 2px;
-    -fx-padding: 0 0 10px 0;
-    -fx-border-color: transparent transparent rgba(148, 163, 184, 0.20) transparent;
-    -fx-border-width: 0 0 1px 0;
-}
-
-.section-title {
-    -fx-font-size: 14px;
-    -fx-font-weight: 700;
-    -fx-text-fill: -app-text-primary;
-}
-
-.section-subtitle {
-    -fx-font-size: 11.5px;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.settings-grid {
-    -fx-hgap: 16px;
-    -fx-vgap: 12px;
-}
-
-.field-label {
-    -fx-font-size: 13px;
-    -fx-font-weight: 600;
-    -fx-text-fill: -app-text-primary;
-}
-
-.field-hint {
-    -fx-font-size: 11.5px;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.char-counter-label {
-    -fx-font-size: 11px;
-    -fx-font-weight: 700;
-    -fx-text-fill: -app-accent;
-    -fx-background-color: -app-accent-soft;
-    -fx-background-radius: 999px;
-    -fx-padding: 3px 10px;
-}
-
-.error-label {
-    -fx-font-size: 11.5px;
-    -fx-font-weight: 600;
-    -fx-text-fill: -app-danger;
-}
-
-.settings-footer {
-    -fx-padding: 12px 2px 0 2px;
-    -fx-spacing: 10px;
-    -fx-alignment: center-right;
-    -fx-border-color: rgba(148, 163, 184, 0.20) transparent transparent transparent;
-    -fx-border-width: 1px 0 0 0;
-}
-
-/* Status & Preset Pills (Liquid Glass Capsules) */
-.status-pill {
-    -fx-font-size: 11.5px;
-    -fx-font-weight: 700;
-    -fx-padding: 6px 13px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-alignment: center;
-    -fx-min-width: 84px;
-}
-
-.status-pill-neutral {
-    -fx-background-color: -app-neutral-pill-bg;
-    -fx-text-fill: -app-text-secondary;
-    -fx-border-color: rgba(255, 255, 255, 0.16);
-    -fx-border-width: 1px;
-}
-
-.status-pill-checking {
-    -fx-background-color: -app-accent-soft;
-    -fx-text-fill: -app-accent;
-    -fx-border-color: rgba(10, 132, 255, 0.35);
-    -fx-border-width: 1px;
-}
-
-.status-pill-valid {
-    -fx-background-color: -app-success-bg;
-    -fx-text-fill: -app-success;
-    -fx-border-color: -app-success-border;
-    -fx-border-width: 1px;
-}
-
-.status-pill-invalid {
-    -fx-background-color: -app-danger-bg;
-    -fx-text-fill: -app-danger;
-    -fx-border-color: -app-danger-border;
-    -fx-border-width: 1px;
-}
-
-.temp-mode-pill {
-    -fx-font-size: 11px;
-    -fx-font-weight: 700;
-    -fx-padding: 4px 11px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-background-color: -app-accent-soft;
-    -fx-border-color: rgba(10, 132, 255, 0.30);
-    -fx-border-width: 1px;
-    -fx-text-fill: -app-accent;
-}
-
-.preset-pill {
-    -fx-font-size: 11.5px;
-    -fx-font-weight: 600;
-    -fx-padding: 4px 11px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-}
-
-/* ============================================================================
- * Capsule Glass Buttons, Inputs, ComboBox, Slider & Toggles
+ * Base Control Defaults (Defined FIRST so component classes always win cascade)
  * ============================================================================ */
 
 .button {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.90), rgba(242, 246, 255, 0.68));
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
     -fx-text-fill: -app-text-primary;
-    -fx-border-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(15, 23, 42, 0.14));
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-padding: 7px 16px;
     -fx-font-size: 13px;
-    -fx-font-weight: 600;
+    -fx-font-weight: 500;
+    -fx-padding: 7 15 7 15;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, -app-shadow, 8, 0.06, 0, 2);
-}
-
-.dark-theme .button {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
-    -fx-border-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
 }
 
 .button:hover {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(248, 250, 255, 0.85));
-}
-
-.dark-theme .button:hover {
-    -fx-background-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
+    -fx-background-color: -app-surface-hover;
 }
 
 .button:pressed {
-    -fx-opacity: 0.85;
-}
-
-.button:focused {
-    -fx-border-color: -app-accent;
-    -fx-border-width: 1.5px;
+    -fx-background-color: -app-surface-active;
 }
 
 .button:disabled {
-    -fx-opacity: 0.45;
-    -fx-cursor: default;
+    -fx-opacity: 0.38;
 }
 
-/* Primary Liquid Glass Action Pill */
-.primary-button,
-.send-button,
-.new-chat-button {
-    -fx-background-color:
-            linear-gradient(to bottom, #42A0FF 0%, #0A84FF 52%, #0066DB 100%);
-    -fx-text-fill: #FFFFFF;
-    -fx-border-color:
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.15));
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-padding: 8px 18px;
-    -fx-font-weight: 700;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.38), 14, 0.18, 0, 3);
+.toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-text-fill: -app-text-secondary;
+    -fx-cursor: hand;
 }
 
-.send-button {
-    -fx-background-radius: 20px;
-    -fx-border-radius: 20px;
-}
-
-.primary-button:hover,
-.send-button:hover,
-.new-chat-button:hover {
-    -fx-background-color:
-            linear-gradient(to bottom, #5EB0FF 0%, #1E90FF 52%, #0074F0 100%);
-}
-
-.primary-button:pressed,
-.send-button:pressed,
-.new-chat-button:pressed {
-    -fx-background-color: -app-accent-pressed;
-}
-
-.secondary-button,
-.toolbar-button {
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-}
-
-.danger-button {
-    -fx-background-color: -app-danger-bg;
-    -fx-text-fill: -app-danger;
-    -fx-border-color: -app-danger-border;
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-}
-
-.danger-button:hover {
-    -fx-background-color: -app-danger;
-    -fx-text-fill: #FFFFFF;
-}
-
-/* Glass Text Inputs & Squircle TextAreas */
 .text-field,
 .password-field {
-    -fx-background-color: -app-glass-fill-strong;
+    -fx-background-color: -app-input-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-text-fill: -app-text-primary;
-    -fx-prompt-text-fill: -app-text-secondary;
-    -fx-highlight-fill: -app-accent;
-    -fx-highlight-text-fill: #FFFFFF;
-    -fx-border-color: rgba(148, 163, 184, 0.28);
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-padding: 8px 14px;
-}
-
-.text-area {
-    -fx-background-color: -app-glass-fill-strong;
-    -fx-text-fill: -app-text-primary;
-    -fx-prompt-text-fill: -app-text-secondary;
-    -fx-highlight-fill: -app-accent;
-    -fx-highlight-text-fill: #FFFFFF;
-    -fx-border-color: rgba(148, 163, 184, 0.28);
-    -fx-border-width: 1px;
-    -fx-background-radius: 18px;
-    -fx-border-radius: 18px;
-    -fx-padding: 8px 12px;
+    -fx-prompt-text-fill: -app-text-muted;
+    -fx-padding: 8 12 8 12;
+    -fx-highlight-fill: -app-accent-soft;
+    -fx-highlight-text-fill: -app-text-primary;
 }
 
 .text-field:focused,
-.password-field:focused,
-.text-area:focused {
-    -fx-border-color: -app-accent;
-    -fx-border-width: 1.5px;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.32), 12, 0.20, 0, 0);
+.password-field:focused {
+    -fx-border-color: -app-border-strong;
+}
+
+.text-area {
+    -fx-background-color: -app-input-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-text-fill: -app-text-primary;
+    -fx-prompt-text-fill: -app-text-muted;
+    -fx-padding: 4;
+    -fx-highlight-fill: -app-accent-soft;
+    -fx-highlight-text-fill: -app-text-primary;
 }
 
 .text-area .content {
+    -fx-background-color: -app-input-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-padding: 6 8 6 8;
+}
+
+.text-area:focused {
+    -fx-border-color: -app-border-strong;
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane > .viewport {
     -fx-background-color: transparent;
-    -fx-background-radius: 16px;
-    -fx-padding: 4px 6px;
 }
 
-.text-field.input-error,
-.password-field.input-error,
-.text-area.input-error {
+.input-error {
     -fx-border-color: -app-danger;
-    -fx-border-width: 1.5px;
 }
 
-.temp-value-field {
-    -fx-alignment: center;
-    -fx-font-weight: 700;
-    -fx-pref-width: 68px;
-}
-
-/* Capsule Glass ComboBox */
+/* ComboBox & Popup */
 .combo-box {
-    -fx-background-color: -app-glass-fill-strong;
-    -fx-border-color: rgba(148, 163, 184, 0.28);
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-padding: 2px 10px;
+    -fx-background-color: -app-input-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
 }
 
 .combo-box:focused {
-    -fx-border-color: -app-accent;
-    -fx-border-width: 1.5px;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.32), 12, 0.20, 0, 0);
-}
-
-.combo-box .list-cell {
-    -fx-background-color: transparent;
-    -fx-text-fill: -app-text-primary;
+    -fx-border-color: -app-border-strong;
 }
 
 .combo-box .text-field {
-    -fx-border-color: transparent;
     -fx-background-color: transparent;
-    -fx-padding: 5px 6px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 6 8 6 10;
 }
 
 .combo-box .arrow-button {
     -fx-background-color: transparent;
+    -fx-padding: 0 10 0 4;
 }
 
 .combo-box .arrow {
-    -fx-background-color: -app-text-secondary;
+    -fx-background-color: -app-text-muted;
 }
 
 .combo-box-popup .list-view {
-    -fx-background-color: -app-glass-fill-strong;
-    -fx-border-color: rgba(255, 255, 255, 0.25);
-    -fx-border-width: 1px;
-    -fx-background-radius: 16px;
-    -fx-border-radius: 16px;
-    -fx-padding: 6px;
-    -fx-effect: dropshadow(gaussian, -app-shadow-strong, 24, 0.20, 0, 8);
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-padding: 5;
 }
 
-.combo-box-popup .list-view .list-cell {
-    -fx-background-radius: 10px;
-    -fx-padding: 7px 12px;
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
     -fx-text-fill: -app-text-primary;
+    -fx-background-radius: 10;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 12.5px;
 }
 
-.combo-box-popup .list-view .list-cell:hover,
-.combo-box-popup .list-view .list-cell:selected {
-    -fx-background-color: -app-accent;
-    -fx-text-fill: #FFFFFF;
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: -app-surface-hover;
 }
 
-/* Liquid Glass Slider */
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -app-surface-active;
+    -fx-font-weight: 500;
+}
+
+/* Slider */
+.slider {
+    -fx-padding: 0;
+}
+
 .slider .track {
-    -fx-background-color: rgba(148, 163, 184, 0.30);
-    -fx-background-radius: 999px;
-    -fx-pref-height: 6px;
+    -fx-background-color: -app-surface-active;
+    -fx-background-insets: 0;
+    -fx-background-radius: 2;
+    -fx-padding: 2;
 }
 
 .slider .thumb {
-    -fx-background-color: linear-gradient(to bottom, #FFFFFF 0%, #E6EEFA 100%);
-    -fx-border-color: rgba(10, 132, 255, 0.45);
-    -fx-border-width: 1.5px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-pref-width: 20px;
-    -fx-pref-height: 20px;
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.35), 10, 0.25, 0, 2);
-}
-
-.slider:focused .thumb {
-    -fx-border-color: -app-accent;
-    -fx-border-width: 2px;
-}
-
-/* CheckBox & Capsule ToggleButton */
-.check-box {
-    -fx-text-fill: -app-text-primary;
-}
-
-.check-box .box {
-    -fx-background-color: -app-glass-fill-strong;
-    -fx-border-color: rgba(148, 163, 184, 0.35);
-    -fx-border-radius: 7px;
-    -fx-background-radius: 7px;
-}
-
-.check-box:selected .box {
-    -fx-background-color: -app-accent;
-    -fx-border-color: -app-accent;
-}
-
-.check-box:selected .mark {
-    -fx-background-color: #FFFFFF;
-}
-
-.toggle-button {
-    -fx-background-color: -app-glass-muted;
-    -fx-text-fill: -app-text-primary;
-    -fx-border-color: rgba(255, 255, 255, 0.20);
-    -fx-border-width: 1px;
-    -fx-background-radius: 999px;
-    -fx-border-radius: 999px;
-    -fx-padding: 6px 14px;
-    -fx-font-weight: 600;
+    -fx-background-color: -app-cta-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 7;
+    -fx-padding: 7;
     -fx-cursor: hand;
 }
 
-.toggle-button:selected {
-    -fx-background-color:
-            linear-gradient(to bottom, #42A0FF 0%, #0A84FF 55%, #0066DB 100%);
-    -fx-text-fill: #FFFFFF;
-    -fx-border-color: rgba(255, 255, 255, 0.55);
-    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.35), 12, 0.18, 0, 2);
+.slider .thumb:hover {
+    -fx-background-color: -app-cta-hover;
 }
 
-/* ============================================================================
- * Slim Unobtrusive Scrollbars (macOS Style)
- * ============================================================================ */
-
-.scroll-bar:vertical,
-.scroll-bar:horizontal {
+/* Slim Scrollbars */
+.scroll-bar {
     -fx-background-color: transparent;
-    -fx-padding: 2px;
+    -fx-padding: 2;
 }
 
 .scroll-bar:vertical {
-    -fx-pref-width: 8px;
+    -fx-pref-width: 7;
 }
 
 .scroll-bar:horizontal {
-    -fx-pref-height: 8px;
+    -fx-pref-height: 7;
 }
 
-.scroll-bar .track {
+.scroll-bar .track,
+.scroll-bar .track-background {
     -fx-background-color: transparent;
-    -fx-border-color: transparent;
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: -app-scrollbar-thumb;
-    -fx-background-radius: 999px;
+    -fx-background-color: -app-scrollbar;
+    -fx-background-radius: 999;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: -app-scrollbar-thumb-hover;
+    -fx-background-color: -app-scrollbar-hover;
 }
 
 .scroll-bar .increment-button,
@@ -858,7 +313,966 @@
 .scroll-bar .decrement-arrow {
     -fx-background-color: transparent;
     -fx-padding: 0;
-    -fx-shape: "";
     -fx-pref-width: 0;
     -fx-pref-height: 0;
+    -fx-shape: "";
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-text-fill: -app-text-primary;
+    -fx-font-size: 11.5px;
+    -fx-padding: 5 10 5 10;
+}
+
+/* ============================================================================
+ * Vector Icons
+ * ============================================================================ */
+
+.icon-svg {
+    -fx-stroke: -app-text-secondary;
+    -fx-fill: transparent;
+}
+
+.icon-button:hover .icon-svg,
+.sidebar-nav-button:hover .icon-svg,
+.new-chat-button:hover .icon-svg,
+.session-row-action:hover .icon-svg {
+    -fx-stroke: -app-text-primary;
+}
+
+.send-button .icon-svg,
+.primary-button .icon-svg {
+    -fx-stroke: -app-cta-text;
+}
+
+.danger-icon-button:hover .icon-svg {
+    -fx-stroke: -app-danger;
+}
+
+.db-fallback-banner .icon-svg {
+    -fx-stroke: -app-warning;
+}
+
+.code-copy-button.copied .icon-svg {
+    -fx-stroke: -app-success;
+}
+
+/* ============================================================================
+ * App Shell & Workspace Layout
+ * ============================================================================ */
+
+.app-root {
+    -fx-background-color: -app-sidebar;
+}
+
+.workspace-main {
+    -fx-background-color: -app-bg;
+}
+
+/* ============================================================================
+ * Left Sidebar (256px, borderless tonal separation — zero divider lines)
+ * ============================================================================ */
+
+.sidebar {
+    -fx-background-color: -app-sidebar;
+    -fx-border-width: 0;
+    -fx-padding: 12 10 12 10;
+    -fx-spacing: 6;
+}
+
+.sidebar-brand-row {
+    -fx-padding: 4 4 6 8;
+    -fx-spacing: 8;
+}
+
+.brand-title {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-primary;
+}
+
+/* Borderless Codex-style New Chat row */
+.new-chat-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-text-fill: -app-text-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-padding: 8 10 8 10;
+    -fx-cursor: hand;
+}
+
+.new-chat-button:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.new-chat-button:pressed {
+    -fx-background-color: -app-surface-active;
+}
+
+/* Quiet plain-text shortcut hint (no box border) */
+.keycap {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -app-text-muted;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0 2 0 2;
+}
+
+/* Borderless recessed search pill */
+.sidebar-search-box {
+    -fx-background-color: -app-subtle-fill;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 1 12 1 12;
+    -fx-spacing: 8;
+}
+
+.sidebar-search-box.composer-focused {
+    -fx-border-color: -app-border-strong;
+}
+
+.sidebar-search-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 6 0 6 0;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -app-text-primary;
+    -fx-prompt-text-fill: -app-text-muted;
+}
+
+.sidebar-search-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.sidebar-section-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-muted;
+    -fx-padding: 12 8 2 10;
+}
+
+.sidebar-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.sidebar-list .virtual-flow {
+    -fx-background-color: transparent;
+}
+
+.sidebar-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-padding: 5 8 5 10;
+    -fx-text-fill: -app-text-primary;
+    -fx-cursor: hand;
+}
+
+.sidebar-list .list-cell:filled:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.sidebar-list .list-cell:filled:selected,
+.sidebar-list .list-cell:filled:selected:focused {
+    -fx-background-color: -app-surface-active;
+}
+
+.session-cell-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+    -fx-text-fill: -app-text-primary;
+}
+
+.session-cell-model {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.session-row-action {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 5;
+    -fx-cursor: hand;
+}
+
+.session-row-action:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+/* Pure whitespace separation instead of a horizontal rule */
+.sidebar-divider {
+    -fx-background-color: transparent;
+    -fx-min-height: 6;
+    -fx-pref-height: 6;
+    -fx-max-height: 6;
+}
+
+.sidebar-footer {
+    -fx-padding: 4 0 0 0;
+    -fx-spacing: 2;
+}
+
+.sidebar-nav-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+    -fx-padding: 7 10 7 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+
+.sidebar-nav-button:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.sidebar-nav-button:pressed {
+    -fx-background-color: -app-surface-active;
+}
+
+/* ============================================================================
+ * Minimal Borderless Top Header (48px, zero bottom divider)
+ * ============================================================================ */
+
+.chat-header {
+    -fx-background-color: -app-bg;
+    -fx-border-width: 0;
+    -fx-padding: 10 18 6 18;
+    -fx-min-height: 48;
+    -fx-pref-height: 48;
+    -fx-spacing: 8;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 7;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.icon-button:pressed {
+    -fx-background-color: -app-surface-active;
+}
+
+/* Borderless Codex-style model title selector */
+.model-selector {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 2 6 2 6;
+    -fx-cursor: hand;
+}
+
+.model-selector:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.model-selector:focused {
+    -fx-background-color: -app-surface-hover;
+    -fx-border-color: transparent;
+}
+
+.model-selector .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text-primary;
+    -fx-font-weight: 500;
+    -fx-font-size: 13.5px;
+    -fx-padding: 4 6 4 6;
+}
+
+/* Borderless pill toggle for :free */
+.free-chip {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-text-fill: -app-text-muted;
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11.5px;
+    -fx-padding: 5 11 5 11;
+    -fx-cursor: hand;
+}
+
+.free-chip:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.free-chip:selected {
+    -fx-background-color: -app-accent-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-accent;
+}
+
+/* Borderless pill toggle for Live / Mock */
+.mode-chip {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-padding: 5 11 5 11;
+    -fx-graphic-text-gap: 7;
+    -fx-cursor: hand;
+}
+
+.mode-chip:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.status-dot {
+    -fx-min-width: 7;
+    -fx-pref-width: 7;
+    -fx-max-width: 7;
+    -fx-min-height: 7;
+    -fx-pref-height: 7;
+    -fx-max-height: 7;
+    -fx-background-radius: 999;
+}
+
+.status-dot-live {
+    -fx-background-color: -app-success;
+}
+
+.status-dot-mock {
+    -fx-background-color: -app-warning;
+}
+
+.status-dot-neutral {
+    -fx-background-color: -app-text-muted;
+}
+
+.status-dot-danger {
+    -fx-background-color: -app-danger;
+}
+
+.token-counter {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -app-text-muted;
+    -fx-padding: 4 6 4 6;
+}
+
+/* ============================================================================
+ * DB Fallback Warning Banner
+ * ============================================================================ */
+
+.db-fallback-banner {
+    -fx-background-color: -app-warning-soft;
+    -fx-border-width: 0;
+    -fx-padding: 8 18 8 18;
+    -fx-spacing: 8;
+}
+
+.db-fallback-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-warning;
+}
+
+/* ============================================================================
+ * Chat Stream (Centered 760px column, Borderless User Pill + Assistant Prose)
+ * ============================================================================ */
+
+.chat-area {
+    -fx-background-color: -app-bg;
+}
+
+.chat-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.chat-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.messages-wrapper {
+    -fx-background-color: transparent;
+    -fx-padding: 20 24 24 24;
+}
+
+.messages-container {
+    -fx-background-color: transparent;
+    -fx-spacing: 24;
+    -fx-max-width: 760;
+}
+
+.message-row {
+    -fx-background-color: transparent;
+}
+
+/* User message: right-aligned soft pill container, zero border & zero shadow */
+.user-bubble {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 20;
+    -fx-padding: 11 17 11 17;
+}
+
+.user-bubble .message-content {
+    -fx-text-fill: -app-text-primary;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3;
+}
+
+/* Assistant message: borderless prose directly on canvas */
+.assistant-message {
+    -fx-background-color: transparent;
+    -fx-padding: 2 0 2 0;
+    -fx-spacing: 8;
+}
+
+.message-meta {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.message-content {
+    -fx-font-size: 14px;
+    -fx-text-fill: -app-text-primary;
+    -fx-line-spacing: 3.5;
+}
+
+/* ============================================================================
+ * Markdown Prose & Quiet Recessed Code Blocks
+ * ============================================================================ */
+
+.markdown-body {
+    -fx-spacing: 10;
+}
+
+.md-paragraph {
+    -fx-line-spacing: 4;
+}
+
+.md-text {
+    -fx-fill: -app-text-primary;
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+}
+
+.md-text-bold {
+    -fx-font-weight: 600;
+}
+
+.md-text-italic {
+    -fx-font-style: italic;
+}
+
+.md-h1 {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-h2 {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-h3 {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-h4 {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-inline-code {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 12.5px;
+    -fx-fill: -app-accent;
+}
+
+.md-link {
+    -fx-fill: -app-accent;
+    -fx-underline: true;
+}
+
+.md-divider {
+    -fx-background-color: -app-border;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.md-quote {
+    -fx-background-color: -app-subtle-fill;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 12;
+    -fx-padding: 10 16 10 16;
+}
+
+.md-list-marker {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-muted;
+}
+
+.md-code-block {
+    -fx-background-color: -app-code-bg;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-spacing: 0;
+}
+
+.md-code-header {
+    -fx-background-color: -app-code-header;
+    -fx-border-width: 0;
+    -fx-background-radius: 13 13 0 0;
+    -fx-padding: 7 14 7 14;
+}
+
+.code-lang {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-muted;
+}
+
+.code-copy-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 11.5px;
+    -fx-padding: 4 10 4 10;
+    -fx-graphic-text-gap: 5;
+    -fx-cursor: hand;
+}
+
+.code-copy-button:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.code-copy-button.copied {
+    -fx-text-fill: -app-success;
+}
+
+.code-text {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -app-text-primary;
+    -fx-padding: 12 16 14 16;
+    -fx-line-spacing: 2.5;
+}
+
+/* ============================================================================
+ * Empty State (Calm, centered, zero hype)
+ * ============================================================================ */
+
+.empty-state {
+    -fx-padding: 92 24 24 24;
+    -fx-spacing: 10;
+}
+
+.empty-state-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-primary;
+}
+
+.empty-state-subtitle {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* ============================================================================
+ * Grounded Composer (Generous 24px pill container + circular Send CTA)
+ * ============================================================================ */
+
+.composer-region {
+    -fx-background-color: -app-bg;
+    -fx-padding: 6 24 14 24;
+}
+
+.composer-column {
+    -fx-max-width: 760;
+    -fx-spacing: 8;
+}
+
+.composer-box {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 25;
+    -fx-border-radius: 25;
+    -fx-padding: 8 8 8 18;
+    -fx-spacing: 8;
+}
+
+.composer-box.composer-focused {
+    -fx-border-color: -app-border-strong;
+}
+
+.message-input {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -app-text-primary;
+    -fx-prompt-text-fill: -app-text-muted;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+}
+
+.message-input:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.message-input .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 7 4 7 0;
+}
+
+.message-input .scroll-pane,
+.message-input .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Circular high-contrast monochrome Send button */
+.send-button {
+    -fx-background-color: -app-cta-bg;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -app-cta-text;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+    -fx-max-width: 34;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.send-button:hover {
+    -fx-background-color: -app-cta-hover;
+}
+
+.send-button:pressed {
+    -fx-background-color: -app-cta-pressed;
+}
+
+.send-button:disabled {
+    -fx-opacity: 0.28;
+}
+
+.status-bar {
+    -fx-padding: 0 8 0 8;
+    -fx-spacing: 12;
+}
+
+.status-label {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-muted;
+}
+
+/* ============================================================================
+ * Settings & Analytics Modal Dialogs (Soft tonal cards, zero divider lines)
+ * ============================================================================ */
+
+.settings-root {
+    -fx-background-color: -app-bg;
+    -fx-padding: 22 24 22 24;
+    -fx-spacing: 16;
+}
+
+.settings-header {
+    -fx-padding: 0 0 4 0;
+    -fx-border-width: 0;
+}
+
+.settings-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-primary;
+}
+
+.settings-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.settings-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.settings-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.settings-card {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18 16 18;
+    -fx-spacing: 12;
+}
+
+.section-header-box {
+    -fx-padding: 0 0 4 0;
+    -fx-border-width: 0;
+    -fx-spacing: 2;
+}
+
+.section-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-primary;
+}
+
+.section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.settings-grid {
+    -fx-hgap: 14;
+    -fx-vgap: 12;
+}
+
+.settings-footer {
+    -fx-padding: 8 0 0 0;
+    -fx-border-width: 0;
+}
+
+/* Segmented theme toggle (concentric pill: 26px inner r=13 + 3px pad = 32px outer r=16) */
+.segmented-control {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-padding: 3;
+    -fx-spacing: 2;
+}
+
+.segment-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 13;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-min-width: 58;
+    -fx-pref-width: 58;
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+
+.segment-button:hover {
+    -fx-text-fill: -app-text-primary;
+}
+
+.segment-button:selected {
+    -fx-background-color: -app-segment-active;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text-primary;
+}
+
+/* ============================================================================
+ * Dialog Action Variants & Form Labels
+ * ============================================================================ */
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-primary;
+}
+
+.field-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.error-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-danger;
+}
+
+.primary-button {
+    -fx-background-color: -app-cta-bg;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -app-cta-text;
+    -fx-font-weight: 600;
+}
+
+.primary-button:hover {
+    -fx-background-color: -app-cta-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: -app-cta-pressed;
+}
+
+.secondary-button {
+    -fx-background-color: -app-subtle-fill;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -app-text-primary;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.danger-button {
+    -fx-background-color: -app-danger-soft;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -app-danger;
+}
+
+.danger-button:hover {
+    -fx-background-color: -app-danger;
+    -fx-text-fill: #FFFFFF;
+}
+
+.preset-button {
+    -fx-background-color: -app-subtle-fill;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 10.5px;
+    -fx-padding: 4 8 4 8;
+    -fx-cursor: hand;
+}
+
+.preset-button:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.status-badge {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-background-radius: 999;
+    -fx-border-width: 0;
+    -fx-padding: 4 10 4 10;
+}
+
+.status-pill-neutral {
+    -fx-background-color: -app-subtle-fill;
+    -fx-text-fill: -app-text-muted;
+}
+
+.status-pill-checking {
+    -fx-background-color: -app-accent-soft;
+    -fx-text-fill: -app-accent;
+}
+
+.status-pill-valid {
+    -fx-background-color: -app-success-soft;
+    -fx-text-fill: -app-success;
+}
+
+.status-pill-invalid {
+    -fx-background-color: -app-danger-soft;
+    -fx-text-fill: -app-danger;
+}
+
+.temp-value-field {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER;
+    -fx-pref-width: 62;
+    -fx-min-width: 62;
+    -fx-padding: 6 8 6 8;
+}
+
+.temp-mode-label {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-muted;
+    -fx-min-width: 64;
+}
+
+.char-counter-label {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-muted;
 }

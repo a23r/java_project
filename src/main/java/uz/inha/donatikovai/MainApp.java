@@ -33,6 +33,7 @@ import uz.inha.donatikovai.service.ChatService;
 import uz.inha.donatikovai.service.ConfigService;
 import uz.inha.donatikovai.service.MarkdownExporter;
 import uz.inha.donatikovai.ui.ChatView;
+import uz.inha.donatikovai.ui.Icons;
 import uz.inha.donatikovai.ui.SettingsDialog;
 
 import java.io.IOException;
@@ -106,6 +107,7 @@ public class MainApp extends Application {
      */
     @Override
     public void start(Stage primaryStage) {
+        Icons.ensureFontsLoaded();
         // Шаг 1. Создаём сервисы Роли 4 (пакет service):
         // - ConfigService отвечает за чтение и запись локального config.properties;
         // - MarkdownExporter отвечает за экспорт активной переписки в .md / .txt через FileChooser;
