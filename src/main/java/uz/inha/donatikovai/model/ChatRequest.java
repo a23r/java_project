@@ -14,6 +14,7 @@ public final class ChatRequest {
     private final double temperature;
     private final int maxTokens;
     private final boolean stream;
+    private final boolean webSearch;
 
     private ChatRequest(Builder builder) {
         this.model = builder.model;
@@ -22,6 +23,7 @@ public final class ChatRequest {
         this.temperature = builder.temperature;
         this.maxTokens = builder.maxTokens;
         this.stream = builder.stream;
+        this.webSearch = builder.webSearch;
     }
 
     /**
@@ -57,6 +59,10 @@ public final class ChatRequest {
         return stream;
     }
 
+    public boolean isWebSearch() {
+        return webSearch;
+    }
+
     /**
      * Fluent builder for creating {@link ChatRequest} instances.
      */
@@ -68,6 +74,7 @@ public final class ChatRequest {
         private double temperature = AppConfig.DEFAULT_TEMPERATURE;
         private int maxTokens = 0;
         private boolean stream = false;
+        private boolean webSearch = false;
 
         private Builder() {
         }
@@ -114,6 +121,11 @@ public final class ChatRequest {
 
         public Builder stream(boolean stream) {
             this.stream = stream;
+            return this;
+        }
+
+        public Builder webSearch(boolean webSearch) {
+            this.webSearch = webSearch;
             return this;
         }
 

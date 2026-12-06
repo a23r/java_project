@@ -143,6 +143,40 @@
     -fx-cursor: hand;
 }
 
+.check-box {
+    -fx-text-fill: -app-text-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: -app-input-bg;
+    -fx-background-insets: 0;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 3;
+}
+
+.check-box:hover .box {
+    -fx-background-color: -app-surface-hover;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -app-cta-bg;
+    -fx-border-color: -app-cta-bg;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -app-cta-text;
+}
+
+.check-box:disabled {
+    -fx-opacity: 0.38;
+}
+
 .text-field,
 .password-field {
     -fx-background-color: -app-input-bg;
@@ -654,6 +688,49 @@
     -fx-background-color: -app-accent-soft;
     -fx-border-color: transparent;
     -fx-text-fill: -app-accent;
+}
+
+/* Borderless pill toggle for OpenRouter Web Search */
+.web-search-chip {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-text-fill: -app-text-muted;
+    -fx-font-family: "Geist";
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-padding: 5 11 5 10;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+
+.web-search-chip .icon-svg {
+    -fx-stroke: -app-text-muted;
+}
+
+.web-search-chip:hover {
+    -fx-background-color: -app-surface-hover;
+    -fx-text-fill: -app-text-primary;
+}
+
+.web-search-chip:hover .icon-svg {
+    -fx-stroke: -app-text-primary;
+}
+
+.web-search-chip:selected {
+    -fx-background-color: -app-accent-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-accent;
+}
+
+.web-search-chip:selected .icon-svg {
+    -fx-stroke: -app-accent;
+}
+
+.web-search-chip:disabled {
+    -fx-opacity: 0.38;
 }
 
 /* Borderless pill toggle for Live / Mock */

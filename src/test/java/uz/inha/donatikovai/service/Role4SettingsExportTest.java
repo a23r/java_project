@@ -36,6 +36,7 @@ class Role4SettingsExportTest {
         assertEquals(AppConfig.DEFAULT_MODEL, loaded.getDefaultModel());
         assertEquals(AppConfig.DEFAULT_TEMPERATURE, loaded.getTemperature(), 0.0001);
         assertEquals(AppConfig.DEFAULT_SYSTEM_PROMPT, loaded.getSystemPrompt());
+        assertFalse(loaded.isWebSearchEnabled());
     }
 
     @Test
@@ -78,6 +79,27 @@ class Role4SettingsExportTest {
         AppConfig invalid = new AppConfig();
         invalid.setTemperature(2.5);
         assertThrows(IllegalArgumentException.class, () -> service.save(invalid));
+    }
+
+    @Test
+    void configServiceRoundTripsWebSearchProperty(@TempDir Path tempDir) throws IOException {
+        Path configFile = tempDir.resolve("config.properties");
+        ConfigService service = new ConfigService(configFile);
+
+        AppConfig enabledConfig = new AppConfig();
+        enabledConfig.setWebSearchEnabled(true);
+        service.save(enabledConfig);
+
+        String savedText = Files.readString(configFile, StandardCharsets.UTF_8);
+        assertTrue(savedText.contains(ConfigService.KEY_WEB_SEARCH + "=true"));
+        assertTrue(service.load().isWebSearchEnabled());
+
+        enabledConfig.setWebSearchEnabled(false);
+        service.save(enabledConfig);
+        assertFalse(service.load().isWebSearchEnabled());
+
+        Files.writeString(configFile, ConfigService.KEY_WEB_SEARCH + "=not-a-bool\n", StandardCharsets.UTF_8);
+        assertFalse(service.load().isWebSearchEnabled());
     }
 
     @Test

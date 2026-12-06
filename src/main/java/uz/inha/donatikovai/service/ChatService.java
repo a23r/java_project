@@ -167,6 +167,26 @@ public class ChatService {
     }
 
     /**
+     * Returns whether OpenRouter Web Search is currently enabled in the active configuration.
+     *
+     * @return {@code true} if web search is enabled; {@code false} otherwise
+     */
+    public boolean isWebSearchEnabled() {
+        return this.config.isWebSearchEnabled();
+    }
+
+    /**
+     * Enables or disables OpenRouter Web Search in the active configuration.
+     *
+     * <p>Synchronized with {@link #updateConfig(AppConfig)} so concurrent config updates remain consistent.
+     *
+     * @param enabled {@code true} to enable web search, {@code false} to disable it
+     */
+    public synchronized void setWebSearchEnabled(boolean enabled) {
+        this.config.setWebSearchEnabled(enabled);
+    }
+
+    /**
      * Returns the active {@link LlmProvider} implementation.
      *
      * @return current {@link LlmProvider}
@@ -408,6 +428,8 @@ public class ChatService {
                     .temperature(effectiveTemp)
                     // Enable SSE streaming so tokens arrive incrementally as they are generated.
                     .stream(true)
+                    // Propagate the optional OpenRouter Web Search toggle from the active configuration.
+                    .webSearch(currentConfig.isWebSearchEnabled())
                     // Finalize the immutable request (defensively copies messages via List.copyOf).
                     .build();
 

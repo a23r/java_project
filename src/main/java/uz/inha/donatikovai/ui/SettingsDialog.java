@@ -9,6 +9,7 @@ import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -82,6 +83,7 @@ public class SettingsDialog extends Stage {
     private final TextField temperatureField;
     private final Label temperatureModeLabel;
     private final Label temperatureFeedbackLabel;
+    private final CheckBox webSearchCheckBox;
     private final TextArea systemPromptArea;
     private final Label promptCounterLabel;
     private final Label formErrorLabel;
@@ -133,6 +135,7 @@ public class SettingsDialog extends Stage {
         this.temperatureField = new TextField();
         this.temperatureModeLabel = new Label("Balanced");
         this.temperatureFeedbackLabel = new Label();
+        this.webSearchCheckBox = new CheckBox("Web Search (OpenRouter)");
         this.systemPromptArea = new TextArea();
         this.promptCounterLabel = new Label("0 chars");
         this.formErrorLabel = new Label();
@@ -345,6 +348,20 @@ public class SettingsDialog extends Stage {
         GridPane.setValignment(tempLabel, VPos.TOP);
         GridPane.setMargin(tempLabel, new Insets(6, 0, 0, 0));
 
+        Label webSearchLabel = createFieldLabel("Web Search");
+        webSearchCheckBox.getStyleClass().add("settings-checkbox");
+        Label webSearchHint = new Label(
+                "Disabled by default. Uses OpenRouter's :web plugin to fetch live results, which may require credits."
+        );
+        webSearchHint.getStyleClass().add("field-hint");
+        webSearchHint.setWrapText(true);
+
+        VBox webSearchContainer = new VBox(4, webSearchCheckBox, webSearchHint);
+        grid.add(webSearchLabel, 0, 2);
+        grid.add(webSearchContainer, 1, 2);
+        GridPane.setValignment(webSearchLabel, VPos.TOP);
+        GridPane.setMargin(webSearchLabel, new Insets(2, 0, 0, 0));
+
         VBox card = new VBox(12, sectionHeader, grid);
         card.getStyleClass().add("settings-card");
         return card;
@@ -443,6 +460,8 @@ public class SettingsDialog extends Stage {
         } finally {
             syncingTemperature = false;
         }
+
+        webSearchCheckBox.setSelected(currentConfig.isWebSearchEnabled());
 
         String prompt = currentConfig.getSystemPrompt();
         systemPromptArea.setText(prompt);
@@ -593,6 +612,7 @@ public class SettingsDialog extends Stage {
         currentConfig.setApiKey(apiKeyField.getText());
         currentConfig.setDefaultModel(selectedModel);
         currentConfig.setTemperature(temperature);
+        currentConfig.setWebSearchEnabled(webSearchCheckBox.isSelected());
         currentConfig.setSystemPrompt(systemPromptArea.getText());
 
         try {
