@@ -26,6 +26,7 @@ public class ConfigService {
     public static final String KEY_DEFAULT_MODEL = "openrouter.default.model";
     public static final String KEY_TEMPERATURE = "openrouter.temperature";
     public static final String KEY_SYSTEM_PROMPT = "openrouter.system.prompt";
+    public static final String KEY_WEB_SEARCH = "openrouter.web.search";
     public static final String KEY_DB_URL = "db.url";
     public static final String KEY_DB_USER = "db.user";
     public static final String KEY_DB_PASSWORD = "db.password";
@@ -87,6 +88,9 @@ public class ConfigService {
             config.setSystemPrompt(props.getProperty(KEY_SYSTEM_PROMPT));
         }
         config.setTemperature(parseTemperature(props.getProperty(KEY_TEMPERATURE)));
+        if (props.containsKey(KEY_WEB_SEARCH)) {
+            config.setWebSearchEnabled(Boolean.parseBoolean(props.getProperty(KEY_WEB_SEARCH, "false").trim()));
+        }
 
         if (props.containsKey(KEY_DB_URL)) {
             config.setDbUrl(props.getProperty(KEY_DB_URL));
@@ -136,6 +140,7 @@ public class ConfigService {
         props.setProperty(KEY_DEFAULT_MODEL, config.getDefaultModel() != null ? config.getDefaultModel() : AppConfig.DEFAULT_MODEL);
         props.setProperty(KEY_TEMPERATURE, String.format(Locale.US, "%.2f", temperature));
         props.setProperty(KEY_SYSTEM_PROMPT, config.getSystemPrompt() != null ? config.getSystemPrompt() : "");
+        props.setProperty(KEY_WEB_SEARCH, Boolean.toString(config.isWebSearchEnabled()));
 
         preserveOrUpdateDbProperty(props, KEY_DB_URL, config.getDbUrl(), AppConfig.DEFAULT_DB_URL);
         preserveOrUpdateDbProperty(props, KEY_DB_USER, config.getDbUser(), AppConfig.DEFAULT_DB_USER);

@@ -221,6 +221,13 @@ public class OpenRouterProvider extends AbstractLlmProvider {
         if (request.getMaxTokens() > 0) {
             root.addProperty("max_tokens", request.getMaxTokens());
         }
+        if (request.isWebSearch()) {
+            JsonArray plugins = new JsonArray();
+            JsonObject webPlugin = new JsonObject();
+            webPlugin.addProperty("id", "web");
+            plugins.add(webPlugin);
+            root.add("plugins", plugins);
+        }
 
         JsonArray messagesArray = new JsonArray();
         if (request.getSystemPrompt() != null && !request.getSystemPrompt().isBlank()) {
@@ -339,7 +346,8 @@ public class OpenRouterProvider extends AbstractLlmProvider {
 
         return switch (statusCode) {
             case 401 -> new ApiAuthException("Invalid OpenRouter API key (401): " + detail);
-            case 402 -> new InsufficientCreditsException("Insufficient OpenRouter credits (402): " + detail);
+            case 402 -> new InsufficientCreditsException(
+                    "Insufficient OpenRouter credits (402). Paid models and Web Search require account credits: " + detail);
             case 408 -> new ApiTimeoutException("OpenRouter request timeout (408): " + detail);
             case 429 -> new RateLimitException("Rate limit exceeded (429): " + detail, parseRetryAfter(retryAfterHeader));
             case 502, 503 -> new UpstreamProviderException("Upstream provider error (" + statusCode + "): " + detail, statusCode);

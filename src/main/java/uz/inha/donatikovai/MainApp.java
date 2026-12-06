@@ -1,6 +1,7 @@
 package uz.inha.donatikovai;
 
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -240,7 +241,24 @@ public class MainApp extends Application {
         chatView.setOnExport(() -> handleExportChat(primaryStage, chatView, markdownExporter));
 
         // --- Integration 3: Stats button -> Analytics dialog backed by ChatAnalyticsService (service, Role 4) ---
-        chatView.setOnStats(() -> showStatsDialog(primaryStage, chatView, analyticsService));
+        chatView.setOnStats(() -> {
+            try {
+                showStatsDialog(primaryStage, chatView, analyticsService);
+            } catch (Exception ex) {
+                chatView.showError("Analytics & Search Error", ex);
+            }
+        });
+
+        // --- Integration 4: Composer Web Search toggle -> persist openrouter.web.search via ConfigService ---
+        chatView.setOnWebSearchToggled(enabled -> {
+            try {
+                AppConfig latest = configService.load();
+                latest.setWebSearchEnabled(enabled);
+                configService.save(latest);
+            } catch (IOException ex) {
+                chatView.showError("Failed to Save Web Search Setting", ex);
+            }
+        });
     }
 
     /**
@@ -277,7 +295,8 @@ public class MainApp extends Application {
             dbManager.configure(updatedConfig);
         }
 
-        // Update the status bar and reload the model catalog from the updated provider.
+        // Update the composer Web Search toggle, status bar, and reload the model catalog from the updated provider.
+        chatView.syncWebSearchToggle();
         chatView.updateStatusBar("Settings saved");
         chatView.refreshModels();
     }
@@ -347,10 +366,17 @@ public class MainApp extends Application {
         // Create a modal Stage owned by the main application window.
         Stage statsStage = new Stage();
         statsStage.initModality(Modality.APPLICATION_MODAL);
-        statsStage.initOwner(owner);
+        if (owner != null) {
+            statsStage.initOwner(owner);
+        }
         statsStage.setTitle("Chat Analytics & Search — DonatikovAI");
         statsStage.setMinWidth(540);
         statsStage.setMinHeight(500);
+        statsStage.setResizable(true);
+        statsStage.setOnShown(event -> {
+            statsStage.toFront();
+            statsStage.requestFocus();
+        });
 
         // Root container styled with .settings-root from styles.css (Role 4).
         VBox root = new VBox(14);
@@ -440,10 +466,10 @@ public class MainApp extends Application {
 
                 content.getStyleClass().add("analytics-result-content");
                 content.setWrapText(true);
-                content.maxWidthProperty().bind(listView.widthProperty().subtract(42));
+                content.maxWidthProperty().bind(Bindings.max(120.0, listView.widthProperty().subtract(42)));
 
                 box.setPadding(new Insets(5, 4, 5, 4));
-                box.prefWidthProperty().bind(listView.widthProperty().subtract(32));
+                box.prefWidthProperty().bind(Bindings.max(140.0, listView.widthProperty().subtract(32)));
             }
 
             @Override

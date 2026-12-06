@@ -60,6 +60,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -113,6 +114,7 @@ public class ChatView extends BorderPane {
     private Label headerTitleLabel;
     private ComboBox<ModelInfo> modelComboBox;
     private ToggleButton freeOnlyToggle;
+    private ToggleButton webSearchToggle;
     private Label tokenCounterLabel;
     private ToggleButton modeToggleButton;
     private Region modeStatusDot;
@@ -136,6 +138,7 @@ public class ChatView extends BorderPane {
     private Runnable onExportHandler;
     private Runnable onStatsHandler;
     private Runnable onSettingsHandler;
+    private Consumer<Boolean> onWebSearchToggledHandler;
 
     // --- Runtime state ---
     private ChatSession currentSession;
@@ -203,6 +206,7 @@ public class ChatView extends BorderPane {
         });
 
         updateThemeButtonAppearance();
+        updateWebSearchToggleState();
         updateSessionTokenCounter();
         updateStatusBar("Ready");
 
@@ -776,10 +780,19 @@ public class ChatView extends BorderPane {
         freeOnlyToggle.setTooltip(new Tooltip("Show only free OpenRouter models"));
         freeOnlyToggle.setOnAction(event -> applyModelFilter());
 
+        webSearchToggle = new ToggleButton("Web");
+        webSearchToggle.setGraphic(Icons.globe(13));
+        webSearchToggle.getStyleClass().add("web-search-chip");
+        webSearchToggle.setSelected(chatService.isWebSearchEnabled());
+        webSearchToggle.setTooltip(new Tooltip(
+                "Web Search (OpenRouter :web plugin) — fetches live web results and may incur search credits"
+        ));
+        webSearchToggle.setOnAction(event -> handleWebSearchToggle());
+
         Region toolbarSpacer = new Region();
         HBox.setHgrow(toolbarSpacer, Priority.ALWAYS);
 
-        HBox composerToolbar = new HBox(6, modelComboBox, freeOnlyToggle, toolbarSpacer, sendButton);
+        HBox composerToolbar = new HBox(6, modelComboBox, freeOnlyToggle, webSearchToggle, toolbarSpacer, sendButton);
         composerToolbar.setAlignment(Pos.CENTER_LEFT);
         composerToolbar.getStyleClass().add("composer-toolbar");
 
@@ -875,7 +888,17 @@ public class ChatView extends BorderPane {
         boolean offlineMode = modeToggleButton.isSelected();
         chatService.setOfflineMode(offlineMode);
         updateModeToggleAppearance();
+        updateWebSearchToggleState();
         refreshModels();
+    }
+
+    private void handleWebSearchToggle() {
+        boolean enabled = webSearchToggle.isSelected();
+        chatService.setWebSearchEnabled(enabled);
+        if (onWebSearchToggledHandler != null) {
+            onWebSearchToggledHandler.accept(enabled);
+        }
+        updateStatusBar(enabled ? "Web search enabled" : "Web search disabled");
     }
 
     public void refreshSessions() {
@@ -1546,9 +1569,9 @@ public class ChatView extends BorderPane {
                     + "Tip: Open Settings to enter a valid BYOK key or switch to Mock mode.";
         } else if (error instanceof InsufficientCreditsException creditsEx) {
             header = "Insufficient Credits (HTTP " + creditsEx.getStatusCode() + ")";
-            details = "Your OpenRouter account does not have enough credits for the selected paid model.\n\n"
+            details = "Your OpenRouter account does not have enough credits for the selected paid model or web search.\n\n"
                     + "Details: " + safeMessage(creditsEx) + "\n"
-                    + "Tip: Enable ':free' in the header or top up your OpenRouter balance.";
+                    + "Tip: Enable ':free', disable Web Search if active, or top up your OpenRouter balance.";
         } else if (error instanceof RateLimitException rateEx) {
             header = "Rate Limit Exceeded (HTTP " + rateEx.getStatusCode() + ")";
             String retryHint = rateEx.getRetryAfterSeconds() > 0
@@ -1605,6 +1628,18 @@ public class ChatView extends BorderPane {
         this.onSettingsHandler = handler;
     }
 
+    public void setOnWebSearchToggled(Consumer<Boolean> handler) {
+        this.onWebSearchToggledHandler = handler;
+    }
+
+    public void syncWebSearchToggle() {
+        if (webSearchToggle == null) {
+            return;
+        }
+        webSearchToggle.setSelected(chatService.isWebSearchEnabled());
+        updateWebSearchToggleState();
+    }
+
     public ChatService getChatService() {
         return chatService;
     }
@@ -1645,8 +1680,20 @@ public class ChatView extends BorderPane {
         sendButton.setDisable(isStreaming);
         newChatButton.setDisable(isStreaming);
         modeToggleButton.setDisable(isStreaming);
+        updateWebSearchToggleState();
         sessionListView.refresh();
         updateStatusBar(statusText);
+    }
+
+    private void updateWebSearchToggleState() {
+        if (webSearchToggle == null) {
+            return;
+        }
+        boolean offline = chatService.isOfflineMode();
+        webSearchToggle.setDisable(streaming || offline);
+        webSearchToggle.setTooltip(new Tooltip(offline
+                ? "Web Search is unavailable in Offline Mock mode"
+                : "Web Search (OpenRouter :web plugin) — fetches live web results and may incur search credits"));
     }
 
     private void updateModeToggleAppearance() {

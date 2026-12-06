@@ -399,6 +399,73 @@ class ChatServiceTest {
     }
 
     /**
+     * Test 6: verifies {@code isWebSearchEnabled}/{@code setWebSearchEnabled} and that
+     * {@code sendMessageStreaming} propagates the web search flag into {@link ChatRequest}.
+     */
+    @Test
+    void testSendMessageStreamingPropagatesWebSearchFlag() throws Exception {
+        AtomicReference<ChatRequest> capturedRequest = new AtomicReference<>();
+        LlmProvider capturingProvider = new LlmProvider() {
+            @Override
+            public ChatMessage sendMessage(ChatRequest request) {
+                capturedRequest.set(request);
+                return new ChatMessage("assistant", "ok");
+            }
+
+            @Override
+            public void streamMessage(ChatRequest request, StreamListener listener) {
+                capturedRequest.set(request);
+                listener.onToken("ok");
+            }
+
+            @Override
+            public List<ModelInfo> fetchModels() {
+                return List.of();
+            }
+
+            @Override
+            public boolean validateKey(String apiKey) {
+                return true;
+            }
+        };
+
+        ChatService service = new ChatService(repository, capturingProvider, config, false, Runnable::run);
+        ChatSession session = repository.createSession("Web Search Test", "openrouter/free");
+
+        assertFalse(service.isWebSearchEnabled(), "Web search must default to false");
+
+        CountDownLatch firstLatch = new CountDownLatch(1);
+        service.sendMessageStreaming(
+                session,
+                "openrouter/free",
+                "First question",
+                null,
+                null,
+                assistantMsg -> firstLatch.countDown(),
+                err -> firstLatch.countDown());
+        assertTrue(firstLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "First streaming call timed out");
+        assertNotNull(capturedRequest.get());
+        assertFalse(capturedRequest.get().isWebSearch(), "ChatRequest.isWebSearch must be false when disabled");
+
+        service.setWebSearchEnabled(true);
+        assertTrue(service.isWebSearchEnabled(), "Web search must be true after setWebSearchEnabled(true)");
+        assertTrue(service.getConfig().isWebSearchEnabled(), "Underlying AppConfig must reflect web search state");
+
+        CountDownLatch secondLatch = new CountDownLatch(1);
+        service.sendMessageStreaming(
+                session,
+                "openrouter/free",
+                "Second question",
+                null,
+                null,
+                assistantMsg -> secondLatch.countDown(),
+                err -> secondLatch.countDown());
+        assertTrue(secondLatch.await(AWAIT_SECONDS, TimeUnit.SECONDS), "Second streaming call timed out");
+        assertNotNull(capturedRequest.get());
+        assertTrue(capturedRequest.get().isWebSearch(), "ChatRequest.isWebSearch must be true when enabled");
+    }
+
+    /**
      * Lightweight thread-safe in-memory stub of {@link ChatRepository} for unit tests
      * without connecting to a real MySQL server.
      */
