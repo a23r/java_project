@@ -289,6 +289,16 @@ openrouter.api.key=sk-or-v1-your-key-here
 mvn clean javafx:run
 ```
 
+#### Quick-Launch Scripts (Cross-Platform)
+| Platform | Script | How to Run |
+| :--- | :--- | :--- |
+| **Windows (CMD / Explorer)** | [`run.bat`](run.bat) | Double-click `run.bat` or run `run.bat` in CMD |
+| **Windows (PowerShell)** | [`run.ps1`](run.ps1) | `.\run.ps1` *(works in PowerShell 5.1+ and `pwsh`)* |
+| **Linux / macOS (Terminal)** | [`run.sh`](run.sh) | `chmod +x run.sh run.command` (once), then `./run.sh` |
+| **macOS (Finder)** | [`run.command`](run.command) | Double-click `run.command` after `chmod +x run.sh run.command` |
+
+All scripts automatically detect `mvnw`, `mvn` on `PATH`, `MAVEN_HOME`/`M2_HOME`, Homebrew (macOS), and IntelliJ IDEA's bundled Maven.
+
 ---
 
 ## 7. Team Members & Division of Work
