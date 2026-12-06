@@ -28,15 +28,15 @@
     -app-text-secondary: #5E626B;
     -app-text-muted: #8A8F98;
 
-    /* Linear lavender-blue (#5E6AD2) — single chromatic accent for primary CTA */
-    -app-cta-bg: #5E6AD2;
-    -app-cta-hover: #4F5BC4;
-    -app-cta-pressed: #434EB3;
+    /* Monochrome ink CTA on Light theme */
+    -app-cta-bg: #0F1011;
+    -app-cta-hover: #23252A;
+    -app-cta-pressed: #34343A;
     -app-cta-text: #FFFFFF;
 
-    /* Linear primary accent */
-    -app-accent: #5E6AD2;
-    -app-accent-soft: rgba(94, 106, 210, 0.11);
+    /* Monochrome accent */
+    -app-accent: #0F1011;
+    -app-accent-soft: rgba(15, 16, 17, 0.09);
 
     /* Semantic statuses */
     -app-success: #27A644;
@@ -77,15 +77,15 @@
     -app-text-secondary: #8A8F98;
     -app-text-muted: #62666D;
 
-    /* Linear lavender-blue (#5E6AD2) — single chromatic accent for primary CTA */
-    -app-cta-bg: #5E6AD2;
-    -app-cta-hover: #6E7AE2;
-    -app-cta-pressed: #525DC2;
-    -app-cta-text: #FFFFFF;
+    /* Monochrome white CTA on Dark theme */
+    -app-cta-bg: #FFFFFF;
+    -app-cta-hover: #E6E8EC;
+    -app-cta-pressed: #D1D5DC;
+    -app-cta-text: #0F1011;
 
-    /* Linear primary-hover lavender for dark-surface readability */
-    -app-accent: #828FFF;
-    -app-accent-soft: rgba(94, 106, 210, 0.16);
+    /* Monochrome accent */
+    -app-accent: #F7F8F8;
+    -app-accent-soft: rgba(247, 248, 248, 0.12);
 
     /* Semantic statuses */
     -app-success: #27A644;
@@ -929,23 +929,110 @@
 }
 
 /* ============================================================================
- * Empty State (Calm, centered, zero hype)
+ * Empty State (Centered Composer + Quiet Desktop Dev Quick-Start)
  * ============================================================================ */
 
+.chat-center-stack {
+    -fx-background-color: transparent;
+}
+
+.empty-state-wrapper {
+    -fx-background-color: transparent;
+    -fx-padding: 0 24 44 24;
+}
+
 .empty-state {
-    -fx-padding: 92 24 24 24;
-    -fx-spacing: 10;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.empty-brand-mark .icon-svg {
+    -fx-stroke: -app-text-primary;
 }
 
 .empty-state-title {
-    -fx-font-size: 20px;
-    -fx-font-weight: 600;
+    -fx-font-size: 26px;
+    -fx-font-weight: 500;
     -fx-text-fill: -app-text-primary;
 }
 
 .empty-state-subtitle {
     -fx-font-size: 13.5px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.empty-composer-slot {
+    -fx-background-color: transparent;
+}
+
+.empty-quickstart {
+    -fx-padding: 4 6 0 6;
+}
+
+.empty-section-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-muted;
+    -fx-padding: 0 8 5 8;
+}
+
+.empty-prompt-row {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 7 10 7 8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.empty-prompt-row:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.empty-prompt-row:pressed {
+    -fx-background-color: -app-surface-active;
+}
+
+.empty-prompt-text {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 400;
     -fx-text-fill: -app-text-secondary;
+}
+
+.empty-prompt-row:hover .empty-prompt-text {
+    -fx-text-fill: -app-text-primary;
+}
+
+.empty-prompt-row .icon-svg {
+    -fx-stroke: -app-text-muted;
+}
+
+.empty-prompt-row:hover .icon-svg {
+    -fx-stroke: -app-text-primary;
+}
+
+.empty-shortcuts-col {
+    -fx-background-color: transparent;
+}
+
+.empty-shortcut-row {
+    -fx-padding: 6 8 6 8;
+}
+
+.empty-shortcut-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.empty-kbd {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -app-text-muted;
+    -fx-background-color: -app-subtle-fill;
+    -fx-background-radius: 6;
+    -fx-padding: 2 7 2 7;
 }
 
 /* ============================================================================
@@ -966,9 +1053,10 @@
     -fx-background-color: -app-surface;
     -fx-border-color: -app-border;
     -fx-border-width: 1;
-    -fx-background-radius: 20;
-    -fx-border-radius: 20;
-    -fx-padding: 10 10 8 16;
+    /* Concentric with 32px circular send-button (R_inner=16 + border=1 + padding=7 = 24) */
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-padding: 10 7 7 16;
     -fx-spacing: 4;
 }
 
@@ -1008,14 +1096,14 @@
     -fx-background-color: transparent;
 }
 
-/* Soft squircle accent Send button (replaces ChatGPT white circle) */
+/* Circular Send button concentric with composer-box outer corner (R=16 + 1 + 7 = 24) */
 .send-button {
     -fx-background-color: -app-cta-bg;
     -fx-border-color: transparent;
     -fx-border-width: 0;
     -fx-text-fill: -app-cta-text;
-    -fx-background-radius: 11;
-    -fx-border-radius: 11;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
     -fx-min-width: 32;
     -fx-pref-width: 32;
     -fx-max-width: 32;
@@ -1120,6 +1208,50 @@
 .settings-footer {
     -fx-padding: 8 0 0 0;
     -fx-border-width: 0;
+}
+
+/* Analytics search result rows (split-header: role left, date + tokens right) */
+.analytics-results-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-padding: 4 8 4 8;
+    -fx-cursor: default;
+}
+
+.analytics-results-list .list-cell:filled:hover {
+    -fx-background-color: -app-surface-hover;
+}
+
+.analytics-results-list .list-cell:filled:selected,
+.analytics-results-list .list-cell:filled:selected:focused {
+    -fx-background-color: -app-surface-active;
+}
+
+.analytics-result-role {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.analytics-result-role-user {
+    -fx-text-fill: -app-text-primary;
+}
+
+.analytics-result-time {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 400;
+    -fx-text-fill: -app-text-muted;
+}
+
+.analytics-result-tokens {
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 11px;
+    -fx-text-fill: -app-text-muted;
+}
+
+.analytics-result-content {
+    -fx-font-size: 13px;
+    -fx-text-fill: -app-text-primary;
 }
 
 /* Segmented theme toggle (concentric pill: 26px inner r=13 + 3px pad = 32px outer r=16) */

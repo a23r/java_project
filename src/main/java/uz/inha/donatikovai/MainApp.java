@@ -15,6 +15,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -40,6 +41,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -47,6 +49,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -96,8 +99,10 @@ public class MainApp extends Application {
     /** Путь к таблице стилей Роли 4 внутри classpath ({@code src/main/resources/css/styles.css}). */
     private static final String STYLESHEET_PATH = "/css/styles.css";
 
-    /** Формат времени для отображения сообщений в окне аналитики и поиска (Stats). */
-    private static final DateTimeFormatter STATS_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    /** Форматы времени для отображения сообщений в окне аналитики и поиска (Stats). */
+    private static final DateTimeFormatter STATS_TIME_ONLY = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
+    private static final DateTimeFormatter STATS_MONTH_DAY_TIME = DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.ENGLISH);
+    private static final DateTimeFormatter STATS_FULL_DATE_TIME = DateTimeFormatter.ofPattern("MMM d, yyyy, HH:mm", Locale.ENGLISH);
 
     /**
      * Главный метод жизненного цикла JavaFX, вызываемый платформой на потоке
@@ -410,7 +415,7 @@ public class MainApp extends Application {
 
         // Список найденных сообщений ListView<ChatMessage> с аккуратной кастомной ячейкой.
         ListView<ChatMessage> resultsListView = new ListView<>();
-        resultsListView.getStyleClass().add("sidebar-list");
+        resultsListView.getStyleClass().addAll("sidebar-list", "analytics-results-list");
         resultsListView.setPrefHeight(210);
         VBox.setVgrow(resultsListView, Priority.ALWAYS);
 
@@ -420,17 +425,29 @@ public class MainApp extends Application {
         emptySearchPlaceholder.getStyleClass().add("field-hint");
         resultsListView.setPlaceholder(emptySearchPlaceholder);
 
-        // Фабрика ячеек отображает роль, время, токены и полный текст найденного сообщения с переносом строк.
+        // Фабрика ячеек: разнесённый заголовок (кто слева, дата и токены справа) + текст сообщения ниже.
         resultsListView.setCellFactory(listView -> new ListCell<>() {
-            private final Label meta = new Label();
+            private final Label roleLabel = new Label();
+            private final Region headerSpacer = new Region();
+            private final Label timeLabel = new Label();
+            private final Label tokensLabel = new Label();
+            private final HBox headerRow = new HBox(12, roleLabel, headerSpacer, timeLabel, tokensLabel);
             private final Label content = new Label();
-            private final VBox box = new VBox(3, meta, content);
+            private final VBox box = new VBox(4, headerRow, content);
 
             {
-                meta.getStyleClass().add("message-meta");
-                content.getStyleClass().add("message-content");
+                roleLabel.getStyleClass().add("analytics-result-role");
+                timeLabel.getStyleClass().add("analytics-result-time");
+                tokensLabel.getStyleClass().add("analytics-result-tokens");
+                HBox.setHgrow(headerSpacer, Priority.ALWAYS);
+                headerRow.setAlignment(Pos.BASELINE_LEFT);
+
+                content.getStyleClass().add("analytics-result-content");
                 content.setWrapText(true);
-                box.setPadding(new Insets(4, 6, 4, 6));
+                content.maxWidthProperty().bind(listView.widthProperty().subtract(42));
+
+                box.setPadding(new Insets(5, 4, 5, 4));
+                box.prefWidthProperty().bind(listView.widthProperty().subtract(32));
             }
 
             @Override
@@ -440,12 +457,21 @@ public class MainApp extends Application {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    String role = item.getRole() != null ? item.getRole().toUpperCase() : "UNKNOWN";
-                    String time = item.getCreatedAt() != null ? STATS_TIME_FORMATTER.format(item.getCreatedAt()) : "";
-                    meta.setText(role + (time.isEmpty() ? "" : " · " + time) + " · " + item.getTokens() + " tok");
+                    String rawRole = item.getRole() != null ? item.getRole().trim().toLowerCase(Locale.ROOT) : "";
+                    roleLabel.setText(formatStatsRole(rawRole));
+                    roleLabel.getStyleClass().remove("analytics-result-role-user");
+                    if ("user".equals(rawRole)) {
+                        roleLabel.getStyleClass().add("analytics-result-role-user");
+                    }
+
+                    String formattedTime = formatStatsTimestamp(item.getCreatedAt());
+                    timeLabel.setText(formattedTime);
+                    timeLabel.setVisible(!formattedTime.isEmpty());
+                    timeLabel.setManaged(!formattedTime.isEmpty());
+
+                    tokensLabel.setText(item.getTokens() + " tok");
                     content.setText(item.getContent() != null ? item.getContent() : "");
-                    // Ограничиваем максимальную ширину текста шириной списка, чтобы wrapText переносил длинные ответы.
-                    content.maxWidthProperty().bind(listView.widthProperty().subtract(42));
+
                     setText(null);
                     setGraphic(box);
                 }
@@ -484,6 +510,41 @@ public class MainApp extends Application {
         applyStylesheet(statsScene);
         statsStage.setScene(statsScene);
         statsStage.showAndWait();
+    }
+
+    /**
+     * Форматирует роль сообщения в человекочитаемую подпись для списка поиска в аналитике.
+     */
+    private static String formatStatsRole(String normalizedRole) {
+        return switch (normalizedRole) {
+            case "user" -> "You";
+            case "assistant" -> "Assistant";
+            case "system" -> "System";
+            default -> normalizedRole.isEmpty()
+                    ? "Unknown"
+                    : Character.toUpperCase(normalizedRole.charAt(0)) + normalizedRole.substring(1);
+        };
+    }
+
+    /**
+     * Форматирует дату и время сообщения в компактный человекочитаемый вид без сырого ISO.
+     */
+    private static String formatStatsTimestamp(LocalDateTime createdAt) {
+        if (createdAt == null) {
+            return "";
+        }
+        LocalDate messageDate = createdAt.toLocalDate();
+        LocalDate today = LocalDate.now();
+        if (messageDate.equals(today)) {
+            return "Today, " + STATS_TIME_ONLY.format(createdAt);
+        }
+        if (messageDate.equals(today.minusDays(1))) {
+            return "Yesterday, " + STATS_TIME_ONLY.format(createdAt);
+        }
+        if (messageDate.getYear() == today.getYear()) {
+            return STATS_MONTH_DAY_TIME.format(createdAt);
+        }
+        return STATS_FULL_DATE_TIME.format(createdAt);
     }
 
     /**
