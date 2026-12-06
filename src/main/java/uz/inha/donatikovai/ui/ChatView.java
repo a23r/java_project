@@ -24,6 +24,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
 import javafx.util.StringConverter;
 import uz.inha.donatikovai.exception.ApiAuthException;
 import uz.inha.donatikovai.exception.ApiTimeoutException;
@@ -45,6 +47,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Главный экран чата DonatikovAI, построенный на контейнере JavaFX {@link BorderPane}.
@@ -130,7 +134,8 @@ public class ChatView extends BorderPane {
     private boolean streaming;
     private boolean suppressSelectionListener;
     private HBox activeStreamingRow;
-    private Label activeStreamingBodyLabel;
+    private VBox activeStreamingContentBox;
+    private StringBuilder activeStreamingBuffer;
     private Label activeStreamingMetaLabel;
     private boolean activeStreamingHasTokens;
 
@@ -858,22 +863,23 @@ public class ChatView extends BorderPane {
                 },
                 // Колбэк 2: пришёл очередной токен (кусочек текста) из SSE-потока или MockProvider.
                 token -> {
-                    if (activeStreamingBodyLabel == null) {
+                    if (activeStreamingContentBox == null) {
                         createActiveStreamingBubble();
                     }
                     if (!activeStreamingHasTokens) {
-                        activeStreamingBodyLabel.setText(token);
+                        activeStreamingBuffer.setLength(0);
                         activeStreamingHasTokens = true;
-                    } else {
-                        activeStreamingBodyLabel.setText(activeStreamingBodyLabel.getText() + token);
                     }
+                    activeStreamingBuffer.append(token);
+                    // Перерисовываем Markdown-контейнер ответа по мере поступления токенов.
+                    renderMarkdownInto(activeStreamingContentBox, activeStreamingBuffer.toString());
                     scrollToBottom();
                 },
                 // Колбэк 3: стриминг завершён и полный ответ ассистента сохранён в БД.
                 savedAssistantMessage -> {
                     currentMessages.add(savedAssistantMessage);
-                    if (activeStreamingBodyLabel != null) {
-                        activeStreamingBodyLabel.setText(savedAssistantMessage.getContent());
+                    if (activeStreamingContentBox != null) {
+                        renderMarkdownInto(activeStreamingContentBox, savedAssistantMessage.getContent());
                     }
                     if (activeStreamingMetaLabel != null) {
                         activeStreamingMetaLabel.setText(formatMessageMeta(savedAssistantMessage));
@@ -938,15 +944,20 @@ public class ChatView extends BorderPane {
         Label metaLabel = new Label(formatMessageMeta(message));
         metaLabel.getStyleClass().add("message-meta");
 
-        // Основной текст сообщения; класс .message-content из styles.css задаёт кегль и межстрочный интервал,
-        // а цвет текста автоматически подбирается селекторами .user-bubble .label / .assistant-bubble .label.
-        Label bodyLabel = new Label(message.getContent() != null ? message.getContent() : "");
-        bodyLabel.setWrapText(true);
-        bodyLabel.getStyleClass().addAll("message-content", "message-text");
-
-        // Визуальный пузырь iMessage-стиля: классы .message-bubble + .user-bubble / .assistant-bubble из styles.css
-        // задают фон (-app-bubble-user-bg / -app-bubble-assistant-bg), скруглённые углы и мягкую тень.
-        VBox bubble = new VBox(5, metaLabel, bodyLabel);
+        // Визуальный пузырь iMessage-стиля: для пользователя показываем обычный Label,
+        // а для ответов ассистента — VBox с отрендеренным Markdown (заголовки, списки, код, жирный/курсив).
+        VBox bubble;
+        if (isUser) {
+            Label bodyLabel = new Label(message.getContent() != null ? message.getContent() : "");
+            bodyLabel.setWrapText(true);
+            bodyLabel.getStyleClass().addAll("message-content", "message-text");
+            bubble = new VBox(5, metaLabel, bodyLabel);
+        } else {
+            VBox markdownBox = new VBox(6);
+            markdownBox.getStyleClass().add("markdown-body");
+            renderMarkdownInto(markdownBox, message.getContent() != null ? message.getContent() : "");
+            bubble = new VBox(6, metaLabel, markdownBox);
+        }
         bubble.setMaxWidth(640);
         bubble.getStyleClass().addAll("message-bubble", isUser ? "user-bubble" : "assistant-bubble");
 
@@ -958,20 +969,24 @@ public class ChatView extends BorderPane {
 
     /**
      * Создаёт временный пузырь ассистента с текстом {@code "..."}, в который по мере поступления
-     * токенов дописывается потоковый ответ LLM.
+     * токенов дописывается и форматируется в Markdown потоковый ответ LLM.
      */
     private void createActiveStreamingBubble() {
         // Заголовок потокового пузыря; оформляется классом .message-meta из styles.css (Роль 4).
         activeStreamingMetaLabel = new Label("DonatikovAI · streaming...");
         activeStreamingMetaLabel.getStyleClass().add("message-meta");
 
-        // Текст ответа, в который колбэк onToken дописывает токены; оформляется классом .message-content из styles.css.
-        activeStreamingBodyLabel = new Label("...");
-        activeStreamingBodyLabel.setWrapText(true);
-        activeStreamingBodyLabel.getStyleClass().addAll("message-content", "message-text");
+        // Контейнер Markdown-блоков ответа, куда колбэк onToken дописывает и рендерит токены.
+        activeStreamingContentBox = new VBox(6);
+        activeStreamingContentBox.getStyleClass().add("markdown-body");
+        activeStreamingBuffer = new StringBuilder();
 
-        // Контейнер пузыря ассистента: стилизация полностью делегируется .message-bubble и .assistant-bubble из styles.css.
-        VBox bubble = new VBox(5, activeStreamingMetaLabel, activeStreamingBodyLabel);
+        Label placeholder = new Label("...");
+        placeholder.getStyleClass().addAll("message-content", "message-text");
+        activeStreamingContentBox.getChildren().add(placeholder);
+
+        // Контейнер пузыря ассистента: стилизация делегируется .message-bubble и .assistant-bubble из styles.css.
+        VBox bubble = new VBox(6, activeStreamingMetaLabel, activeStreamingContentBox);
         bubble.setMaxWidth(640);
         bubble.getStyleClass().addAll("message-bubble", "assistant-bubble");
 
@@ -988,9 +1003,327 @@ public class ChatView extends BorderPane {
      */
     private void clearActiveStreamingReferences() {
         activeStreamingRow = null;
-        activeStreamingBodyLabel = null;
+        activeStreamingContentBox = null;
+        activeStreamingBuffer = null;
         activeStreamingMetaLabel = null;
         activeStreamingHasTokens = false;
+    }
+
+    // =========================================================================
+    // ВСТРОЕННЫЙ MARKDOWN-РЕНДЕРЕР ДЛЯ ОТВЕТОВ АССИСТЕНТА (PURE JAVAFX)
+    // =========================================================================
+
+    /** Регулярное выражение для встроенного (inline) Markdown: `code`, ***bold+italic***, **bold**, *italic*, [text](url). */
+    private static final Pattern INLINE_MARKDOWN_PATTERN = Pattern.compile(
+            "`([^`]+)`|\\*\\*\\*(.+?)\\*\\*\\*|\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(?!\\s)(.+?)(?<!\\s)\\*|\\[([^\\]]+)]\\(([^)]+)\\)"
+    );
+
+    /** Регулярное выражение для нумерованных пунктов списка (например, {@code 1. Пункт}). */
+    private static final Pattern ORDERED_LIST_PATTERN = Pattern.compile("^\\s*(\\d+\\.)\\s+(.*)$");
+
+    /**
+     * Разбирает Markdown-текст ответа LLM и наполняет контейнер {@link VBox} нативными узлами JavaFX:
+     * блоками кода ({@code ```...```}), заголовками ({@code #..####}), цитатами ({@code >}),
+     * маркированными/нумерованными списками и абзацами {@link TextFlow} с поддержкой
+     * жирного, курсива, inline-кода и ссылок.
+     *
+     * @param target   целевой контейнер внутри пузыря ассистента
+     * @param markdown исходный Markdown-текст ответа
+     */
+    private void renderMarkdownInto(VBox target, String markdown) {
+        target.getChildren().clear();
+        if (markdown == null || markdown.isEmpty()) {
+            return;
+        }
+
+        // Нормализуем переносы строк, чтобы одинаково обрабатывать ответы с \r\n и \n.
+        String[] lines = markdown.replace("\r\n", "\n").split("\n", -1);
+        StringBuilder paragraphBuffer = new StringBuilder();
+        boolean inCodeBlock = false;
+        String codeLanguage = "";
+        StringBuilder codeBuffer = new StringBuilder();
+
+        for (String line : lines) {
+            String trimmed = line.trim();
+
+            // Открытие или закрытие fenced code block (```lang ... ```).
+            if (trimmed.startsWith("```")) {
+                if (inCodeBlock) {
+                    target.getChildren().add(createMarkdownCodeBlock(codeLanguage, codeBuffer.toString()));
+                    codeBuffer.setLength(0);
+                    codeLanguage = "";
+                    inCodeBlock = false;
+                } else {
+                    flushMarkdownParagraph(target, paragraphBuffer);
+                    inCodeBlock = true;
+                    codeLanguage = trimmed.substring(3).trim();
+                }
+                continue;
+            }
+
+            if (inCodeBlock) {
+                if (codeBuffer.length() > 0) {
+                    codeBuffer.append('\n');
+                }
+                codeBuffer.append(line);
+                continue;
+            }
+
+            // Пустая строка завершает текущий абзац.
+            if (trimmed.isEmpty()) {
+                flushMarkdownParagraph(target, paragraphBuffer);
+                continue;
+            }
+
+            // Горизонтальный разделитель (---, ***, ___).
+            if (trimmed.equals("---") || trimmed.equals("***") || trimmed.equals("___")) {
+                flushMarkdownParagraph(target, paragraphBuffer);
+                Region divider = new Region();
+                divider.setPrefHeight(1);
+                divider.setMaxWidth(Double.MAX_VALUE);
+                divider.setStyle("-fx-background-color: " + (isDarkTheme() ? "#38383a" : "#d1d1d6") + ";");
+                target.getChildren().add(divider);
+                continue;
+            }
+
+            // Заголовки Markdown (# .. ####).
+            if (trimmed.startsWith("#")) {
+                int hashes = 0;
+                while (hashes < trimmed.length() && trimmed.charAt(hashes) == '#' && hashes < 4) {
+                    hashes++;
+                }
+                if (hashes > 0 && hashes < trimmed.length() && trimmed.charAt(hashes) == ' ') {
+                    flushMarkdownParagraph(target, paragraphBuffer);
+                    String headingText = trimmed.substring(hashes + 1).trim();
+                    double headingSize = switch (hashes) {
+                        case 1 -> 18.0;
+                        case 2 -> 16.0;
+                        case 3 -> 14.5;
+                        default -> 13.5;
+                    };
+                    TextFlow headingFlow = buildInlineMarkdownFlow(headingText, headingSize, true);
+                    VBox.setMargin(headingFlow, new Insets(4, 0, 1, 0));
+                    target.getChildren().add(headingFlow);
+                    continue;
+                }
+            }
+
+            // Цитата (> текст).
+            if (trimmed.startsWith(">")) {
+                flushMarkdownParagraph(target, paragraphBuffer);
+                String quoteText = trimmed.substring(1).trim();
+                TextFlow quoteFlow = buildInlineMarkdownFlow(quoteText, 13.5, false);
+                VBox quoteBox = new VBox(quoteFlow);
+                quoteBox.setStyle(
+                        "-fx-border-color: #3b82f6; "
+                                + "-fx-border-width: 0 0 0 3; "
+                                + "-fx-padding: 2 0 2 10;"
+                );
+                target.getChildren().add(quoteBox);
+                continue;
+            }
+
+            // Маркированный список (- , * , • ).
+            if (trimmed.startsWith("- ") || trimmed.startsWith("* ") || trimmed.startsWith("• ")) {
+                flushMarkdownParagraph(target, paragraphBuffer);
+                target.getChildren().add(createMarkdownListItem("•", trimmed.substring(2).trim()));
+                continue;
+            }
+
+            // Нумерованный список (1. , 2. , ...).
+            Matcher orderedMatcher = ORDERED_LIST_PATTERN.matcher(line);
+            if (orderedMatcher.matches()) {
+                flushMarkdownParagraph(target, paragraphBuffer);
+                target.getChildren().add(createMarkdownListItem(orderedMatcher.group(1), orderedMatcher.group(2).trim()));
+                continue;
+            }
+
+            // Обычная строка текста: накапливаем в буфер абзаца.
+            if (paragraphBuffer.length() > 0) {
+                paragraphBuffer.append('\n');
+            }
+            paragraphBuffer.append(line);
+        }
+
+        // Если во время стриминга блок кода ещё не закрылся ``` — всё равно красиво его отображаем.
+        if (inCodeBlock) {
+            target.getChildren().add(createMarkdownCodeBlock(codeLanguage, codeBuffer.toString()));
+        } else {
+            flushMarkdownParagraph(target, paragraphBuffer);
+        }
+    }
+
+    /**
+     * Сбрасывает накопленный буфер обычного абзаца в {@link TextFlow} и очищает буфер.
+     */
+    private void flushMarkdownParagraph(VBox target, StringBuilder paragraphBuffer) {
+        if (paragraphBuffer.length() == 0) {
+            return;
+        }
+        target.getChildren().add(buildInlineMarkdownFlow(paragraphBuffer.toString(), 14.0, false));
+        paragraphBuffer.setLength(0);
+    }
+
+    /**
+     * Создаёт элемент маркированного или нумерованного списка (маркер слева + переносимый {@link TextFlow}).
+     */
+    private HBox createMarkdownListItem(String marker, String content) {
+        Label markerLabel = new Label(marker);
+        markerLabel.setStyle(
+                "-fx-font-weight: bold; "
+                        + "-fx-font-size: 13.5px; "
+                        + "-fx-text-fill: " + (isDarkTheme() ? "#93c5fd" : "#007aff") + ";"
+        );
+        markerLabel.setMinWidth(Region.USE_PREF_SIZE);
+
+        TextFlow contentFlow = buildInlineMarkdownFlow(content, 14.0, false);
+        HBox.setHgrow(contentFlow, Priority.ALWAYS);
+
+        HBox row = new HBox(8, markerLabel, contentFlow);
+        row.setAlignment(Pos.TOP_LEFT);
+        row.setPadding(new Insets(0, 0, 0, 6));
+        return row;
+    }
+
+    /**
+     * Создаёт стилизованный блок кода для fenced-секции {@code ```lang ... ```}.
+     */
+    private VBox createMarkdownCodeBlock(String language, String code) {
+        VBox codeBox = new VBox(4);
+        boolean dark = isDarkTheme();
+        codeBox.setStyle(
+                "-fx-background-color: " + (dark ? "#11161f" : "#f1f5f9") + "; "
+                        + "-fx-border-color: " + (dark ? "#334155" : "#cbd5e1") + "; "
+                        + "-fx-border-radius: 8; "
+                        + "-fx-background-radius: 8; "
+                        + "-fx-padding: 8 10 8 10;"
+        );
+
+        if (language != null && !language.isBlank()) {
+            Label langLabel = new Label(language.toLowerCase());
+            langLabel.setStyle(
+                    "-fx-font-size: 11px; "
+                            + "-fx-font-weight: bold; "
+                            + "-fx-text-fill: " + (dark ? "#94a3b8" : "#64748b") + ";"
+            );
+            codeBox.getChildren().add(langLabel);
+        }
+
+        Label codeLabel = new Label(code != null ? code : "");
+        codeLabel.setWrapText(true);
+        codeLabel.setStyle(
+                "-fx-font-family: 'JetBrains Mono', 'Fira Code', 'Monospaced', monospace; "
+                        + "-fx-font-size: 12.5px; "
+                        + "-fx-text-fill: " + (dark ? "#e2e8f0" : "#0f172a") + ";"
+        );
+        codeBox.getChildren().add(codeLabel);
+        return codeBox;
+    }
+
+    /**
+     * Строит JavaFX {@link TextFlow} с разбором встроенного Markdown:
+     * {@code `inline code`}, {@code ***bold italic***}, {@code **bold**}, {@code *italic*} и {@code [label](url)}.
+     */
+    private TextFlow buildInlineMarkdownFlow(String text, double fontSize, boolean boldAll) {
+        TextFlow flow = new TextFlow();
+        flow.setLineSpacing(2.5);
+
+        boolean dark = isDarkTheme();
+        String baseColor = dark ? "#f5f5f7" : "#1c1c1e";
+        String codeColor = dark ? "#93c5fd" : "#1d4ed8";
+        String linkColor = dark ? "#60a5fa" : "#2563eb";
+
+        Matcher matcher = INLINE_MARKDOWN_PATTERN.matcher(text);
+        int lastEnd = 0;
+
+        while (matcher.find()) {
+            if (matcher.start() > lastEnd) {
+                flow.getChildren().add(createStyledText(
+                        text.substring(lastEnd, matcher.start()),
+                        fontSize,
+                        baseColor,
+                        boldAll,
+                        false,
+                        false,
+                        false
+                ));
+            }
+
+            if (matcher.group(1) != null) {
+                // `inline code`
+                flow.getChildren().add(createStyledText(
+                        matcher.group(1),
+                        Math.max(12.5, fontSize - 1.0),
+                        codeColor,
+                        boldAll,
+                        false,
+                        true,
+                        false
+                ));
+            } else if (matcher.group(2) != null) {
+                // ***bold italic***
+                flow.getChildren().add(createStyledText(
+                        matcher.group(2), fontSize, baseColor, true, true, false, false
+                ));
+            } else if (matcher.group(3) != null || matcher.group(4) != null) {
+                // **bold** или __bold__
+                String boldText = matcher.group(3) != null ? matcher.group(3) : matcher.group(4);
+                flow.getChildren().add(createStyledText(
+                        boldText, fontSize, baseColor, true, false, false, false
+                ));
+            } else if (matcher.group(5) != null) {
+                // *italic*
+                flow.getChildren().add(createStyledText(
+                        matcher.group(5), fontSize, baseColor, boldAll, true, false, false
+                ));
+            } else if (matcher.group(6) != null) {
+                // [label](url)
+                flow.getChildren().add(createStyledText(
+                        matcher.group(6), fontSize, linkColor, boldAll, false, false, true
+                ));
+            }
+
+            lastEnd = matcher.end();
+        }
+
+        if (lastEnd < text.length()) {
+            flow.getChildren().add(createStyledText(
+                    text.substring(lastEnd), fontSize, baseColor, boldAll, false, false, false
+            ));
+        }
+
+        return flow;
+    }
+
+    /**
+     * Создаёт отдельный узел {@link Text} с нужным стилем шрифта для {@link TextFlow}.
+     */
+    private static Text createStyledText(
+            String content,
+            double fontSize,
+            String fillHex,
+            boolean bold,
+            boolean italic,
+            boolean monospace,
+            boolean underline) {
+        Text t = new Text(content);
+        StringBuilder style = new StringBuilder();
+        style.append("-fx-fill: ").append(fillHex).append("; ");
+        style.append("-fx-font-size: ").append(fontSize).append("px; ");
+        if (bold) {
+            style.append("-fx-font-weight: bold; ");
+        }
+        if (italic) {
+            style.append("-fx-font-style: italic; ");
+        }
+        if (monospace) {
+            style.append("-fx-font-family: 'JetBrains Mono', 'Fira Code', 'Monospaced', monospace; ");
+        }
+        if (underline) {
+            style.append("-fx-underline: true; ");
+        }
+        t.setStyle(style.toString());
+        return t;
     }
 
     /**
