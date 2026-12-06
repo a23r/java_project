@@ -75,166 +75,37 @@ src/main/java/uz/inha/donatikovai/
 │   ├── ChatExporter.java          # Exporter interface
 │   ├── MarkdownExporter.java      # java.nio.file .md export
 │   └── ConfigService.java         # Local properties persistence
-├── exception/                     # Custom checked/unchecked exception hierarchy
+├── exception/                     # Custom checked exception hierarchy
 │   ├── DonatikovException.java
 │   ├── ApiAuthException.java
 │   ├── InsufficientCreditsException.java
+│   ├── ApiTimeoutException.java
 │   ├── RateLimitException.java
+│   ├── UpstreamProviderException.java
 │   └── DatabaseException.java
-└── ui/                            # JavaFX views & controllers
+└── ui/                            # JavaFX views, icons & controllers
     ├── ChatView.java              # BorderPane: sidebar + message list + input bar
-    └── SettingsDialog.java        # API key, model, system prompt, temperature
+    ├── SettingsDialog.java        # API key, model, system prompt, temperature
+    └── Icons.java                 # Vector icons & bundled Geist/JetBrains Mono fonts
 ```
 
-### UML Class Diagram
+### UML Class Diagram (OMG UML 2.5)
 
-```mermaid
-classDiagram
-    direction TB
+![DonatikovAI — Formal UML 2.5 Class Diagram](docs/diagrams/uml-class-diagram.svg)
 
-    class LlmProvider {
-        <<interface>>
-        +sendMessage(ChatRequest req) ChatMessage
-        +streamMessage(ChatRequest req, StreamListener listener) void
-        +fetchModels() List~ModelInfo~
-        +validateKey(String apiKey) boolean
-    }
-
-    class StreamListener {
-        <<interface>>
-        +onToken(String token) void
-    }
-
-    class AbstractLlmProvider {
-        <<abstract>>
-        #validateRequest(ChatRequest req) void
-    }
-
-    class OpenRouterProvider {
-        -HttpClient httpClient
-        -Gson gson
-        -String apiKey
-        +sendMessage(ChatRequest req) ChatMessage
-        +streamMessage(ChatRequest req, StreamListener listener) void
-        +fetchModels() List~ModelInfo~
-        +validateKey(String apiKey) boolean
-    }
-
-    class MockProvider {
-        +sendMessage(ChatRequest req) ChatMessage
-        +streamMessage(ChatRequest req, StreamListener listener) void
-        +fetchModels() List~ModelInfo~
-        +validateKey(String apiKey) boolean
-    }
-
-    class ProviderFactory {
-        +create(boolean offlineMode, String apiKey) LlmProvider
-    }
-
-    class ChatRepository {
-        <<interface>>
-        +createSession(String title, String model) ChatSession
-        +findAllSessions() List~ChatSession~
-        +renameSession(int id, String newTitle) void
-        +deleteSession(int id) void
-        +saveMessage(ChatMessage msg) ChatMessage
-        +findMessagesBySession(int sessionId) List~ChatMessage~
-    }
-
-    class DatabaseManager {
-        -static DatabaseManager instance
-        -String url
-        -String user
-        -String password
-        -DatabaseManager()
-        +static getInstance() DatabaseManager
-        +getConnection() Connection
-    }
-
-    class MySqlChatRepository {
-        -DatabaseManager dbManager
-        +createSession(String title, String model) ChatSession
-        +findAllSessions() List~ChatSession~
-        +saveMessage(ChatMessage msg) ChatMessage
-        +findMessagesBySession(int sessionId) List~ChatMessage~
-    }
-
-    class ChatSession {
-        -int id
-        -String title
-        -String model
-        -LocalDateTime createdAt
-    }
-
-    class ChatMessage {
-        -int id
-        -int sessionId
-        -String role
-        -String content
-        -int tokens
-        -LocalDateTime createdAt
-    }
-
-    class ChatService {
-        -LlmProvider provider
-        -ChatRepository repository
-        +ask(int sessionId, String userPrompt) ChatMessage
-    }
-
-    class ChatAnalyticsService {
-        +searchMessages(List~ChatMessage~ msgs, String query) List~ChatMessage~
-        +countTotalTokens(List~ChatMessage~ msgs) int
-        +filterFreeModels(List~ModelInfo~ models) List~ModelInfo~
-    }
-
-    class ChatExporter {
-        <<interface>>
-        +export(ChatSession session, List~ChatMessage~ msgs, Path target) void
-    }
-
-    class MarkdownExporter {
-        +export(ChatSession session, List~ChatMessage~ msgs, Path target) void
-    }
-
-    LlmProvider <|.. AbstractLlmProvider
-    AbstractLlmProvider <|-- OpenRouterProvider
-    AbstractLlmProvider <|-- MockProvider
-    ProviderFactory ..> LlmProvider : creates
-    LlmProvider ..> StreamListener : notifies
-
-    ChatRepository <|.. MySqlChatRepository
-    MySqlChatRepository --> DatabaseManager : uses
-    ChatSession "1" *-- "0..*" ChatMessage : contains
-
-    ChatService --> LlmProvider : delegates
-    ChatService --> ChatRepository : persists
-    ChatExporter <|.. MarkdownExporter
-```
+*Full-resolution vector diagram: [`docs/diagrams/uml-class-diagram.svg`](docs/diagrams/uml-class-diagram.svg) — formal textbook notation with visibility markers (`+`, `−`, `#`), italic abstract classes/interfaces and abstract operations, underlined `static` members, package frames, and standard UML 2.5 relationship arrows (Generalization, Realization, Composition, Aggregation, Directed Association, Dependency, and Nested Class Containment).*
 
 ---
 
 ## 4. Database Schema (MySQL 8.0)
 
-```mermaid
-erDiagram
-    CHAT_SESSIONS ||--o{ MESSAGES : "contains"
-    CHAT_SESSIONS {
-        int id PK "AUTO_INCREMENT"
-        varchar title
-        varchar model
-        text system_prompt
-        double temperature
-        timestamp created_at
-    }
-    MESSAGES {
-        int id PK "AUTO_INCREMENT"
-        int session_id FK "ON DELETE CASCADE"
-        varchar role "system | user | assistant"
-        mediumtext content
-        int tokens
-        timestamp created_at
-    }
-```
+![DonatikovAI — Physical Database Schema (Crow's Foot ERD & Relational Schema)](docs/diagrams/db-schema.svg)
+
+*Full-resolution vector diagram: [`docs/diagrams/db-schema.svg`](docs/diagrams/db-schema.svg) — Crow's Foot (Information Engineering) ERD with `1 : 0..N` cardinality, underlined primary keys (`PK`), italicized foreign keys (`FK`), composite index `idx_messages_session_created (session_id, created_at)`, and `ON DELETE CASCADE` referential integrity (source DDL: [`src/main/resources/db/schema.sql`](src/main/resources/db/schema.sql)).*
+
+**Formal Relational Schema (3NF / BCNF):**
+- **chat_sessions**(<u>id</u>, title, model, system_prompt, temperature, created_at)
+- **messages**(<u>id</u>, *session_id* → `chat_sessions.id`, role, content, tokens, created_at)
 
 ---
 
