@@ -920,6 +920,23 @@
     -fx-fill: -app-text-primary;
 }
 
+.md-h5 {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-h6 {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-secondary;
+}
+
+.md-text-strike {
+    -fx-strikethrough: true;
+    -fx-fill: -app-text-secondary;
+}
+
 .md-inline-code {
     -fx-font-family: "JetBrains Mono";
     -fx-font-size: 12.5px;
@@ -929,6 +946,11 @@
 .md-link {
     -fx-fill: -app-accent;
     -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.md-link:hover {
+    -fx-opacity: 0.78;
 }
 
 .md-divider {
@@ -946,11 +968,80 @@
     -fx-padding: 10 16 10 16;
 }
 
+.md-list,
+.md-list-content {
+    -fx-background-color: transparent;
+}
+
 .md-list-marker {
     -fx-font-family: "JetBrains Mono";
     -fx-font-size: 13px;
     -fx-font-weight: 500;
     -fx-text-fill: -app-text-muted;
+}
+
+.md-task-box {
+    -fx-background-color: -app-input-bg;
+    -fx-border-color: -app-border-strong;
+    -fx-border-width: 1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.md-task-box-checked {
+    -fx-background-color: -app-cta-bg;
+    -fx-border-color: -app-cta-bg;
+}
+
+.md-task-box-checked .icon-svg {
+    -fx-stroke: -app-cta-text;
+}
+
+.md-table {
+    -fx-background-color: -app-bg;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 0;
+}
+
+.md-table-grid {
+    -fx-background-color: transparent;
+    -fx-hgap: 0;
+    -fx-vgap: 0;
+}
+
+.md-table-header-cell {
+    -fx-background-color: -app-code-header;
+    -fx-padding: 9 12 9 12;
+    -fx-border-color: -app-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.md-table-header-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-fill: -app-text-primary;
+}
+
+.md-table-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1 0 0 0;
+}
+
+.md-table-cell-first-row {
+    -fx-border-width: 0;
+}
+
+.md-table-row-alt {
+    -fx-background-color: -app-subtle-fill;
+}
+
+.md-table-cell-text {
+    -fx-font-size: 13px;
 }
 
 .md-code-block {
