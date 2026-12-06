@@ -78,6 +78,10 @@ public final class Icons {
         return strokeIcon("M12 19V5 M5 12l7-7 7 7", size, 2.0);
     }
 
+    public static Node arrowUpRight(double size) {
+        return strokeIcon("M7 17L17 7 M7 7h10v10", size, 1.6);
+    }
+
     public static Node copy(double size) {
         return strokeIcon("M9 9h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1", size);
     }

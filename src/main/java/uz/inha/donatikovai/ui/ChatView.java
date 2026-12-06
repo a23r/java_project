@@ -50,6 +50,7 @@ import uz.inha.donatikovai.model.ModelInfo;
 import uz.inha.donatikovai.service.ChatService;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -116,14 +117,20 @@ public class ChatView extends BorderPane {
     private ToggleButton modeToggleButton;
     private Region modeStatusDot;
 
-    // --- Chat stream controls ---
+    // --- Chat stream & empty state controls ---
     private ScrollPane chatScrollPane;
     private VBox messagesContainer;
+    private StackPane emptyStateWrapper;
+    private StackPane emptyComposerSlot;
+    private Label emptyGreetingLabel;
 
     // --- Composer controls ---
+    private StackPane bottomComposerDock;
+    private VBox composerColumn;
     private TextArea messageInput;
     private Button sendButton;
     private Label statusLabel;
+    private Label shortcutHintLabel;
 
     // --- Role 4 integration hooks ---
     private Runnable onExportHandler;
@@ -173,11 +180,13 @@ public class ChatView extends BorderPane {
         );
 
         sidebarPane = buildSidebar();
+        bottomComposerDock = buildComposerArea();
+
         BorderPane workspaceMain = new BorderPane();
         workspaceMain.getStyleClass().add("workspace-main");
         workspaceMain.setTop(buildChatHeader());
         workspaceMain.setCenter(buildCenterChatArea());
-        workspaceMain.setBottom(buildComposerArea());
+        workspaceMain.setBottom(bottomComposerDock);
 
         setLeft(sidebarPane);
         setCenter(workspaceMain);
@@ -524,12 +533,158 @@ public class ChatView extends BorderPane {
         chatScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         chatScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         chatScrollPane.getStyleClass().addAll("chat-scroll", "chat-scroll-pane");
-        VBox.setVgrow(chatScrollPane, Priority.ALWAYS);
+
+        emptyStateWrapper = buildEmptyStateArea();
+
+        StackPane centerStack = new StackPane(chatScrollPane, emptyStateWrapper);
+        centerStack.getStyleClass().add("chat-center-stack");
+        VBox.setVgrow(centerStack, Priority.ALWAYS);
 
         showEmptyMessagesPlaceholder();
 
-        centerWrapper.getChildren().add(chatScrollPane);
+        centerWrapper.getChildren().add(centerStack);
         return centerWrapper;
+    }
+
+    private StackPane buildEmptyStateArea() {
+        javafx.scene.Node brandGlyph = Icons.brandMark(24);
+        StackPane brandHolder = new StackPane(brandGlyph);
+        brandHolder.getStyleClass().add("empty-brand-mark");
+
+        emptyGreetingLabel = new Label(resolveGreeting());
+        emptyGreetingLabel.getStyleClass().add("empty-state-title");
+
+        Label subtitle = new Label("What are we working on?");
+        subtitle.setWrapText(true);
+        subtitle.getStyleClass().add("empty-state-subtitle");
+
+        VBox heroBox = new VBox(6, brandHolder, emptyGreetingLabel, subtitle);
+        heroBox.setAlignment(Pos.CENTER);
+        VBox.setMargin(brandHolder, new Insets(0, 0, 4, 0));
+
+        emptyComposerSlot = new StackPane();
+        emptyComposerSlot.setAlignment(Pos.CENTER);
+        emptyComposerSlot.setMaxWidth(760);
+        emptyComposerSlot.getStyleClass().add("empty-composer-slot");
+
+        // Left column: quiet single-line developer starter prompts
+        Label promptsHeading = new Label("Start with");
+        promptsHeading.getStyleClass().add("empty-section-label");
+
+        VBox promptsColumn = new VBox(
+                2,
+                promptsHeading,
+                createStarterPromptRow(
+                        "Review code for bugs and edge cases",
+                        "Review this code for bugs, edge cases, and readability:\n\n"
+                ),
+                createStarterPromptRow(
+                        "Explain a system design trade-off",
+                        "Compare the architecture trade-offs between "
+                ),
+                createStarterPromptRow(
+                        "Write an optimized SQL query",
+                        "Write a clean, indexed SQL query to "
+                ),
+                createStarterPromptRow(
+                        "Diagnose a stack trace step by step",
+                        "Help me diagnose this error and stack trace:\n\n"
+                )
+        );
+        promptsColumn.setFillWidth(true);
+        HBox.setHgrow(promptsColumn, Priority.ALWAYS);
+
+        // Right column: quiet desktop keyboard shortcuts
+        Label shortcutsHeading = new Label("Shortcuts");
+        shortcutsHeading.getStyleClass().add("empty-section-label");
+
+        VBox shortcutsColumn = new VBox(
+                2,
+                shortcutsHeading,
+                createShortcutRow("New chat", "Ctrl+N"),
+                createShortcutRow("Toggle sidebar", "Ctrl+B"),
+                createShortcutRow("Send message", "Enter"),
+                createShortcutRow("New line", "Shift+Enter")
+        );
+        shortcutsColumn.setFillWidth(true);
+        shortcutsColumn.setMinWidth(210);
+        shortcutsColumn.setPrefWidth(220);
+        shortcutsColumn.setMaxWidth(240);
+        shortcutsColumn.getStyleClass().add("empty-shortcuts-col");
+
+        HBox quickStartRow = new HBox(32, promptsColumn, shortcutsColumn);
+        quickStartRow.setAlignment(Pos.TOP_LEFT);
+        quickStartRow.setMaxWidth(760);
+        quickStartRow.getStyleClass().add("empty-quickstart");
+
+        VBox emptyContent = new VBox(22, heroBox, emptyComposerSlot, quickStartRow);
+        emptyContent.setAlignment(Pos.CENTER);
+        emptyContent.setFillWidth(true);
+        emptyContent.setMaxWidth(760);
+        emptyContent.getStyleClass().add("empty-state");
+
+        StackPane wrapper = new StackPane(emptyContent);
+        StackPane.setAlignment(emptyContent, Pos.CENTER);
+        wrapper.getStyleClass().add("empty-state-wrapper");
+        return wrapper;
+    }
+
+    private Button createStarterPromptRow(String labelText, String promptTemplate) {
+        Label textLabel = new Label(labelText);
+        textLabel.getStyleClass().add("empty-prompt-text");
+        textLabel.setMaxWidth(Double.MAX_VALUE);
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        javafx.scene.Node arrow = Icons.arrowUpRight(13);
+
+        HBox rowContent = new HBox(8, textLabel, spacer, arrow);
+        rowContent.setAlignment(Pos.CENTER_LEFT);
+        rowContent.setMaxWidth(Double.MAX_VALUE);
+
+        Button rowButton = new Button();
+        rowButton.setGraphic(rowContent);
+        rowButton.setMaxWidth(Double.MAX_VALUE);
+        rowButton.getStyleClass().add("empty-prompt-row");
+        rowButton.setOnAction(event -> applyStarterPrompt(promptTemplate));
+        return rowButton;
+    }
+
+    private HBox createShortcutRow(String actionText, String keysText) {
+        Label actionLabel = new Label(actionText);
+        actionLabel.getStyleClass().add("empty-shortcut-label");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label kbdLabel = new Label(keysText);
+        kbdLabel.getStyleClass().add("empty-kbd");
+
+        HBox row = new HBox(10, actionLabel, spacer, kbdLabel);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("empty-shortcut-row");
+        return row;
+    }
+
+    private void applyStarterPrompt(String promptTemplate) {
+        if (streaming || messageInput == null) {
+            return;
+        }
+        messageInput.setText(promptTemplate);
+        messageInput.requestFocus();
+        messageInput.positionCaret(promptTemplate.length());
+    }
+
+    private static String resolveGreeting() {
+        int hour = LocalTime.now().getHour();
+        if (hour >= 5 && hour < 12) {
+            return "Good morning";
+        }
+        if (hour >= 12 && hour < 18) {
+            return "Good afternoon";
+        }
+        return "Good evening";
     }
 
     // =========================================================================
@@ -648,14 +803,14 @@ public class ChatView extends BorderPane {
         Region statusSpacer = new Region();
         HBox.setHgrow(statusSpacer, Priority.ALWAYS);
 
-        Label shortcutHint = new Label("Enter to send · Shift+Enter for newline");
-        shortcutHint.getStyleClass().add("status-label");
+        shortcutHintLabel = new Label("Enter to send · Shift+Enter for newline");
+        shortcutHintLabel.getStyleClass().add("status-label");
 
-        HBox statusBar = new HBox(12, statusLabel, statusSpacer, shortcutHint);
+        HBox statusBar = new HBox(12, statusLabel, statusSpacer, shortcutHintLabel);
         statusBar.setAlignment(Pos.CENTER_LEFT);
         statusBar.getStyleClass().add("status-bar");
 
-        VBox composerColumn = new VBox(8, composerBox, statusBar);
+        composerColumn = new VBox(8, composerBox, statusBar);
         composerColumn.getStyleClass().add("composer-column");
         composerColumn.setFillWidth(true);
 
@@ -885,6 +1040,7 @@ public class ChatView extends BorderPane {
         String modelId = resolveSelectedModelId();
 
         messageInput.clear();
+        setEmptyStateActive(false);
 
         if (currentSession == null) {
             String autoTitle = buildAutoTitle(trimmedText);
@@ -908,6 +1064,9 @@ public class ChatView extends BorderPane {
                     },
                     error -> {
                         setStreamingState(false, "Ready");
+                        if (currentMessages.isEmpty()) {
+                            showEmptyMessagesPlaceholder();
+                        }
                         messageInput.setText(trimmedText);
                         showError("Failed to Create Chat", error);
                     }
@@ -926,6 +1085,7 @@ public class ChatView extends BorderPane {
                 modelId,
                 userText,
                 savedUserMessage -> {
+                    setEmptyStateActive(false);
                     if (currentMessages.isEmpty()) {
                         messagesContainer.getChildren().clear();
                     }
@@ -989,6 +1149,7 @@ public class ChatView extends BorderPane {
             return;
         }
 
+        setEmptyStateActive(false);
         currentMessages.addAll(messages);
         for (ChatMessage message : messages) {
             messagesContainer.getChildren().add(createMessageRow(message));
@@ -1317,18 +1478,45 @@ public class ChatView extends BorderPane {
 
     private void showEmptyMessagesPlaceholder() {
         messagesContainer.getChildren().clear();
+        setEmptyStateActive(true);
+    }
 
-        Label title = new Label("DonatikovAI");
-        title.getStyleClass().add("empty-state-title");
+    private void setEmptyStateActive(boolean active) {
+        if (emptyStateWrapper == null || chatScrollPane == null || composerColumn == null) {
+            return;
+        }
 
-        Label subtitle = new Label("Pick a model below and start a thread");
-        subtitle.setWrapText(true);
-        subtitle.getStyleClass().add("empty-state-subtitle");
+        if (active && emptyGreetingLabel != null) {
+            emptyGreetingLabel.setText(resolveGreeting());
+        }
 
-        VBox placeholder = new VBox(8, title, subtitle);
-        placeholder.setAlignment(Pos.CENTER);
-        placeholder.getStyleClass().add("empty-state");
-        messagesContainer.getChildren().add(placeholder);
+        emptyStateWrapper.setVisible(active);
+        emptyStateWrapper.setManaged(active);
+
+        chatScrollPane.setVisible(!active);
+        chatScrollPane.setManaged(!active);
+
+        if (shortcutHintLabel != null) {
+            shortcutHintLabel.setVisible(!active);
+            shortcutHintLabel.setManaged(!active);
+        }
+
+        if (active) {
+            bottomComposerDock.getChildren().remove(composerColumn);
+            if (!emptyComposerSlot.getChildren().contains(composerColumn)) {
+                emptyComposerSlot.getChildren().setAll(composerColumn);
+            }
+            bottomComposerDock.setVisible(false);
+            bottomComposerDock.setManaged(false);
+        } else {
+            emptyComposerSlot.getChildren().remove(composerColumn);
+            if (!bottomComposerDock.getChildren().contains(composerColumn)) {
+                bottomComposerDock.getChildren().setAll(composerColumn);
+                StackPane.setAlignment(composerColumn, Pos.CENTER);
+            }
+            bottomComposerDock.setVisible(true);
+            bottomComposerDock.setManaged(true);
+        }
     }
 
     private void scrollToBottom() {
