@@ -259,6 +259,9 @@ public class MainApp extends Application {
                 chatView.showError("Failed to Save Web Search Setting", ex);
             }
         });
+
+        // --- Integration 5: Markdown link clicks -> open external URL via JavaFX HostServices ---
+        chatView.setOnOpenLink(url -> getHostServices().showDocument(url));
     }
 
     /**
