@@ -34,3 +34,6 @@ application-local.properties
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local audit & viva notes
+docs/audit/
