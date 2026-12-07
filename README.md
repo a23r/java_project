@@ -20,7 +20,7 @@
 Modern AI assistants lock users into a single vendor subscription, store chat history on remote servers, and make it hard to switch between models (e.g., GPT, Claude, Gemini, Llama, DeepSeek) without juggling multiple web tabs.
 
 **DonatikovAI** solves this as a lightweight, privacy-first **desktop LLM client** powered by **OpenRouter BYOK (Bring Your Own Key)**:
-- Users bring their own OpenRouter API key (stored locally in `config.properties`, never committed to Git) and can use **free-tier models** (`:free` / `openrouter/free`) at \$0 cost.
+- Users bring their own OpenRouter API key (stored locally in `config.properties`, never committed to Git) and can use **free-tier models** (`:free` / `openrouter/free`) at $0 cost.
 - All conversations and messages are persisted locally in **MySQL 8.0** via **JDBC (`PreparedStatement`)**.
 - A clean **JavaFX** desktop interface (with Light/Dark theme switching) provides responsive multithreaded SSE streaming, Markdown rendering, model switching, local search, usage analytics, and Markdown export.
 
@@ -121,7 +121,7 @@ src/main/java/uz/inha/donatikovai/
 - **JDK 21+** (`java -version`, `javac -version`)
 - **Apache Maven 3.9+** (`mvn -version`)
 - **MySQL Server 8.0+** running on `localhost:3306`
-- An **OpenRouter API key** from [openrouter.ai/keys](https://openrouter.ai/keys) *(free models like `openrouter/free` require \$0 balance)*
+- An **OpenRouter API key** from [openrouter.ai/keys](https://openrouter.ai/keys) *(free models like `openrouter/free` require $0 balance)*
 
 ### 1. Clone the repository
 ```bash
@@ -167,7 +167,7 @@ Or via the launch script on Linux / macOS:
 
 **4-Module Split Strategy (Option A — Parallel Development via Interfaces):**
 1. **Role 1 — Core Domain & OpenRouter API (`model`, `api`, `exception`):** Maven setup, domain models, `ChatRequest.Builder`, `LlmProvider`, `OpenRouterProvider` (`HttpClient` + Gson + SSE), custom exception hierarchy.
-2. **Role 2 — JavaFX Main Chat UI & Multithreading (`ui.ChatView`, `ui.MarkdownRenderer`, `service.ChatService`, `MainApp`, `Launcher`):** Main chat layout, Markdown rendering, background worker threads + `Platform.runLater`, module integration.
+2. **Role 2 — JavaFX Main Chat UI & Multithreading (`ui.ChatView`, `ui.MarkdownRenderer`, `ui.Icons`, `service.ChatService`, `MainApp`, `Launcher`):** Main chat layout, Markdown rendering, SVG icons, background worker threads + `Platform.runLater`, module integration.
 3. **Role 3 — MySQL Persistence (`db`):** `schema.sql`, `DatabaseManager` (Eager Singleton), `MySqlChatRepository` (`PreparedStatement` CRUD).
 4. **Role 4 — Settings, Export, Streams & Styling (`ui.SettingsDialog`, `service.ConfigService`, `service.MarkdownExporter`, `service.ChatAnalyticsService`, `styles.css`, Docs):** Settings modal, Markdown export (`java.nio.file`), Streams search & token analytics, Light/Dark CSS theme, UML & presentation.
 
