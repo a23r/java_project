@@ -6,10 +6,10 @@ package uz.inha.donatikovai.model;
 public class AppConfig {
 
     public static final String DEFAULT_MODEL = "openrouter/free";
-    /** Empty default system prompt: users can configure one in Settings when needed. */
     public static final String DEFAULT_SYSTEM_PROMPT = "";
     public static final double DEFAULT_TEMPERATURE = 0.7;
-    public static final boolean DEFAULT_WEB_SEARCH = false;
+    public static final double MIN_TEMPERATURE = 0.0;
+    public static final double MAX_TEMPERATURE = 2.0;
     public static final String DEFAULT_DB_URL =
             "jdbc:mysql://localhost:3306/donatikovai_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     public static final String DEFAULT_DB_USER = "root";
@@ -18,20 +18,15 @@ public class AppConfig {
     private String defaultModel;
     private String systemPrompt;
     private double temperature;
-    private volatile boolean webSearchEnabled;
     private String dbUrl;
     private String dbUser;
     private String dbPassword;
 
-    /**
-     * Creates an {@link AppConfig} populated with safe default values.
-     */
     public AppConfig() {
         this.apiKey = "";
         this.defaultModel = DEFAULT_MODEL;
         this.systemPrompt = DEFAULT_SYSTEM_PROMPT;
         this.temperature = DEFAULT_TEMPERATURE;
-        this.webSearchEnabled = DEFAULT_WEB_SEARCH;
         this.dbUrl = DEFAULT_DB_URL;
         this.dbUser = DEFAULT_DB_USER;
         this.dbPassword = "";
@@ -71,14 +66,6 @@ public class AppConfig {
         this.temperature = temperature;
     }
 
-    public boolean isWebSearchEnabled() {
-        return webSearchEnabled;
-    }
-
-    public void setWebSearchEnabled(boolean webSearchEnabled) {
-        this.webSearchEnabled = webSearchEnabled;
-    }
-
     public String getDbUrl() {
         return dbUrl;
     }
@@ -109,7 +96,6 @@ public class AppConfig {
                 + "apiKey='" + maskSecret(apiKey) + '\''
                 + ", defaultModel='" + defaultModel + '\''
                 + ", temperature=" + temperature
-                + ", webSearchEnabled=" + webSearchEnabled
                 + ", dbUrl='" + dbUrl + '\''
                 + ", dbUser='" + dbUser + '\''
                 + ", dbPassword='" + maskSecret(dbPassword) + '\''

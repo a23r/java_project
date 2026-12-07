@@ -18,7 +18,6 @@
         <javafx.version>21.0.6</javafx.version>
         <gson.version>2.15.0</gson.version>
         <mysql.version>9.1.0</mysql.version>
-        <junit.version>5.11.0</junit.version>
         <commonmark.version>0.33.0</commonmark.version>
     </properties>
 
@@ -44,7 +43,7 @@
             <version>${mysql.version}</version>
         </dependency>
 
-        <!-- Markdown AST Parser & GFM Extensions -->
+        <!-- Markdown AST Parser & GFM Tables -->
         <dependency>
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark</artifactId>
@@ -54,29 +53,6 @@
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark-ext-gfm-tables</artifactId>
             <version>${commonmark.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.commonmark</groupId>
-            <artifactId>commonmark-ext-gfm-strikethrough</artifactId>
-            <version>${commonmark.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.commonmark</groupId>
-            <artifactId>commonmark-ext-task-list-items</artifactId>
-            <version>${commonmark.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.commonmark</groupId>
-            <artifactId>commonmark-ext-autolink</artifactId>
-            <version>${commonmark.version}</version>
-        </dependency>
-
-        <!-- Unit Testing -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -89,12 +65,6 @@
                 <configuration>
                     <release>${maven.compiler.release}</release>
                 </configuration>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
             </plugin>
 
             <plugin>

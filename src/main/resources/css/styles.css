@@ -2,11 +2,11 @@
  * DonatikovAI — Quiet Borderless Linear Palette Workspace
  * Tonal surface separation (no divider lines), borderless interactive controls,
  * soft rounded geometry, Linear.app palette (lavender #5E6AD2 + obsidian/paper),
- * bundled Geist + JetBrains Mono typography. JavaFX 21 CSS compliant.
+ * system sans-serif + monospace typography. JavaFX 21 CSS compliant.
  * ============================================================================ */
 
 .root {
-    -fx-font-family: "Geist";
+    -fx-font-family: "System";
     -fx-font-size: 13px;
 
     /* --- Light Theme Tokens (Linear Inverse Light) --- */
@@ -143,40 +143,6 @@
     -fx-cursor: hand;
 }
 
-.check-box {
-    -fx-text-fill: -app-text-primary;
-    -fx-font-size: 13px;
-    -fx-font-weight: 500;
-    -fx-cursor: hand;
-}
-
-.check-box .box {
-    -fx-background-color: -app-input-bg;
-    -fx-background-insets: 0;
-    -fx-border-color: -app-border-strong;
-    -fx-border-width: 1;
-    -fx-background-radius: 5;
-    -fx-border-radius: 5;
-    -fx-padding: 3;
-}
-
-.check-box:hover .box {
-    -fx-background-color: -app-surface-hover;
-}
-
-.check-box:selected .box {
-    -fx-background-color: -app-cta-bg;
-    -fx-border-color: -app-cta-bg;
-}
-
-.check-box:selected .mark {
-    -fx-background-color: -app-cta-text;
-}
-
-.check-box:disabled {
-    -fx-opacity: 0.38;
-}
-
 .text-field,
 .password-field {
     -fx-background-color: -app-input-bg;
@@ -225,10 +191,6 @@
 .text-area .scroll-pane,
 .text-area .scroll-pane > .viewport {
     -fx-background-color: transparent;
-}
-
-.input-error {
-    -fx-border-color: -app-danger;
 }
 
 /* ComboBox & Popup */
@@ -375,22 +337,13 @@
 
 .icon-button:hover .icon-svg,
 .sidebar-nav-button:hover .icon-svg,
-.new-chat-button:hover .icon-svg,
-.session-row-action:hover .icon-svg {
+.new-chat-button:hover .icon-svg {
     -fx-stroke: -app-text-primary;
 }
 
 .send-button .icon-svg,
 .primary-button .icon-svg {
     -fx-stroke: -app-cta-text;
-}
-
-.danger-icon-button:hover .icon-svg {
-    -fx-stroke: -app-danger;
-}
-
-.db-fallback-banner .icon-svg {
-    -fx-stroke: -app-warning;
 }
 
 .code-copy-button.copied .icon-svg {
@@ -453,49 +406,6 @@
     -fx-background-color: -app-surface-active;
 }
 
-/* Quiet plain-text shortcut hint (no box border) */
-.keycap {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 10.5px;
-    -fx-text-fill: -app-text-muted;
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-padding: 0 2 0 2;
-}
-
-/* Borderless recessed search pill */
-.sidebar-search-box {
-    -fx-background-color: -app-subtle-fill;
-    -fx-border-color: transparent;
-    -fx-border-width: 1;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-padding: 1 12 1 12;
-    -fx-spacing: 8;
-}
-
-.sidebar-search-box.composer-focused {
-    -fx-border-color: -app-border-strong;
-}
-
-.sidebar-search-field {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-padding: 6 0 6 0;
-    -fx-font-size: 12.5px;
-    -fx-text-fill: -app-text-primary;
-    -fx-prompt-text-fill: -app-text-muted;
-}
-
-.sidebar-search-field:focused {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-}
-
 .sidebar-section-label {
     -fx-font-size: 11.5px;
     -fx-font-weight: 500;
@@ -538,23 +448,9 @@
 }
 
 .session-cell-model {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 10.5px;
     -fx-text-fill: -app-text-muted;
-}
-
-.session-row-action {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-padding: 5;
-    -fx-cursor: hand;
-}
-
-.session-row-action:hover {
-    -fx-background-color: -app-surface-hover;
 }
 
 /* Pure whitespace separation instead of a horizontal rule */
@@ -673,7 +569,7 @@
     -fx-background-radius: 999;
     -fx-border-radius: 999;
     -fx-text-fill: -app-text-muted;
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11.5px;
     -fx-padding: 5 11 5 11;
     -fx-cursor: hand;
@@ -690,116 +586,11 @@
     -fx-text-fill: -app-accent;
 }
 
-/* Borderless pill toggle for OpenRouter Web Search */
-.web-search-chip {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-text-fill: -app-text-muted;
-    -fx-font-family: "Geist";
-    -fx-font-size: 12px;
-    -fx-font-weight: 500;
-    -fx-padding: 5 11 5 10;
-    -fx-graphic-text-gap: 6;
-    -fx-cursor: hand;
-}
-
-.web-search-chip .icon-svg {
-    -fx-stroke: -app-text-muted;
-}
-
-.web-search-chip:hover {
-    -fx-background-color: -app-surface-hover;
-    -fx-text-fill: -app-text-primary;
-}
-
-.web-search-chip:hover .icon-svg {
-    -fx-stroke: -app-text-primary;
-}
-
-.web-search-chip:selected {
-    -fx-background-color: -app-accent-soft;
-    -fx-border-color: transparent;
-    -fx-text-fill: -app-accent;
-}
-
-.web-search-chip:selected .icon-svg {
-    -fx-stroke: -app-accent;
-}
-
-.web-search-chip:disabled {
-    -fx-opacity: 0.38;
-}
-
-/* Borderless pill toggle for Live / Mock */
-.mode-chip {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-text-fill: -app-text-secondary;
-    -fx-font-size: 12px;
-    -fx-font-weight: 500;
-    -fx-padding: 5 11 5 11;
-    -fx-graphic-text-gap: 7;
-    -fx-cursor: hand;
-}
-
-.mode-chip:hover {
-    -fx-background-color: -app-surface-hover;
-    -fx-text-fill: -app-text-primary;
-}
-
-.status-dot {
-    -fx-min-width: 7;
-    -fx-pref-width: 7;
-    -fx-max-width: 7;
-    -fx-min-height: 7;
-    -fx-pref-height: 7;
-    -fx-max-height: 7;
-    -fx-background-radius: 999;
-}
-
-.status-dot-live {
-    -fx-background-color: -app-success;
-}
-
-.status-dot-mock {
-    -fx-background-color: -app-warning;
-}
-
-.status-dot-neutral {
-    -fx-background-color: -app-text-muted;
-}
-
-.status-dot-danger {
-    -fx-background-color: -app-danger;
-}
-
 .token-counter {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11.5px;
     -fx-text-fill: -app-text-muted;
     -fx-padding: 4 6 4 6;
-}
-
-/* ============================================================================
- * DB Fallback Warning Banner
- * ============================================================================ */
-
-.db-fallback-banner {
-    -fx-background-color: -app-warning-soft;
-    -fx-border-width: 0;
-    -fx-padding: 8 18 8 18;
-    -fx-spacing: 8;
-}
-
-.db-fallback-text {
-    -fx-font-size: 12px;
-    -fx-text-fill: -app-warning;
 }
 
 /* ============================================================================
@@ -859,7 +650,7 @@
 }
 
 .message-meta {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11px;
     -fx-text-fill: -app-text-muted;
 }
@@ -884,7 +675,7 @@
 
 .md-text {
     -fx-fill: -app-text-primary;
-    -fx-font-family: "Geist";
+    -fx-font-family: "System";
     -fx-font-size: 14px;
 }
 
@@ -932,13 +723,8 @@
     -fx-fill: -app-text-secondary;
 }
 
-.md-text-strike {
-    -fx-strikethrough: true;
-    -fx-fill: -app-text-secondary;
-}
-
 .md-inline-code {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 12.5px;
     -fx-fill: -app-accent;
 }
@@ -974,27 +760,10 @@
 }
 
 .md-list-marker {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 13px;
     -fx-font-weight: 500;
     -fx-text-fill: -app-text-muted;
-}
-
-.md-task-box {
-    -fx-background-color: -app-input-bg;
-    -fx-border-color: -app-border-strong;
-    -fx-border-width: 1;
-    -fx-background-radius: 4;
-    -fx-border-radius: 4;
-}
-
-.md-task-box-checked {
-    -fx-background-color: -app-cta-bg;
-    -fx-border-color: -app-cta-bg;
-}
-
-.md-task-box-checked .icon-svg {
-    -fx-stroke: -app-cta-text;
 }
 
 .md-table {
@@ -1061,7 +830,7 @@
 }
 
 .code-lang {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11px;
     -fx-font-weight: 500;
     -fx-text-fill: -app-text-muted;
@@ -1089,29 +858,11 @@
 }
 
 .code-text {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 12.5px;
     -fx-text-fill: -app-text-primary;
     -fx-padding: 12 16 14 16;
     -fx-line-spacing: 2.5;
-}
-
-/* ============================================================================
- * Empty State (Centered Composer + Quiet Desktop Dev Quick-Start)
- * ============================================================================ */
-
-.chat-center-stack {
-    -fx-background-color: transparent;
-}
-
-.empty-state-wrapper {
-    -fx-background-color: transparent;
-    -fx-padding: 0 24 44 24;
-}
-
-.empty-state {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
 }
 
 .empty-brand-mark .icon-svg {
@@ -1127,80 +878,6 @@
 .empty-state-subtitle {
     -fx-font-size: 13.5px;
     -fx-text-fill: -app-text-muted;
-}
-
-.empty-composer-slot {
-    -fx-background-color: transparent;
-}
-
-.empty-quickstart {
-    -fx-padding: 4 6 0 6;
-}
-
-.empty-section-label {
-    -fx-font-size: 11.5px;
-    -fx-font-weight: 500;
-    -fx-text-fill: -app-text-muted;
-    -fx-padding: 0 8 5 8;
-}
-
-.empty-prompt-row {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-padding: 7 10 7 8;
-    -fx-alignment: CENTER_LEFT;
-    -fx-cursor: hand;
-}
-
-.empty-prompt-row:hover {
-    -fx-background-color: -app-surface-hover;
-}
-
-.empty-prompt-row:pressed {
-    -fx-background-color: -app-surface-active;
-}
-
-.empty-prompt-text {
-    -fx-font-size: 12.5px;
-    -fx-font-weight: 400;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.empty-prompt-row:hover .empty-prompt-text {
-    -fx-text-fill: -app-text-primary;
-}
-
-.empty-prompt-row .icon-svg {
-    -fx-stroke: -app-text-muted;
-}
-
-.empty-prompt-row:hover .icon-svg {
-    -fx-stroke: -app-text-primary;
-}
-
-.empty-shortcuts-col {
-    -fx-background-color: transparent;
-}
-
-.empty-shortcut-row {
-    -fx-padding: 6 8 6 8;
-}
-
-.empty-shortcut-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.empty-kbd {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 10.5px;
-    -fx-text-fill: -app-text-muted;
-    -fx-background-color: -app-subtle-fill;
-    -fx-background-radius: 6;
-    -fx-padding: 2 7 2 7;
 }
 
 /* ============================================================================
@@ -1230,10 +907,6 @@
 
 .composer-toolbar {
     -fx-padding: 2 0 0 0;
-}
-
-.composer-box.composer-focused {
-    -fx-border-color: -app-border-strong;
 }
 
 .message-input {
@@ -1300,7 +973,7 @@
 }
 
 .status-label {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11px;
     -fx-text-fill: -app-text-muted;
 }
@@ -1331,17 +1004,6 @@
     -fx-text-fill: -app-text-secondary;
 }
 
-.settings-scroll {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-padding: 0;
-}
-
-.settings-scroll > .viewport {
-    -fx-background-color: transparent;
-}
-
 .settings-card {
     -fx-background-color: -app-surface;
     -fx-border-color: transparent;
@@ -1349,23 +1011,6 @@
     -fx-background-radius: 16;
     -fx-padding: 16 18 16 18;
     -fx-spacing: 12;
-}
-
-.section-header-box {
-    -fx-padding: 0 0 4 0;
-    -fx-border-width: 0;
-    -fx-spacing: 2;
-}
-
-.section-title {
-    -fx-font-size: 13.5px;
-    -fx-font-weight: 600;
-    -fx-text-fill: -app-text-primary;
-}
-
-.section-subtitle {
-    -fx-font-size: 12px;
-    -fx-text-fill: -app-text-muted;
 }
 
 .settings-grid {
@@ -1395,25 +1040,9 @@
     -fx-background-color: -app-surface-active;
 }
 
-.analytics-result-role {
-    -fx-font-size: 12px;
-    -fx-font-weight: 500;
-    -fx-text-fill: -app-text-secondary;
-}
-
-.analytics-result-role-user {
-    -fx-text-fill: -app-text-primary;
-}
-
 .analytics-result-time {
     -fx-font-size: 11.5px;
     -fx-font-weight: 400;
-    -fx-text-fill: -app-text-muted;
-}
-
-.analytics-result-tokens {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 11px;
     -fx-text-fill: -app-text-muted;
 }
 
@@ -1511,83 +1140,8 @@
     -fx-background-color: -app-surface-hover;
 }
 
-.danger-button {
-    -fx-background-color: -app-danger-soft;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 999;
-    -fx-text-fill: -app-danger;
-}
-
-.danger-button:hover {
-    -fx-background-color: -app-danger;
-    -fx-text-fill: #FFFFFF;
-}
-
-.preset-button {
-    -fx-background-color: -app-subtle-fill;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-background-radius: 999;
-    -fx-text-fill: -app-text-secondary;
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 10.5px;
-    -fx-padding: 4 8 4 8;
-    -fx-cursor: hand;
-}
-
-.preset-button:hover {
-    -fx-background-color: -app-surface-hover;
-    -fx-text-fill: -app-text-primary;
-}
-
-.status-badge {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 11px;
-    -fx-font-weight: 500;
-    -fx-background-radius: 999;
-    -fx-border-width: 0;
-    -fx-padding: 4 10 4 10;
-}
-
-.status-pill-neutral {
-    -fx-background-color: -app-subtle-fill;
-    -fx-text-fill: -app-text-muted;
-}
-
-.status-pill-checking {
-    -fx-background-color: -app-accent-soft;
-    -fx-text-fill: -app-accent;
-}
-
-.status-pill-valid {
-    -fx-background-color: -app-success-soft;
-    -fx-text-fill: -app-success;
-}
-
-.status-pill-invalid {
-    -fx-background-color: -app-danger-soft;
-    -fx-text-fill: -app-danger;
-}
-
-.temp-value-field {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 12.5px;
-    -fx-alignment: CENTER;
-    -fx-pref-width: 62;
-    -fx-min-width: 62;
-    -fx-padding: 6 8 6 8;
-}
-
-.temp-mode-label {
-    -fx-font-family: "JetBrains Mono";
-    -fx-font-size: 11px;
-    -fx-text-fill: -app-text-muted;
-    -fx-min-width: 64;
-}
-
 .char-counter-label {
-    -fx-font-family: "JetBrains Mono";
+    -fx-font-family: "Monospaced";
     -fx-font-size: 11px;
     -fx-text-fill: -app-text-muted;
 }

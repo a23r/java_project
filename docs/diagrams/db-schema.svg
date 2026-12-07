@@ -31,8 +31,8 @@
 
   <!-- Table chat_sessions -->
   <g class="er-table">
-    <rect x="47" y="125" width="578" height="246" fill="#E2E8F0" stroke="none"/>
-    <rect x="44" y="122" width="578" height="246" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <rect x="47" y="125" width="578" height="188" fill="#E2E8F0" stroke="none"/>
+    <rect x="44" y="122" width="578" height="188" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
     <rect x="44" y="122" width="578" height="46" fill="#1E293B" stroke="#111111" stroke-width="1.5"/>
     <text x="60" y="145" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="16" font-weight="700" fill="#FFFFFF">chat_sessions</text>
     <text x="60" y="161" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Parent Entity (1) · Strong Entity</text>
@@ -42,9 +42,9 @@
     <text x="106" y="185" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563">Attribute</text>
     <text x="238" y="185" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563">Data Type</text>
     <text x="372" y="185" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563">Constraints / Domain</text>
-    <line x1="98" y1="168" x2="98" y2="368" stroke="#CBD5E1" stroke-width="0.9"/>
-    <line x1="228" y1="168" x2="228" y2="368" stroke="#CBD5E1" stroke-width="0.9"/>
-    <line x1="362" y1="168" x2="362" y2="368" stroke="#CBD5E1" stroke-width="0.9"/>
+    <line x1="98" y1="168" x2="98" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
+    <line x1="228" y1="168" x2="228" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
+    <line x1="362" y1="168" x2="362" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
     <rect x="54" y="200" width="36" height="17" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="0.8"/>
     <text x="72" y="212.5" text-anchor="middle" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#92400E">PK</text>
     <text x="106" y="213" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="700" font-style="normal" text-decoration="underline" fill="#111111">id</text>
@@ -61,19 +61,10 @@
     <text x="372" y="270.5" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#4B5563">NOT NULL, DEFAULT &#x27;openrouter/free&#x27;</text>
     <rect x="44.75" y="281" width="576.5" height="29" fill="#F8FAFC" stroke="none"/>
     <line x1="44" y1="281" x2="622" y2="281" stroke="#CBD5E1" stroke-width="0.9"/>
-    <text x="106" y="300" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" font-style="normal" fill="#111111">system_prompt</text>
-    <text x="238" y="299.5" font-family="'Liberation Mono', 'Courier New', monospace" font-size="11.2" fill="#1E3A5F">TEXT</text>
-    <text x="372" y="299.5" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#4B5563">NULL</text>
-    <line x1="44" y1="310" x2="622" y2="310" stroke="#CBD5E1" stroke-width="0.9"/>
-    <text x="106" y="329" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" font-style="normal" fill="#111111">temperature</text>
-    <text x="238" y="328.5" font-family="'Liberation Mono', 'Courier New', monospace" font-size="11.2" fill="#1E3A5F">DOUBLE</text>
-    <text x="372" y="328.5" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#4B5563">NOT NULL, DEFAULT 0.7</text>
-    <rect x="44.75" y="339" width="576.5" height="29" fill="#F8FAFC" stroke="none"/>
-    <line x1="44" y1="339" x2="622" y2="339" stroke="#CBD5E1" stroke-width="0.9"/>
-    <text x="106" y="358" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" font-style="normal" fill="#111111">created_at</text>
-    <text x="238" y="357.5" font-family="'Liberation Mono', 'Courier New', monospace" font-size="11.2" fill="#1E3A5F">TIMESTAMP</text>
-    <text x="372" y="357.5" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#4B5563">DEFAULT CURRENT_TIMESTAMP</text>
-    <rect x="44" y="122" width="578" height="246" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <text x="106" y="300" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" font-style="normal" fill="#111111">created_at</text>
+    <text x="238" y="299.5" font-family="'Liberation Mono', 'Courier New', monospace" font-size="11.2" fill="#1E3A5F">TIMESTAMP</text>
+    <text x="372" y="299.5" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.0" fill="#4B5563">DEFAULT CURRENT_TIMESTAMP</text>
+    <rect x="44" y="122" width="578" height="188" fill="none" stroke="#111111" stroke-width="1.5"/>
   </g>
 
   <!-- Table messages -->
@@ -155,7 +146,7 @@
     <text x="64" y="450.0" font-family="'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#4B5563">RELATIONS (Primary Keys underlined, Foreign Keys italicized):</text>
 
     <text x="64" y="488.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" fill="#111111">
-      <tspan font-weight="700">chat_sessions</tspan>(<tspan font-weight="700" text-decoration="underline">id</tspan>, title, model, system_prompt, temperature, created_at)
+      <tspan font-weight="700">chat_sessions</tspan>(<tspan font-weight="700" text-decoration="underline">id</tspan>, title, model, created_at)
     </text>
 
     <text x="64" y="554.0" font-family="'Liberation Serif', 'Times New Roman', Georgia, serif" font-size="14.5" fill="#111111">

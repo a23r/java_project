@@ -13,8 +13,6 @@ CREATE TABLE IF NOT EXISTS chat_sessions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(150) NOT NULL,
     model VARCHAR(120) NOT NULL DEFAULT 'openrouter/free',
-    system_prompt TEXT,
-    temperature DOUBLE NOT NULL DEFAULT 0.7,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
