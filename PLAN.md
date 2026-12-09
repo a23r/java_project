@@ -13,7 +13,7 @@
 | :--- | :--- | :--- | :--- |
 | `U2510049` | Muxamedjanov Artyom | Role 2 — JavaFX Chat UI, Markdown & Multithreading | `feat/ui-chat` |
 | `U2510042` | Sirazetdinov Asxar | Role 1 - Core Domain, OpenRouter API & Exceptions | `feat/api-core` |
-| `U2510017` | Vershkov Yan | Role 3 - MySQL Database & JDBC Repository| `feat//db-mysql` |
+| `U2510017` | Vershkov Yan | Role 3 - MySQL Database & JDBC Repository| `feat/db-mysql` |
 | `U2510025` | Bazarov Akbar | Role 4 - Settings UI, Export, Streams Analytics & CSS/Docs | `feat/settings-export` |
 
 ---
